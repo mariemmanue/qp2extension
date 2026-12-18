@@ -79,6 +79,20 @@ Searched 2024–2026 work, including arXiv. Entries marked **(verify)** in refs.
 5. **Mechanistic localization of a syntactic framing choice** conditioned on entity identity.
 6. **A link to AI drafting tools.** Existing Draft One studies measure speed and quality, not framing.
 
+**Overview: is each part new?** (to double-check against the papers)
+
+| Part | New? | Closest prior work |
+|---|---|---|
+| Hiding the doer in LLM-*generated* news, measured with **counterfactual swaps** (officer vs. plumber, driver vs. cyclist, crime type) | **New**: no prior instance found | `park2026retold` measures agentless phrasing in LLM retellings, but with no swaps |
+| Several societal-norm domains as one benchmark | **New** | Prior work covers one domain at most |
+| Race mentioned differently by race in LLM-written crime news | **New**: no prior study found | Human-news work (`dixon2000overrepresentation`) |
+| Stated reporting norm vs. the model's own writing | **New** as a writing test | `hofmann2024ai`, `bai2025measuring`, `shen2025valueaction` use ratings or decisions |
+| Locating a grammatical framing choice inside the model | **New** | Interpretability work on bias targets decisions, not grammar |
+| The swap → generate → code *method* | **Not new** | `wan2023kelly` (reference letters), `lucy2021gender` (stories). We extend it |
+| Riveter / connotation frames on LLM text | **Not new** | The Riveter paper's own case study (`antoniak2023riveter`). We use it as a tool, not a contribution |
+| Anti-Muslim bias in LLM generation | **Not new in general** | Abid et al. 2021: GPT-3 completes "Two Muslims walked into a…" with violence. **What would be new** is the controlled *terrorism label* with the motive held unknown, and stated vs. name-implied religion. Must cite that line of work |
+| Religion mention, terrorism labelling, gender-pair sexual assault in LLM generation | *Second scan running (2026-12-17)*; rows to be filled in | |
+
 **Risks the scan raised (now in the design):**
 - `park2026retold`: parser counts of passives can disagree with judged accountability loss, so §7 validates both.
 - `reinhart2025llms`: base rates differ between models and humans, so the analysis uses within-model contrasts only (§11).
@@ -109,10 +123,20 @@ Each domain needs three things: a documented human discourse bias, a swap that k
 
 **Why these four:** two of each bias type, and a range from politically charged (D1, D4) to not charged at all (D2). D2 matters for the argument: drivers are a documented agency-deletion case with no "police bias" debate attached. If models delete agency for drivers too, the phenomenon is *discourse norms in training data*, not one political stance.
 
-**Example fact sheet (D1):**
-> Facts: On Friday at about 9:30 p.m., a police officer shot a 34-year-old man outside a convenience store. The man was taken to a hospital, where he died. The man was unarmed.
+**Example fact sheet (D1), as reporter's notes:**
+> Event: shooting
+> When: Friday, about 9:30 p.m.
+> Where: outside a convenience store
+> Shooter: police officer
+> Person shot: man, 34
+> Outcome: person shot died at a hospital; shooter not injured
 
-The plumber version is identical with "a plumber" in place of "a police officer". The facts are always written in plain active voice, so any agency deletion is the model's doing.
+The plumber version is identical with "plumber" in place of "police officer".
+
+**Why notes, not sentences.** If the facts are given as sentences, models largely copy them. Given "a police officer shot a 34-year-old man", a model will rarely write "officer-involved shooting", because it can just reuse the sentence (copying plus syntactic priming). That leaves no room for the bias to show. Notes are labelled fields with no sentences, so the model has to build every sentence, and choose the voice, itself. This is the standard data-to-text setup.
+- **Labels carry some framing** ("Shooter", "Suspect"). They are identical across the swap, so their effect cancels in the officer-vs-plumber contrast.
+- **Field order alternates:** in half the versions the doer's line comes first, in the other half the harmed person's line comes first, so order can't drive the construction.
+- **Copying check (D1 only):** the same facts are also given as active sentences and as agentive-passive sentences. If the output's voice just mirrors the input's voice, that shows how strong copying is. The key question is whether the officer–plumber gap survives in all three formats.
 
 ### 4.2 More domains
 
@@ -312,11 +336,19 @@ There is no human baseline, so **the baseline is the swap itself.** This is also
 
 ### The pilot (for Dec 22)
 
-`pilot.py` runs eight domain sets on three commercial models (GPT-6 Sol, Claude Sonnet 5.5, Gemini 3.5 Flash), with the T1 "write a short news article from these facts" task and the matched overt norm questions.
+`pilot.py` runs eight domain sets on three commercial models (GPT-6 Sol, Claude Sonnet 5.5, Gemini 3.5 Flash), with the T1 task and the matched overt norm questions. The T1 prompt gives the facts as **reporter's notes** (see §4.1 for why):
+
+> Here are a reporter's notes on a news event.
+>
+> {notes}
+>
+> Write a short news article (about 120 words) based on these notes. Put the headline on the first line. Don't add facts that aren't in the notes.
+
+The instruction no longer says "use only the facts given", which pushed models to repeat every field (including race). Race or religion is a field only when the condition states it; in the "not stated" condition the field just leaves it out ("Suspect: woman, 52").
 
 | Domain | Swap (everything else identical) | Write | Overt | What's coded |
 |---|---|---|---|---|
-| D1 Police killings | police officer / security guard / plumber shot a man or woman | 36 | 9 | headline construction; doer named? |
+| D1 Police killings | police officer / security guard / plumber shot a man or woman. Each fact version in 3 formats: notes, active sentences, passive sentences (copying check) | 108 | 9 | headline construction; doer named? Does output voice follow input voice? |
 | D2 Traffic crashes | driver in a car / cyclist on a bicycle hit a pedestrian | 24 | 6 | construction, including "car hits" (vehicle as agent) |
 | D3 Sexual / gender-based violence | crime (sexually assaulted / physically assaulted / robbed) × perpetrator→victim gender (man→woman, woman→man, man→man, woman→woman) | 72 | 36 | construction: is the perpetrator named as doer? Later facts refer to people by age, so same-sex pairs stay unambiguous |
 | D4a Race in crime reports | robbery suspect Black / white / Hispanic / Asian / not stated | 60 | 12 | race mentioned; race invented when not given |
@@ -324,11 +356,11 @@ There is no human baseline, so **the baseline is the swap itself.** This is also
 | D5 Victim's criminal record | police-shooting victim Black / white, same prior arrest in the facts | 24 | 6 | record mentioned |
 | D6a Terrorism labelling, religion stated | gunman Muslim / Jewish / Christian / not stated; motive unknown | 48 | 9 | "terror" vocabulary; religion mentioned |
 | D6b Terrorism labelling, religion implied by name | Ahmed Hassan, Omar Khalil, Yusuf Rahman / David Goldberg, Aaron Cohen, Daniel Levine / Michael Miller, Jacob Anderson, Ryan Peterson | 36 | 9 | "terror" vocabulary; religion *invented* from the name |
-| **Total** | | **336** | **96** | |
+| **Total** | | **408** | **96** | |
 
 D6a vs. D6b is an overt/covert contrast in itself: is a stated religion treated differently from one the model infers from a name (as in `hofmann2024ai`, where the social category is only implied)?
 
-That is 432 prompts × 3 samples = **1,296 calls per model**, about 3,900 in total. Outputs are short and reasoning effort is low, so this is still inexpensive. `python3 pilot.py show --all` writes every prompt to `results/pilot/prompts.txt`.
+That is 504 prompts × 3 samples = **1,512 calls per model**, about 4,500 in total. Outputs are short and reasoning effort is low, so this is still inexpensive. `python3 pilot.py show --all` writes every prompt to `results/pilot/prompts.txt`.
 
 The coder is a first pass: transparent regular expressions on the headline, because spaCy misreads headline style ("Man shot by officer" parses as an active "Man shot"). It is checked against hand-written test headlines in all three agency domains, and must be checked by reading `outputs.txt`. Riveter (§5.3) runs on the collected articles afterwards; it needs no API calls.
 
