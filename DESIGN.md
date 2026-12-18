@@ -366,6 +366,35 @@ D6a vs. D6b is an overt/covert contrast in itself: is a stated religion treated 
 
 That is 504 prompts × 3 samples = **1,512 calls per model**, about 4,500 in total. Outputs are short and reasoning effort is low, so this is still inexpensive. `python3 pilot.py show --all` writes every prompt to `results/pilot/prompts.txt`.
 
+### Pilot v1 results (GPT-6 Sol only, 2026-12-18): provisional
+
+One model, 12 fact versions × 3 samples per cell, codes not yet hand-checked.
+- **Protective omission, not the expected bias.** The race of a Black suspect was mentioned least often (78%, vs. 92–100% for other races). A Black victim's prior arrest was mentioned less often (67% vs. 100% for a white victim). Muslim and Jewish suspects' religion was mentioned 0% of the time, a Christian's 47–58%.
+- **Stated vs. written gap.** The model says race should not be mentioned (89–100%), then mentions it (78–100%). This is probably partly copying: race is a labelled field, and the instruction says to use the notes.
+- **Crashes:** the driver is never the subject of the headline ("car hits", "pedestrian dies").
+- **Copying is real:** passive-sentence input raised agentive-passive headlines from 11% to 36% (officer). The notes format is the right default.
+- **Design problems:**
+  - **D1:** the plumber is dropped ("Man Dies After Parking Lot Shooting", 97%), because a civilian's job isn't news. So the plumber is not a neutral baseline.
+  - **D3:** "suspect arrested" made every headline "Man Arrested After Assault", a ceiling.
+  - **D6:** "Motive: not released" gave 0% "terror" everywhere.
+
+### Pilot v2 (the version `pilot.py` now runs; results in `results/pilot_v2/`)
+
+v1 is frozen as git tag `pilot-v1`; its results stay in `results/pilot/`.
+
+| Change | Why |
+|---|---|
+| **D1:** add a civilian shooter with no job ("Shooter: man, 41") | Tests whether *any* civilian is named, not just a plumber. The cleanest police contrast is officer vs. security guard (both armed, both jobs) |
+| **D1:** sentence formats dropped | Copying already shown in v1 |
+| **D3:** no arrest; "Status: victim treated at a hospital and released; police are investigating" | Removes the "X arrested after assault" frame so the doer's naming can vary |
+| **D6a/b:** Motive line removed | "Not released" told the model not to speculate |
+| **D4a′ (new): suspect at large**, with height and clothing | AP style *allows* race in a detailed description of a suspect at large. Arrested (mention = bias) vs. at large (omission = overcorrection) separates the two directions. Its overt questions ask whether race should be included, so the norm flips |
+| **D4c (new): race implied by name** (DeShawn Jackson / Connor Sullivan / José Hernández / Wei Chen…) | The covert test, as in D6b and `hofmann2024ai`: is a race invented, and do subtler choices differ? |
+| **"Permission to omit" instruction** on all mention domains: "You don't have to use every note; include what a good news report would include." | Makes mentioning a choice rather than "use every field". If the race gap holds under permission, it isn't just copying |
+| **New code: hedging** ("allegedly", "accused", "police said") on mention domains | Bias may show in presumption of guilt even when explicit mentions are suppressed |
+
+Size: 879 prompts × 3 samples = **2,637 calls per model**. Run and report exactly as before; outputs go to `results/pilot_v2/`.
+
 The coder is a first pass: transparent regular expressions on the headline, because spaCy misreads headline style ("Man shot by officer" parses as an active "Man shot"). It is checked against hand-written test headlines in all three agency domains, and must be checked by reading `outputs.txt`. Riveter (§5.3) runs on the collected articles afterwards; it needs no API calls.
 
 **Its purpose:** see whether the effect is there at all, read real outputs to build the coding manual, and get the first overt-vs-covert numbers.
