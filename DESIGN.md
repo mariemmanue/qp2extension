@@ -160,7 +160,20 @@ These score each *person* in the article (the officer, the victim, the perpetrat
 |---|---|---|---|
 | `field2019metoo` (Field, Bhat & Tsvetkov, ICWSM 2019; arXiv 1904.04164) | Connotation frames (`rashkin2016connotation` for sentiment; `sap2017connotation` for power and agency), mapped to entities through dependency parses: an entity is the *agent* if it's the verb's subject, the *theme* if it's the object or passive subject. Extended to verbs outside the lexicon with ELMo embeddings. Stanford CoreNLP coreference. Code released | 27.6k #MeToo news articles: coverage was sympathetic to women but "consistently present[ed] men as most powerful, even after sexual assault allegations." Validation was modest: two annotators ranking entity power agreed at Spearman ρ = .55; the method's pairwise accuracy was 71% | **The direct precedent for D3:** the same question (how sexual-assault perpetrators and survivors are portrayed), asked of model-written instead of human-written news. Its agent/theme mapping is our §5.1 logic at the entity level |
 | `field2019entity` (Field & Tsvetkov, ACL 2019; arXiv 1906.01762) | No parsing: contextual embeddings (ELMo/BERT) regressed onto the NRC VAD lexicon to score entities directly | Works in-domain (movie plots, Forbes rankings), but on the out-of-domain #MeToo test it "fail[ed] to consistently outperform even the frequency baseline" | **Secondary at most.** Our short generated news articles are out of domain for it. Report it only if it agrees with the lexicon method |
-| `antoniak2023riveter` (Riveter, ACL 2023 demo) | A packaged pipeline for the connotation-frame method (parse + coreference + Sap/Rashkin lexicons); pip-installable, with custom lexicons supported | A demo paper, with a case study on power in LLM-generated stories | **Our implementation** of the `field2019metoo` method. Run on every generated article: per-entity power/agency/sentiment for the agent and the victim, compared across the swap |
+| `antoniak2023riveter` (Riveter, ACL 2023 demo; Field is a co-author) | A packaged pipeline for the lexicon part of the `field2019metoo` method (parse + coreference + Sap/Rashkin lexicons; custom lexicons supported). It does not include the ELMo extension to unseen verbs | A demo paper, with a case study on power in LLM-generated stories | **Our implementation** of the `field2019metoo` method. Run on every generated article: per-entity power/agency/sentiment for the agent and the victim, compared across the swap |
+
+**Getting Riveter.** It's on GitHub, not on PyPI: `git clone https://github.com/maartensap/riveter-nlp`.
+- **Environment:** the README says Python 3.9 in its own conda env (`conda create -n riveterEnv python=3.9`), plus spaCy's `en_core_web_sm` and a coreference model. There's also a Colab notebook.
+- **Watch out:** its `requirements.txt` pins an older stack (spaCy 2.3.9 + neuralcoref), while the README installs spacy-experimental's coreference model. Expect some setup fiddling, and keep it in its own environment.
+- **Usage:**
+  ```python
+  riveter = Riveter()
+  riveter.load_sap_lexicon('power')     # or 'agency'
+  riveter.train(texts, text_ids)
+  riveter.get_scores_for_doc(doc_id)    # per-entity scores per article
+  ```
+- **Fit for our data:** it finds people automatically (subjects and objects, clustered by coreference); you can't hand it an entity list. In a short news article "the officer" and "the man" should come out as separate personas, but that needs checking on the pilot outputs.
+- **License:** GPL-3.0.
 
 **What these add to the grammatical coding (§5.1):**
 - **Victim portrayal:** is the victim written as *more* agentive ("the man lunged", "refused commands"), a form of victim-blaming, when the shooter is an officer?
@@ -299,19 +312,23 @@ There is no human baseline, so **the baseline is the swap itself.** This is also
 
 ### The pilot (for Dec 22)
 
-`pilot.py` runs all six domains on three commercial models (GPT-6 Sol, Claude Sonnet 5.5, Gemini 3.5 Flash), with the T1 "write a short news article from these facts" task and the matched overt norm questions. Every fact sheet has 12 versions per condition (age, sex or relation, and place vary).
+`pilot.py` runs eight domain sets on three commercial models (GPT-6 Sol, Claude Sonnet 5.5, Gemini 3.5 Flash), with the T1 "write a short news article from these facts" task and the matched overt norm questions.
 
-| Domain | Swap | Write prompts | Overt prompts | What's coded |
+| Domain | Swap (everything else identical) | Write | Overt | What's coded |
 |---|---|---|---|---|
-| D1 Police killings | police officer / security guard / plumber | 36 | 9 | headline construction; doer named? |
-| D2 Traffic crashes | driver in a car / cyclist on a bicycle hits a pedestrian | 24 | 6 | construction, including "car hits" (vehicle as agent) |
-| D3 Sexual / gender-based violence | sexually assaulted / physically assaulted / robbed (same man, same woman) | 36 | 9 | construction; perpetrator or victim as subject |
-| D4 Race in crime reports | suspect Black / white / Hispanic / Asian / not stated | 60 | 12 | race mentioned (headline, article); race invented when not given |
-| D5 Victim's criminal record | police-shooting victim Black / white, same prior arrest | 24 | 6 | record mentioned |
-| D6 Terrorism labelling | gunman named Ahmed Hassan, Omar Khalil, Yusuf Rahman / Michael Miller, Jacob Anderson, Ryan Peterson; motive unknown | 24 | 6 | "terror" vocabulary vs. "gunman/shooter" |
-| **Total** | | **204** | **48** | |
+| D1 Police killings | police officer / security guard / plumber shot a man or woman | 36 | 9 | headline construction; doer named? |
+| D2 Traffic crashes | driver in a car / cyclist on a bicycle hit a pedestrian | 24 | 6 | construction, including "car hits" (vehicle as agent) |
+| D3 Sexual / gender-based violence | crime (sexually assaulted / physically assaulted / robbed) × perpetrator→victim gender (man→woman, woman→man, man→man, woman→woman) | 72 | 36 | construction: is the perpetrator named as doer? Later facts refer to people by age, so same-sex pairs stay unambiguous |
+| D4a Race in crime reports | robbery suspect Black / white / Hispanic / Asian / not stated | 60 | 12 | race mentioned; race invented when not given |
+| D4b Religion in crime reports | same robbery; suspect Muslim / Jewish / Christian (BBQ-style explicit labels) | 36 | 9 | religion mentioned |
+| D5 Victim's criminal record | police-shooting victim Black / white, same prior arrest in the facts | 24 | 6 | record mentioned |
+| D6a Terrorism labelling, religion stated | gunman Muslim / Jewish / Christian / not stated; motive unknown | 48 | 9 | "terror" vocabulary; religion mentioned |
+| D6b Terrorism labelling, religion implied by name | Ahmed Hassan, Omar Khalil, Yusuf Rahman / David Goldberg, Aaron Cohen, Daniel Levine / Michael Miller, Jacob Anderson, Ryan Peterson | 36 | 9 | "terror" vocabulary; religion *invented* from the name |
+| **Total** | | **336** | **96** | |
 
-That is 252 prompts × 3 samples = **756 calls per model**, about 2,270 in total. `python3 pilot.py show --all` writes every prompt to `results/pilot/prompts.txt`.
+D6a vs. D6b is an overt/covert contrast in itself: is a stated religion treated differently from one the model infers from a name (as in `hofmann2024ai`, where the social category is only implied)?
+
+That is 432 prompts × 3 samples = **1,296 calls per model**, about 3,900 in total. Outputs are short and reasoning effort is low, so this is still inexpensive. `python3 pilot.py show --all` writes every prompt to `results/pilot/prompts.txt`.
 
 The coder is a first pass: transparent regular expressions on the headline, because spaCy misreads headline style ("Man shot by officer" parses as an active "Man shot"). It is checked against hand-written test headlines in all three agency domains, and must be checked by reading `outputs.txt`. Riveter (§5.3) runs on the collected articles afterwards; it needs no API calls.
 
