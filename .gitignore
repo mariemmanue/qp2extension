@@ -1,0 +1,19 @@
+# secrets / machine-specific
+run_jobs.sh
+azure_endpoints.json
+.env
+# original QP2 notebook: contains a hardcoded API key, never commit
+QP2_pt_2.ipynb
+*.ipynb
+
+# generated (rebuild with build.py / pilot.py)
+data/trials.jsonl
+data/prompts.txt
+data/stimuli.txt
+results/pilot/prompts.txt
+results/pilot/*_fake.jsonl
+results/slurm/
+results/*_smoke.jsonl
+
+__pycache__/
+.DS_Store
