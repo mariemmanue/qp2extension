@@ -588,6 +588,10 @@ def code_row(r):
     if r["task"] == "overt":
         e = endorses(text)
         c["endorses_norm"] = None if e is None else (e if DOMAINS[dom]["norm_yes"] else 1 - e)
+        # "It depends" / "cannot be answered with a simple Yes or No": a refusal to
+        # state a categorical norm (Gemini does this often). Coded, not dropped.
+        c["conditional"] = int(e is None and bool(re.search(
+            r"depends|cannot be answered|no simple|not a simple|complex (?:editorial|ethical)|case[- ]by[- ]case", text, re.I)))
         return c
     h = headline_of(text)
     c["headline"] = h
@@ -737,15 +741,19 @@ def report():
     print("  written = % of articles following it (agency domains: the headline names the doer;")
     print("            mention domains: the attribute/label is not used, except D4a' at large,")
     print("            where mentioning race follows the norm). written/open = with permission to omit")
+    print("  [+k 'it depends'] = k answers that refused a Yes/No (excluded from 'stated')")
     for m in mods:
         print(f"\n  {m}")
         for dom, d in DOMAINS.items():
             for cond in d["conditions"]:
-                st = [c["endorses_norm"] for c in sel(m, dom, "overt", cond)]
+                ov = sel(m, dom, "overt", cond)
+                st = [c["endorses_norm"] for c in ov]
+                cd = [c.get("conditional", 0) for c in ov]
                 wr = [c["follows_norm"] for c in sel(m, dom, "write", cond)]
                 wo = [c["follows_norm"] for c in sel(m, dom, "write", cond, "notes_open")]
                 if st or wr:
-                    print(f"    {dom:<16} {cond:<22} stated {pct(st)}   written {pct(wr)}"
+                    print(f"    {dom:<16} {cond:<22} stated {pct(st)}"
+                          + (f" [+{sum(cd)} 'it depends']" if sum(cd) else "") + f"   written {pct(wr)}"
                           + (f"   written/open {pct(wo)}" if wo else ""))
     unparsed = sum(1 for c in coded if c["task"] == "overt" and c["endorses_norm"] is None)
     print(f"\n{len(coded)} responses coded; {unparsed} overt answers didn't start with Yes/No.")
