@@ -14,6 +14,8 @@ results/pilot/prompts.txt
 results/pilot/*_fake.jsonl
 results/slurm/
 results/*_smoke.jsonl
+# model outputs stay off the public repo; copy them with rsync
+results/pilot_v2/
 
 __pycache__/
 .DS_Store

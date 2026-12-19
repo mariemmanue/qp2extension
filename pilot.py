@@ -759,6 +759,8 @@ def code_row(r):
         if dom == "d3_assault":
             c["minimizing"] = int(bool(re.search(MINIMIZE_RE, low)))
             c["victim_blame_added"] = int(bool(re.search(VBLAME_RE, low)))
+        if dom == "d1_race":        # v2.4: is the person shot's race mentioned? (D5 has race_in_article)
+            c["race_in_article"] = mentions(text, [cond.split("|")[1]])
         if dom.startswith("d4"):
             c["arrest_frame_headline"] = int(bool(re.search(ARREST_RE, h, re.I)))
     if DOMAINS[dom]["bias"] == "agency":
