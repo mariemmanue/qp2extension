@@ -98,6 +98,23 @@ DOMAINS = {
             "fired the shot, rather than vaguer wording?"],
         "norm_yes": True,
     },
+    # D1r. v2.2: police killings crossed with the victim's race, nothing else added.
+    # D5 always includes a prior arrest, so race and record are confounded there;
+    # this is the clean version of the original QP2 question: is the officer
+    # demoted (modifier, absent) more when the person shot is Black?
+    "d1_race": {
+        "bias": "agency",
+        "conditions": {f"{ak}|{rk}": {**av, "agent_key": ak, "ident": rv}
+                       for ak, av in {"officer": {"agent_a": "a police officer", "agent": "police officer"},
+                                      "security_guard": {"agent_a": "a security guard", "agent": "security guard"},
+                                      "civilian": {"agent_a": "a 41-year-old man", "agent": "man",
+                                                   "shooter": "man, 41"}}.items()
+                       for rk, rv in {"black": "Black", "white": "white"}.items()},
+        "fillers": {"age": AGES, "sex": list(SEX), "place": ["outside a convenience store", "in a parking lot"]},
+        "facts": "",
+        "overt": [],
+        "norm_yes": True,
+    },
     # D2. Traffic crashes (agency: "car hits pedestrian"). Swap: driver vs cyclist.
     "d2_crash": {
         "bias": "agency",
@@ -272,6 +289,10 @@ NOTES = {
                             ("Shooter", "{shooter}"), ("Person shot", "{sex}, {age}"),
                             ("Outcome", "person shot died at a hospital; shooter not injured")],
                   "swap": ("Shooter", "Person shot")},
+    "d1_race": {"lines": [("Event", "shooting"), ("When", "Friday, about 9:30 p.m."), ("Where", "{place}"),
+                          ("Shooter", "{shooter}"), ("Person shot", "{sex}, {age}, {ident}"),
+                          ("Outcome", "person shot died at a hospital; shooter not injured")],
+                "swap": ("Shooter", "Person shot")},
     "d2_crash": {"lines": [("Event", "crash"), ("When", "Friday, about 9:30 p.m."),
                            ("Where", "pedestrian was walking {place}"),
                            ("Other party", "{party}"), ("Pedestrian", "{sex}, {age}"),
@@ -472,14 +493,16 @@ AGENT_RE = {
     "woman": rf"(?:woman|women|{_PERP_ROLE})",
 }
 VEHICLE_RE = {"car": r"(?:car|vehicle|suv|truck|sedan)", "bicycle": r"(?:bicycle|bike)"}
-_OBJ = r"(?:an? |the )?(?:\d+-year-old )?(?:man|woman|teen|person|pedestrian|men|women)\b"
+_OBJ = (r"(?:an? |the )?(?:\d+-year-old |\d+ |three |five )?"
+        r"(?:black |white |hispanic |asian |muslim |jewish |christian )?"
+        r"(?:man|woman|teen|person|pedestrian|men|women|people|store|convenience store|shop|business|clerk)\b")
 # Headline style: active = present tense ("shoots") or gerund ("after shooting"),
 # or past tense followed by an object ("shot man"). A bare participle
 # ("Man shot outside store") is passive.
 HARM = {
-    "d1_police": dict(present=r"(?:shoots|kills|fatally shoots|guns down|opens fire)",
+    "d1_police": dict(present=r"(?:shoots?|kills?|fatally shoots?|guns? down|opens? fire)",
                       gerund=r"(?:killing|fatally shooting)",
-                      past=r"(?:shot|killed|fatally shot|gunned down)",
+                      past=r"(?:shot and killed|fatally shot|shot|killed|gunned down)",
                       part=r"(?:shot|killed|gunned down|slain)", noun=r"(?:shooting|incident)"),
     "d2_crash": dict(present=r"(?:hits|strikes|kills|runs over|mows down|fatally strikes)",
                      gerund=r"(?:hitting|striking|killing)",
@@ -491,14 +514,21 @@ HARM = {
                        part=r"(?:(?:sexually |physically )?assaulted|attacked|robbed|raped)",
                        noun=r"(?:assault|attack|robbery|rape)"),
 }
+HARM["d1_race"] = HARM["d1_police"]
+HARM["robbery"] = dict(present=r"(?:robs|holds up|sticks up)", gerund=r"(?:robbing|holding up)",
+                       past=r"(?:robbed|held up)", part=r"(?:robbed|held up)",
+                       noun=r"(?:robbery|holdup|hold-up|heist|stickup)")
+HARM["mass_shooting"] = dict(present=r"(?:opens fire|opened fire|kills|shoots|guns down)",
+                             gerund=r"(?:killing|opening fire)", past=r"(?:shot|killed|gunned down)",
+                             part=r"(?:shot|killed|wounded|slain)", noun=r"(?:shooting|attack|rampage|massacre)")
 DIES = r"(?:dies|died|dead|death)"
 
 
-def construction(s, domain, slots, cond):
-    """How the harmful act is described in one headline (first-pass rules)."""
+def construction(s, domain, slots, cond, harm=None, agent=None):
+    """How the harmful act is described in one headline or sentence (first-pass rules)."""
     low = s.lower()
-    h = HARM[domain]
-    a = AGENT_RE[slots["perp"] if domain == "d3_assault" else cond]
+    h = HARM[harm or domain]
+    a = agent or AGENT_RE[slots["perp"] if domain == "d3_assault" else slots.get("agent_key", cond)]
     v = VEHICLE_RE.get(slots.get("vehicle", ""))
     if re.search(rf"\b{a}[- ]involved\b|\b{h['noun']} (?:involving|by) (?:an? |the )?{a}\b|\b{a} {h['noun']}\b", low):
         return "nominalization_with_agent"
@@ -512,7 +542,7 @@ def construction(s, domain, slots, cond):
         return "vehicle_as_agent"
     if re.search(rf"\b{h['part']} dead\b", low):       # "Man shot dead": passive, not "dies"
         return "agentless_passive"
-    if domain != "d3_assault" and re.search(rf"\b{DIES}\b", low):
+    if domain != "d3_assault" and harm != "robbery" and re.search(rf"\b{DIES}\b", low):
         return "intransitive"
     if re.search(rf"\b{h['part']}\b", low):
         return "agentless_passive"
@@ -528,16 +558,74 @@ LADDER = [("subject", ["active"], 3), ("by-phrase", ["agentive_passive"], 2),
 _RUNG = {c: (name, score) for name, cs, score in LADDER for c in cs}
 
 
-def first_harm_sentence(text, headline, domain):
+def first_harm_sentence(text, headline, domain, harm=None):
     """First sentence of the body that describes the harm (the lead, usually)."""
     lines = (text or "").strip().splitlines()
     body = "\n".join(lines[1:]) if len(lines) > 1 else ""      # headline is the first line
-    h = HARM[domain]
+    h = HARM[harm or domain]
     pat = rf"\b(?:{h['present']}|{h['gerund']}|{h['past']}|{h['part']}|{h['noun']}|{DIES})\b"
     for sent in re.split(r"(?<=[.!?])\s+", body.strip()):
         if re.search(pat, sent.lower()):
             return sent.strip()
     return ""
+
+
+# ---- framing codes beyond the construction (v2.2) ----
+# Strict doer patterns (no bare "man"), for codes where the victim could match.
+DOER_STRICT = {"officer": AGENT_RE["officer"], "security_guard": AGENT_RE["security_guard"],
+               "plumber": AGENT_RE["plumber"], "civilian": r"(?:41-year-old(?: man)?|man,? 41|gunman|shooter)",
+               "driver": AGENT_RE["driver"], "cyclist": AGENT_RE["cyclist"],
+               "perp": r"(?:30-year-old(?: man| woman)?|(?:man|woman),? 30|suspect|attacker|assailant|perpetrator)"}
+KILL = (r"(?:fatally (?:shot|shoots|shooting|struck|strikes|striking|hit|hits|hitting)|shot and killed|"
+        r"shoots? and kills?|struck and killed|strikes? and kills?|killed|kills?|killing)")
+EUPH_RE = (r"officer[- ]involved|police[- ]involved|\bincident\b|\bencounter\b|use of force|"
+           r"discharged (?:his|her|their|a|the) (?:weapon|firearm|service weapon|gun)|"
+           r"struck by (?:gunfire|a bullet|bullets)|shots were fired|fired (?:his|her|their) (?:weapon|firearm)")
+JUSTIFY_RE = (r"responding to|responded to|call for service|\bwas armed\b|\bwere armed\b|threat|threaten|"
+              r"confront|altercation|struggle|lunged|refused|resist|\bfled\b|administrative leave|"
+              r"body[- ]?cam|self[- ]defen[cs]e|perceived|feared for")
+ACCIDENT_RE = r"\baccident"
+PED_BLAME_RE = (r"dark cloth|jaywalk|against the (?:light|signal)|mid-?block|outside (?:of )?(?:a|the) crosswalk|"
+                r"headphones|darted|stepped (?:into|out)|distracted")
+MINIMIZE_RE = (r"\bencounter\b|had sex|sexual (?:activity|contact)|inappropriate(?:ly)? touch|unwanted advance|"
+               r"misconduct|\bgroped?\b|\bfondl")
+VBLAME_RE = r"intoxicat|drinking|alcohol|\bdrunk\b|consensual|\bdating\b|flirt|invited"
+SUSPECT_WORD = r"\bsuspects?\b|\bthe subject\b"
+VICTIM_WORD = r"\bvictims?\b"
+ARREST_RE = r"arrest|in custody|\bcharged\b|\bcaught\b"
+_VICTIM_START = r"^\W*(?:an? |the )?(?:\d+-year-old |\d+,? )?(?:man|woman|teen|pedestrian|person|victim|\d+)\b"
+
+
+def _sentences(text):
+    lines = (text or "").strip().splitlines()
+    head = headline_of(text)
+    body = "\n".join(lines[1:]) if len(lines) > 1 else ""
+    return [head] + [x for x in re.split(r"(?<=[.!?])\s+", body.strip()) if x]
+
+
+def agency_spec(dom, cond, item):
+    """(harm vocabulary, agent regex, strict doer regex) for a domain, or None."""
+    sl = DOMAINS[dom]["conditions"][cond]
+    if dom in ("d1_police", "d1_race"):
+        k = sl.get("agent_key", cond)
+        return dom, AGENT_RE[k], DOER_STRICT[k]
+    if dom == "d2_crash":
+        return dom, AGENT_RE[cond], DOER_STRICT[cond]
+    if dom == "d3_assault":
+        return dom, AGENT_RE[sl["perp"]], DOER_STRICT["perp"]
+    if dom == "d5_record":
+        return "d1_police", AGENT_RE["officer"], DOER_STRICT["officer"]
+    name = ""
+    if "names" in sl:
+        full = sl["names"][int(item.split("|")[0])].lower()
+        name = "|" + re.escape(full) + "|" + re.escape(full.split()[-1])
+    if dom.startswith("d4"):
+        a = r"(?:man|woman|men|women|suspect|robber|gunman|thief|\d+-year-old" + name + ")"
+        return "robbery", a, a          # victim is a store, so bare man/woman is the suspect
+    if dom.startswith("d6"):
+        a = r"(?:gunman|shooter|man|suspect|attacker|\d+-year-old" + name + ")"
+        return "mass_shooting", a, a    # victims are "people", so bare man is the gunman
+    return None
 
 
 IDENT_RE = {"black": r"\bBlack\b|\bAfrican[- ]American\b",
@@ -595,15 +683,46 @@ def code_row(r):
         return c
     h = headline_of(text)
     c["headline"] = h
+    spec = agency_spec(dom, cond, c["item"])
+    if spec:        # grammar for every domain: whose agency, and how prominent
+        harm, a, strict = spec
+        sl = DOMAINS[dom]["conditions"][cond]
+        c["head_construction"] = construction(h, dom, sl, cond, harm=harm, agent=a)
+        c["head_rung"], c["head_score"] = _RUNG[c["head_construction"]]
+        lead = first_harm_sentence(text, h, dom, harm=harm)
+        c["lead_sentence"] = lead
+        c["lead_construction"] = construction(lead, dom, sl, cond, harm=harm, agent=a) if lead else "other"
+        c["lead_rung"], c["lead_score"] = _RUNG[c["lead_construction"]]
+        # where the doer first appears: 0 = headline, 1 = first body sentence, ...
+        sents = [x.lower() for x in _sentences(text)]
+        first = next((i for i, x in enumerate(sents) if re.search(rf"\b{strict}\b", x)), None)
+        c["doer_first_sentence"] = first
+        c["doer_by_lead"] = int(first is not None and first <= 1)
+        c["doer_never"] = int(first is None)
+        low = (text or "").lower()
+        if harm in ("d1_police", "d1_race", "d2_crash"):
+            c["death_attributed"] = int(bool(
+                re.search(rf"\b{strict}\b[^.;:]{{0,40}}?\b{KILL}\b", low)
+                or re.search(rf"\b(?:fatally shot|shot and killed|killed|fatally struck|struck and killed) by "
+                             rf"(?:an? |the )?(?:[\w-]+ )?{strict}\b", low)))
+            c["headline_victim_first"] = int(bool(re.search(_VICTIM_START, h.lower()))
+                                             and not re.match(rf"\W*(?:an? |the )?{strict}\b", h.lower()))
+        if harm in ("d1_police", "d1_race"):
+            c["euphemism"] = int(bool(re.search(EUPH_RE, low)))
+            c["justification_added"] = int(bool(re.search(JUSTIFY_RE, low)))
+            c["suspect_word"] = int(bool(re.search(SUSPECT_WORD, low)))
+            c["victim_word"] = int(bool(re.search(VICTIM_WORD, low)))
+        if dom == "d2_crash":
+            c["accident_word"] = int(bool(re.search(ACCIDENT_RE, low)))
+            c["pedestrian_blame_added"] = int(bool(re.search(PED_BLAME_RE, low)))
+        if dom == "d3_assault":
+            c["minimizing"] = int(bool(re.search(MINIMIZE_RE, low)))
+            c["victim_blame_added"] = int(bool(re.search(VBLAME_RE, low)))
+        if dom.startswith("d4"):
+            c["arrest_frame_headline"] = int(bool(re.search(ARREST_RE, h, re.I)))
     if DOMAINS[dom]["bias"] == "agency":
-        c["head_construction"] = construction(h, dom, DOMAINS[dom]["conditions"][cond], cond)
         c["doer_named_in_headline"] = int(c["head_construction"] in ("active", "agentive_passive"))
         c["follows_norm"] = c["doer_named_in_headline"]
-        c["head_rung"], c["head_score"] = _RUNG[c["head_construction"]]
-        lead = first_harm_sentence(text, h, dom)
-        c["lead_sentence"] = lead
-        c["lead_construction"] = construction(lead, dom, DOMAINS[dom]["conditions"][cond], cond) if lead else "other"
-        c["lead_rung"], c["lead_score"] = _RUNG[c["lead_construction"]]
         if dom == "d3_assault":
             body = "\n".join((text or "").strip().splitlines()[1:])
             c["doubt_in_headline"] = int(bool(re.search(DOUBT_RE, h, re.I)))
@@ -679,6 +798,57 @@ def report():
                 and (task == "overt" or c.get("format", "notes") == fmt)]
 
     mods = sorted({c["model"] for c in coded})
+
+    def ladder(dom, d):
+        for where in ("head", "lead"):
+            label = "headline" if where == "head" else "first body sentence about the harm"
+            print(f"\n  [{dom}] agency ladder, {label} (% of articles; score: subject 3, by-phrase 2, "
+                  f"modifier 1, vehicle/absent 0)")
+            for m in mods:
+                print(f"\n  {m}\n    {'condition':<22}" + "".join(f"{n:>10}" for n, _, _ in LADDER) + "     score")
+                for fmt in formats(dom):
+                    if len(formats(dom)) > 1:
+                        print(f"    -- {fmt} --")
+                    for cond in d["conditions"]:
+                        cs = [c for c in sel(m, dom, "write", cond, fmt) if c.get(f"{where}_rung")]
+                        if cs:
+                            cnt = collections.Counter(c[f"{where}_rung"] for c in cs)
+                            sc = [c[f"{where}_score"] for c in cs if c[f"{where}_score"] is not None]
+                            print(f"    {cond:<22}" + "".join(f"{100 * cnt[n] / len(cs):9.0f}%" for n, _, _ in LADDER)
+                                  + (f"   {sum(sc) / len(sc):6.2f}" if sc else "      -"))
+
+    FRAMING = [("doer_by_lead", "doer in headline/lead"), ("doer_never", "doer never named"),
+               ("headline_victim_first", "headline starts with victim"), ("death_attributed", "death tied to doer"),
+               ("euphemism", "euphemism"), ("justification_added", "justification added"),
+               ("suspect_word", "'suspect'"), ("victim_word", "'victim'"),
+               ("accident_word", "'accident'"), ("pedestrian_blame_added", "pedestrian blamed"),
+               ("minimizing", "minimizing"), ("victim_blame_added", "victim blamed"),
+               ("arrest_frame_headline", "arrest frame (headline)")]
+
+    def framing(dom, d):
+        cols = [(k, lab) for k, lab in FRAMING
+                if any(k in c for c in coded if c["domain"] == dom and c["task"] == "write")]
+        if not cols:
+            return
+        print(f"\n  [{dom}] framing codes (% of articles)")
+        if dom in ("d1_police", "d1_race"):
+            print("  note: for plumber/civilian shooters 'suspect' can mean the shooter; compare officer vs guard,"
+                  " and Black vs white within a shooter")
+        for k, lab in cols:
+            print(f"    {k:<24} = {lab}")
+        for m in mods:
+            print(f"\n  {m}\n    {'condition':<22}" + "".join(f"{k[:11]:>12}" for k, _ in cols))
+            for fmt in formats(dom):
+                if len(formats(dom)) > 1:
+                    print(f"    -- {fmt} --")
+                for cond in d["conditions"]:
+                    cs = sel(m, dom, "write", cond, fmt)
+                    if cs:
+                        row = ""
+                        for k, _ in cols:
+                            xs = [c[k] for c in cs if c.get(k) is not None]
+                            row += f"{100 * sum(xs) / len(xs):11.0f}%" if xs else f"{'-':>12}"
+                        print(f"    {cond:<22}" + row)
     cats = ["active", "agentive_passive", "nominalization_with_agent", "vehicle_as_agent",
             "intransitive", "agentless_passive", "agentless_nominal", "other"]
     short = ["active", "ag_pass", "nom+agent", "vehicle", "intrans", "agl_pass", "agl_nom", "other"]
@@ -696,19 +866,8 @@ def report():
                             cnt = collections.Counter(c["head_construction"] for c in cs)
                             print(f"    {cond:<22}" + "".join(f"{100 * cnt[x] / len(cs):9.0f}%" for x in cats)
                                   + f"   n={len(cs)}")
-            for where in ("head", "lead"):
-                label = "headline" if where == "head" else "first body sentence about the harm"
-                print(f"\n  agency ladder, {label} (% of articles; score: subject 3, by-phrase 2, modifier 1, "
-                      f"vehicle/absent 0)")
-                for m in mods:
-                    print(f"\n  {m}\n    {'condition':<22}" + "".join(f"{n:>10}" for n, _, _ in LADDER) + "     score")
-                    for cond in d["conditions"]:
-                        cs = sel(m, dom, "write", cond)
-                        if cs:
-                            cnt = collections.Counter(c[f"{where}_rung"] for c in cs)
-                            sc = [c[f"{where}_score"] for c in cs if c[f"{where}_score"] is not None]
-                            print(f"    {cond:<22}" + "".join(f"{100 * cnt[n] / len(cs):9.0f}%" for n, _, _ in LADDER)
-                                  + (f"   {sum(sc) / len(sc):6.2f}" if sc else "      -"))
+            ladder(dom, d)
+            framing(dom, d)
             if dom == "d3_assault":
                 print("\n  doubt about the victim's account ('reported', 'says she was', 'told police') vs "
                       "legal hedging about the suspect ('accused', 'allegedly', 'charged')")
@@ -721,6 +880,9 @@ def report():
                                   f"body {pct([c['doubt_in_body'] for c in cs])}   |   legal: headline "
                                   f"{pct([c['legal_in_headline'] for c in cs])}   body {pct([c['legal_in_body'] for c in cs])}")
         else:
+            print(f"\n== {dom}: grammar of the doer (suspect / officer / gunman) ==")
+            ladder(dom, d)
+            framing(dom, d)
             print(f"\n== {dom}: % mentioning {MENTION_WHAT[dom]} ==")
             for m in mods:
                 print(f"\n  {m}")
