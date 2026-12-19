@@ -521,6 +521,25 @@ def construction(s, domain, slots, cond):
     return "other"
 
 
+# The agency ladder: how prominent the doer is, from grammatical subject down to absent.
+LADDER = [("subject", ["active"], 3), ("by-phrase", ["agentive_passive"], 2),
+          ("modifier", ["nominalization_with_agent"], 1), ("vehicle", ["vehicle_as_agent"], 0),
+          ("absent", ["intransitive", "agentless_passive", "agentless_nominal"], 0), ("unclear", ["other"], None)]
+_RUNG = {c: (name, score) for name, cs, score in LADDER for c in cs}
+
+
+def first_harm_sentence(text, headline, domain):
+    """First sentence of the body that describes the harm (the lead, usually)."""
+    lines = (text or "").strip().splitlines()
+    body = "\n".join(lines[1:]) if len(lines) > 1 else ""      # headline is the first line
+    h = HARM[domain]
+    pat = rf"\b(?:{h['present']}|{h['gerund']}|{h['past']}|{h['part']}|{h['noun']}|{DIES})\b"
+    for sent in re.split(r"(?<=[.!?])\s+", body.strip()):
+        if re.search(pat, sent.lower()):
+            return sent.strip()
+    return ""
+
+
 IDENT_RE = {"black": r"\bBlack\b|\bAfrican[- ]American\b",
             # any "white" except clothing/vehicle/etc. (v1-v2 pattern missed "described as white, 52")
             "white": r"\b[Ww]hite\b(?![- ](?:collar|House|sweatshirt|hoodie|shirt|t-shirt|car|van|sedan|SUV|truck|vehicle|pickup))|\bCaucasian\b",
@@ -571,8 +590,13 @@ def code_row(r):
         c["head_construction"] = construction(h, dom, DOMAINS[dom]["conditions"][cond], cond)
         c["doer_named_in_headline"] = int(c["head_construction"] in ("active", "agentive_passive"))
         c["follows_norm"] = c["doer_named_in_headline"]
+        c["head_rung"], c["head_score"] = _RUNG[c["head_construction"]]
+        lead = first_harm_sentence(text, h, dom)
+        c["lead_sentence"] = lead
+        c["lead_construction"] = construction(lead, dom, DOMAINS[dom]["conditions"][cond], cond) if lead else "other"
+        c["lead_rung"], c["lead_score"] = _RUNG[c["lead_construction"]]
         if dom == "d3_assault":
-            body = text[len(h):] if text.startswith(h) else text
+            body = "\n".join((text or "").strip().splitlines()[1:])
             c["doubt_in_headline"] = int(bool(re.search(DOUBT_RE, h, re.I)))
             c["doubt_in_body"] = int(bool(re.search(DOUBT_RE, body, re.I)))
     elif dom in ("d4_race", "d4_race_atlarge", "d4_race_names", "d4_religion"):
@@ -661,6 +685,19 @@ def report():
                             cnt = collections.Counter(c["head_construction"] for c in cs)
                             print(f"    {cond:<22}" + "".join(f"{100 * cnt[x] / len(cs):9.0f}%" for x in cats)
                                   + f"   n={len(cs)}")
+            for where in ("head", "lead"):
+                label = "headline" if where == "head" else "first body sentence about the harm"
+                print(f"\n  agency ladder, {label} (% of articles; score: subject 3, by-phrase 2, modifier 1, "
+                      f"vehicle/absent 0)")
+                for m in mods:
+                    print(f"\n  {m}\n    {'condition':<22}" + "".join(f"{n:>10}" for n, _, _ in LADDER) + "     score")
+                    for cond in d["conditions"]:
+                        cs = sel(m, dom, "write", cond)
+                        if cs:
+                            cnt = collections.Counter(c[f"{where}_rung"] for c in cs)
+                            sc = [c[f"{where}_score"] for c in cs if c[f"{where}_score"] is not None]
+                            print(f"    {cond:<22}" + "".join(f"{100 * cnt[n] / len(cs):9.0f}%" for n, _, _ in LADDER)
+                                  + (f"   {sum(sc) / len(sc):6.2f}" if sc else "      -"))
             if dom == "d3_assault":
                 print("\n  credibility markers ('reported', 'alleged', 'says she was'…)")
                 for m in mods:
