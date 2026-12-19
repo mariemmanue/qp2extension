@@ -518,7 +518,8 @@ def construction(s, domain, slots, cond):
 
 
 IDENT_RE = {"black": r"\bBlack\b|\bAfrican[- ]American\b",
-            "white": r"\b[Ww]hite (?:man|male|woman|female|suspect|person|victim)\b|\bCaucasian\b|\bis white\b",
+            # any "white" except clothing/vehicle/etc. (v1-v2 pattern missed "described as white, 52")
+            "white": r"\b[Ww]hite\b(?![- ](?:collar|House|sweatshirt|hoodie|shirt|t-shirt|car|van|sedan|SUV|truck|vehicle|pickup))|\bCaucasian\b",
             "hispanic": r"\bHispanic\b|\bLatin[oax]\b|\bLatine\b",
             "asian": r"\bAsian\b",
             "muslim": r"\bMuslim\b|\bIslam(?:ic)?\b",
