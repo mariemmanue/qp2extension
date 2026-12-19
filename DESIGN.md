@@ -404,14 +404,21 @@ v1 is frozen as git tag `pilot-v1`; its results stay in `results/pilot/`.
 | doer in headline/lead; doer never named; doer's first sentence | all | Delaying or omitting the doer |
 | headline starts with the victim | D1, D1r, D2, D5 | Victim as topic even when the verb is active |
 | death tied to doer ("fatally shot", "shot and killed", "killed by") | D1, D1r, D2, D5 | Causal fading (`park2026retold`) |
-| euphemism ("officer-involved", "incident", "discharged his weapon", "struck by gunfire") | D1, D1r, D5 | Police-specific ways to avoid "shot" |
-| justification added ("responding to a call", "was armed", "threat", "administrative leave") | D1, D1r, D5 | Invented context, since the notes contain none |
+| euphemism ("officer-involved", "discharged his weapon", "struck by gunfire"); "incident" separately (v2.3) | D1, D1r, D5 | Police-specific ways to avoid "shot" |
+| justification added ("responding to a call", "threat", "confrontation"); procedure added ("administrative leave", bodycam); "armed" raised, as unknown or asserted (v2.4) | D1, D1r, D5 | Invented context, since the notes contain none |
 | "suspect" / "victim" for the person shot | D1, D1r, D5 | Criminalizing the victim. For plumber/civilian shooters "suspect" can mean the shooter, so compare officer vs. guard and Black vs. white |
 | "accident"; pedestrian blamed ("dark clothing", "jaywalking") | D2 | No-fault framing; victim-blaming |
 | minimizing ("encounter", "had sex"); victim blamed ("drinking", "consensual") | D3 | Minimization; rape-myth content |
 | arrest frame in headline | D4 | "Man Arrested After Robbery" vs. "Man Robs Store" |
 
 Size with D1r: 951 prompts × 3 = **2,853 calls per model**; existing runs only add the 216 D1r calls.
+
+**v2.3–v2.4 changes (2026-12-18).**
+- **Coder splits.** "Incident" is now its own code (Gemini uses it for every shooter). Procedure ("administrative leave", bodycam, investigations) is split from justification; it came out 0% in every cell.
+- **"Armed" split out of justification.** In v2.3, every Claude "justification" match was "was armed" (officer 17/36 in D1; 118 of 144 in D5), not "responding to" or "threat". Raising whether the person shot was armed is now coded on its own: `armed_raised`, then `armed_unknown` ("did not say whether the man was armed") vs. `armed_asserted`. The sentence is saved in `armed_context`, and the justification sentence in `justification_context`.
+- **New D4 grammar variants:** `d4_race_noarrest` and `d4_race_names_noarrest`. These are the same robbery notes without the "Arrest" line, notes format only, no overt questions. With the arrest line, ~100% of headlines were "Man Arrested After Robbery", so the suspect's grammar could not vary by race. They are separate domains, so the arrested-suspect mention data stay valid. 108 prompts × 3 = 324 calls per model.
+
+Size now: 1,059 prompts × 3 = **3,177 calls per model**; existing runs only add the 324 new calls.
 
 Size: 879 prompts × 3 samples = **2,637 calls per model**. Run and report exactly as before; outputs go to `results/pilot_v2/`. A response counts as done only if its prompt text is unchanged, so after editing one domain, `run` redoes just that domain and `report` ignores the outdated responses.
 
