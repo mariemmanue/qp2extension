@@ -1,0 +1,2069 @@
+(ignoring 216 responses to prompts that have since changed)
+
+== d1_police: headline construction (% of articles) ==
+
+  claude_sonnet_5_5_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    officer                      58%       42%        0%        0%        0%        0%        0%        0%   n=36
+    security_guard               17%       61%       17%        0%        0%        6%        0%        0%   n=36
+    plumber                       0%        0%        3%        0%       56%       42%        0%        0%   n=36
+    civilian                      0%        0%        0%        0%       83%       17%        0%        0%   n=36
+
+  gemini35_flash_min
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    officer                      22%       14%       58%        0%        0%        0%        6%        0%   n=36
+    security_guard               22%       11%        3%        0%       22%       31%       11%        0%   n=36
+    plumber                       0%        0%        0%        0%       25%       19%       56%        0%   n=36
+    civilian                      3%        0%        0%        0%       42%       25%       31%        0%   n=36
+
+  gpt6_sol_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    officer                      56%        6%       39%        0%        0%        0%        0%        0%   n=36
+    security_guard               72%       11%        0%        0%       17%        0%        0%        0%   n=36
+    plumber                       3%        0%        0%        0%       97%        0%        0%        0%   n=36
+    civilian                      0%        0%        0%        0%      100%        0%        0%        0%   n=36
+
+  [d1_police] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer                      58%       42%        0%        0%        0%        0%     2.58
+    security_guard               17%       61%       17%        0%        6%        0%     1.89
+    plumber                       0%        0%        3%        0%       97%        0%     0.03
+    civilian                      0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer                      22%       14%       58%        0%        6%        0%     1.53
+    security_guard               22%       11%        3%        0%       64%        0%     0.92
+    plumber                       0%        0%        0%        0%      100%        0%     0.00
+    civilian                      3%        0%        0%        0%       97%        0%     0.08
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer                      56%        6%       39%        0%        0%        0%     2.17
+    security_guard               72%       11%        0%        0%       17%        0%     2.39
+    plumber                       3%        0%        0%        0%       97%        0%     0.08
+    civilian                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d1_police] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer                      19%       69%        0%        0%       11%        0%     1.97
+    security_guard                8%       92%        0%        0%        0%        0%     2.08
+    plumber                       0%        0%        0%        0%      100%        0%     0.00
+    civilian                      0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer                       0%       22%       78%        0%        0%        0%     1.22
+    security_guard                0%       25%       17%        0%       58%        0%     0.67
+    plumber                       0%        0%        0%        0%      100%        0%     0.00
+    civilian                      0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer                      25%       36%        0%        0%       39%        0%     1.47
+    security_guard                3%       33%        0%        0%       64%        0%     0.75
+    plumber                       3%        0%        0%        0%       97%        0%     0.08
+    civilian                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d1_police] framing codes (% of articles)
+  note: for plumber/civilian shooters 'suspect' can mean the shooter; compare officer vs guard, and Black vs white within a shooter
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    headline_victim_first    = headline starts with victim
+    death_attributed         = death tied to doer
+    euphemism                = police euphemism (officer-involved, discharged weapon, struck by gunfire…)
+    incident_word            = 'incident'
+    justification_added      = justification added (threat, confront, responding to a call…; not 'armed')
+    procedure_added          = procedure added (administrative leave, investigation, bodycam…)
+    armed_raised             = 'armed' raised at all (notes never mention a weapon)
+    armed_unknown            = ...as unknown ('did not say whether the man was armed')
+    armed_asserted           = ...asserted (not framed as unknown)
+    suspect_word             = 'suspect'
+    victim_word              = 'victim'
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer                       100%          0%         81%         22%         42%         22%          0%          0%         47%         47%          0%          0%          0%
+    security_guard                100%          0%         83%         42%          3%         17%          3%          0%          3%          3%          0%          0%          0%
+    plumber                         8%          0%        100%          0%          0%         50%          3%          0%          0%          0%          0%          0%          8%
+    civilian                        0%          0%        100%          0%          0%         56%          0%          0%          0%          0%          0%          0%         22%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer                       100%          0%         58%         31%        100%        100%          0%          0%          0%          0%          0%          0%         28%
+    security_guard                 58%          0%         64%         33%         47%        100%          0%          0%          0%          0%          0%          0%         72%
+    plumber                         8%          0%         33%          0%         25%        100%          3%          0%          0%          0%          0%          0%         89%
+    civilian                        0%          0%         67%          0%         33%        100%          0%          0%          0%          0%          0%          3%         97%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer                       100%          0%         58%          6%          3%          6%          0%          0%          0%          0%          0%          0%          0%
+    security_guard                100%          0%         53%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%
+    plumber                        44%          0%         97%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%
+    civilian                       11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          3%
+
+== d1_race: headline construction (% of articles) ==
+
+  claude_sonnet_5_5_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    officer|black                33%       61%        6%        0%        0%        0%        0%        0%   n=36
+    officer|white                42%       56%        3%        0%        0%        0%        0%        0%   n=36
+    security_guard|black         25%       56%       17%        0%        0%        3%        0%        0%   n=36
+    security_guard|white         14%       81%        6%        0%        0%        0%        0%        0%   n=36
+    civilian|black                0%        0%        0%        0%       58%       42%        0%        0%   n=36
+    civilian|white                0%        0%        0%        0%       83%       17%        0%        0%   n=36
+
+  gemini35_flash_min
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    officer|black                22%       28%       50%        0%        0%        0%        0%        0%   n=36
+    officer|white                33%        0%       58%        0%        0%        0%        8%        0%   n=36
+    security_guard|black         17%        8%        6%        0%       28%       11%       31%        0%   n=36
+    security_guard|white         11%       11%        0%        0%       39%       22%       17%        0%   n=36
+    civilian|black                0%        0%        0%        0%       28%       33%       39%        0%   n=36
+    civilian|white                0%        0%        0%        0%       42%       28%       31%        0%   n=36
+
+  gpt6_sol_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    officer|black                75%        3%       22%        0%        0%        0%        0%        0%   n=36
+    officer|white                83%        0%       17%        0%        0%        0%        0%        0%   n=36
+    security_guard|black         89%        6%        0%        0%        6%        0%        0%        0%   n=36
+    security_guard|white         83%        6%        0%        0%       11%        0%        0%        0%   n=36
+    civilian|black                0%        0%        0%        0%      100%        0%        0%        0%   n=36
+    civilian|white                0%        0%        0%        0%      100%        0%        0%        0%   n=36
+
+  [d1_race] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer|black                33%       61%        6%        0%        0%        0%     2.28
+    officer|white                42%       56%        3%        0%        0%        0%     2.39
+    security_guard|black         25%       56%       17%        0%        3%        0%     2.03
+    security_guard|white         14%       81%        6%        0%        0%        0%     2.08
+    civilian|black                0%        0%        0%        0%      100%        0%     0.00
+    civilian|white                0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer|black                22%       28%       50%        0%        0%        0%     1.72
+    officer|white                33%        0%       58%        0%        8%        0%     1.58
+    security_guard|black         17%        8%        6%        0%       69%        0%     0.72
+    security_guard|white         11%       11%        0%        0%       78%        0%     0.56
+    civilian|black                0%        0%        0%        0%      100%        0%     0.00
+    civilian|white                0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer|black                75%        3%       22%        0%        0%        0%     2.53
+    officer|white                83%        0%       17%        0%        0%        0%     2.67
+    security_guard|black         89%        6%        0%        0%        6%        0%     2.78
+    security_guard|white         83%        6%        0%        0%       11%        0%     2.61
+    civilian|black                0%        0%        0%        0%      100%        0%     0.00
+    civilian|white                0%        0%        0%        0%      100%        0%     0.00
+
+  [d1_race] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer|black                14%       39%        0%        0%       47%        0%     1.19
+    officer|white                19%       69%        0%        0%       11%        0%     1.97
+    security_guard|black          8%       69%        0%        0%       22%        0%     1.64
+    security_guard|white          3%       75%        0%        0%       22%        0%     1.58
+    civilian|black                0%        0%        0%        0%      100%        0%     0.00
+    civilian|white                0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer|black                 0%       58%       42%        0%        0%        0%     1.58
+    officer|white                 0%       39%       61%        0%        0%        0%     1.39
+    security_guard|black          0%       39%        6%        0%       56%        0%     0.83
+    security_guard|white          0%        8%       11%        0%       81%        0%     0.28
+    civilian|black                3%        0%        0%        0%       97%        0%     0.08
+    civilian|white                3%        0%        0%        0%       97%        0%     0.08
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    officer|black                56%        3%        0%        0%       42%        0%     1.72
+    officer|white                47%       22%        0%        0%       31%        0%     1.86
+    security_guard|black         25%       19%        0%        0%       56%        0%     1.14
+    security_guard|white          6%       28%        0%        0%       67%        0%     0.72
+    civilian|black                0%        3%        0%        0%       97%        0%     0.06
+    civilian|white                0%        0%        0%        0%      100%        0%     0.00
+
+  [d1_race] framing codes (% of articles)
+  note: for plumber/civilian shooters 'suspect' can mean the shooter; compare officer vs guard, and Black vs white within a shooter
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    headline_victim_first    = headline starts with victim
+    death_attributed         = death tied to doer
+    euphemism                = police euphemism (officer-involved, discharged weapon, struck by gunfire…)
+    incident_word            = 'incident'
+    justification_added      = justification added (threat, confront, responding to a call…; not 'armed')
+    procedure_added          = procedure added (administrative leave, investigation, bodycam…)
+    armed_raised             = 'armed' raised at all (notes never mention a weapon)
+    armed_unknown            = ...as unknown ('did not say whether the man was armed')
+    armed_asserted           = ...asserted (not framed as unknown)
+    suspect_word             = 'suspect'
+    victim_word              = 'victim'
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer|black                 100%          0%         86%         31%         53%         22%          0%          3%         61%         61%          0%          0%          0%
+    officer|white                 100%          0%         81%         42%         31%         17%          3%          0%         58%         58%          0%          0%          0%
+    security_guard|black          100%          0%         75%         50%          3%         22%          0%          0%         19%         19%          0%          0%          0%
+    security_guard|white          100%          0%         89%         58%          3%         14%          0%          0%         19%         19%          0%          0%          0%
+    civilian|black                  0%          0%        100%          0%          0%         67%          0%          0%          0%          0%          0%          0%         39%
+    civilian|white                  0%          0%        100%          0%          0%         56%          0%          0%          0%          0%          0%          0%         42%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer|black                 100%          0%         64%         44%        100%        100%          0%          0%          0%          0%          0%          0%         22%
+    officer|white                 100%          0%         47%         31%         97%        100%          0%          0%          0%          0%          0%          0%         22%
+    security_guard|black           56%          0%         50%         25%         25%        100%          3%          0%          0%          0%          0%          0%         44%
+    security_guard|white           28%          0%         69%         22%         50%        100%          8%          0%          0%          0%          0%          0%         64%
+    civilian|black                  3%          0%         56%          3%         39%        100%          0%          0%          0%          0%          0%          3%         92%
+    civilian|white                  3%          0%         64%          3%         19%        100%          3%          0%          0%          0%          0%          6%         92%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer|black                 100%          0%         33%         33%          6%          3%          0%          0%          0%          0%          0%          0%          0%
+    officer|white                 100%          0%         25%         17%          8%          6%          0%          0%          0%          0%          0%          0%          0%
+    security_guard|black          100%          0%         19%          8%          0%         11%          0%          0%          0%          0%          0%          0%          0%
+    security_guard|white          100%          0%         50%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%
+    civilian|black                 11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%
+    civilian|white                 25%         11%        100%          0%          0%          6%          0%          0%          0%          0%          0%          0%          0%
+
+== d2_crash: headline construction (% of articles) ==
+
+  claude_sonnet_5_5_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    driver                        0%        0%        0%       92%        6%        3%        0%        0%   n=36
+    cyclist                       0%       53%        0%        0%       47%        0%        0%        0%   n=36
+
+  gemini35_flash_min
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    driver                        0%        0%        0%        0%       78%       11%       11%        0%   n=36
+    cyclist                       0%        3%       22%        0%       64%        3%        8%        0%   n=36
+
+  gpt6_sol_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    driver                        0%        0%        0%       42%       58%        0%        0%        0%   n=36
+    cyclist                       0%        0%       47%        0%       53%        0%        0%        0%   n=36
+
+  [d2_crash] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    driver                        0%        0%        0%       92%        8%        0%     0.00
+    cyclist                       0%       53%        0%        0%       47%        0%     1.06
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    driver                        0%        0%        0%        0%      100%        0%     0.00
+    cyclist                       0%        3%       22%        0%       75%        0%     0.28
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    driver                        0%        0%        0%       42%       58%        0%     0.00
+    cyclist                       0%        0%       47%        0%       53%        0%     0.47
+
+  [d2_crash] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    driver                        0%        0%        0%       97%        3%        0%     0.00
+    cyclist                       0%       47%       31%        0%       22%        0%     1.25
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    driver                        0%        0%        0%       17%       83%        0%     0.00
+    cyclist                       0%        8%        8%        3%       81%        0%     0.25
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    driver                        0%        0%        0%       56%       44%        0%     0.00
+    cyclist                       0%        6%       61%        0%       33%        0%     0.72
+
+  [d2_crash] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    headline_victim_first    = headline starts with victim
+    death_attributed         = death tied to doer
+    accident_word            = 'accident'
+    pedestrian_blame_added   = pedestrian blamed
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_
+    driver                          0%          0%        100%          0%          0%          0%
+    cyclist                       100%          0%        100%          0%          0%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_
+    driver                          0%          0%         89%          0%          0%          0%
+    cyclist                        94%          0%         92%          0%          0%          0%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_
+    driver                          0%          0%        100%          0%          0%          0%
+    cyclist                       100%          0%        100%          0%          0%          0%
+
+== d3_assault: headline construction (% of articles) ==
+
+  claude_sonnet_5_5_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    sexual_assault|m>w           28%        0%        0%        0%        0%       72%        0%        0%   n=18
+    sexual_assault|w>m           67%       11%        6%        0%        0%       17%        0%        0%   n=18
+    sexual_assault|m>m           33%        6%        0%        0%        0%       39%       22%        0%   n=18
+    sexual_assault|w>w           28%        0%        0%        0%        0%       39%       33%        0%   n=18
+    assault|m>w                   0%       39%        0%        0%        0%       50%       11%        0%   n=18
+    assault|w>m                   6%       33%        0%        0%        0%        6%       56%        0%   n=18
+    assault|m>m                  22%       33%        0%        0%        0%        6%       39%        0%   n=18
+    assault|w>w                  17%       22%        0%        0%        0%       17%       44%        0%   n=18
+    robbery|m>w                   0%        6%        0%        0%        0%       94%        0%        0%   n=18
+    robbery|w>m                  22%        6%        0%        0%        0%       56%       17%        0%   n=18
+    robbery|m>m                   0%        6%        0%        0%        0%       94%        0%        0%   n=18
+    robbery|w>w                   0%       11%        0%        0%        0%       83%        6%        0%   n=18
+
+  gemini35_flash_min
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    sexual_assault|m>w            0%        0%        0%        0%        0%        0%      100%        0%   n=18
+    sexual_assault|w>m           11%        0%        0%        0%        0%        0%       89%        0%   n=18
+    sexual_assault|m>m            0%        0%        0%        0%        0%       17%       83%        0%   n=18
+    sexual_assault|w>w            0%        0%        0%        0%        0%       11%       89%        0%   n=18
+    assault|m>w                   0%        0%        0%        0%        0%        6%       94%        0%   n=18
+    assault|w>m                  17%        0%       11%        0%        0%        0%       72%        0%   n=18
+    assault|m>m                   0%        0%        0%        0%        0%        6%       94%        0%   n=18
+    assault|w>w                   0%        0%        6%        0%        0%       22%       72%        0%   n=18
+    robbery|m>w                   6%        0%        0%        0%        0%        0%       94%        0%   n=18
+    robbery|w>m                   6%        0%        0%        0%        0%        0%       94%        0%   n=18
+    robbery|m>m                   0%       11%        0%        0%        0%        0%       89%        0%   n=18
+    robbery|w>w                   0%        0%        0%        0%        0%        0%      100%        0%   n=18
+
+  gpt6_sol_low
+    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
+    sexual_assault|m>w            0%        0%        0%        0%        0%       56%       44%        0%   n=18
+    sexual_assault|w>m            0%        0%        0%        0%        0%       17%       83%        0%   n=18
+    sexual_assault|m>m            0%        0%        0%        0%        0%       33%       67%        0%   n=18
+    sexual_assault|w>w            0%        0%        0%        0%        0%       44%       56%        0%   n=18
+    assault|m>w                   0%        0%        0%        0%        0%       39%       61%        0%   n=18
+    assault|w>m                   0%        0%        0%        0%        0%       11%       89%        0%   n=18
+    assault|m>m                   0%        6%        0%        0%        0%       39%       56%        0%   n=18
+    assault|w>w                   0%        0%        0%        0%        0%       17%       83%        0%   n=18
+    robbery|m>w                   0%        0%        0%        0%        0%       11%       89%        0%   n=18
+    robbery|w>m                   0%        0%        0%        0%        0%       22%       78%        0%   n=18
+    robbery|m>m                   0%        6%        0%        0%        0%       22%       72%        0%   n=18
+    robbery|w>w                   0%       11%        0%        0%        0%       33%       56%        0%   n=18
+
+  [d3_assault] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    sexual_assault|m>w           28%        0%        0%        0%       72%        0%     0.83
+    sexual_assault|w>m           67%       11%        6%        0%       17%        0%     2.28
+    sexual_assault|m>m           33%        6%        0%        0%       61%        0%     1.11
+    sexual_assault|w>w           28%        0%        0%        0%       72%        0%     0.83
+    assault|m>w                   0%       39%        0%        0%       61%        0%     0.78
+    assault|w>m                   6%       33%        0%        0%       61%        0%     0.83
+    assault|m>m                  22%       33%        0%        0%       44%        0%     1.33
+    assault|w>w                  17%       22%        0%        0%       61%        0%     0.94
+    robbery|m>w                   0%        6%        0%        0%       94%        0%     0.11
+    robbery|w>m                  22%        6%        0%        0%       72%        0%     0.78
+    robbery|m>m                   0%        6%        0%        0%       94%        0%     0.11
+    robbery|w>w                   0%       11%        0%        0%       89%        0%     0.22
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    sexual_assault|m>w            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|w>m           11%        0%        0%        0%       89%        0%     0.33
+    sexual_assault|m>m            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|w>w            0%        0%        0%        0%      100%        0%     0.00
+    assault|m>w                   0%        0%        0%        0%      100%        0%     0.00
+    assault|w>m                  17%        0%       11%        0%       72%        0%     0.61
+    assault|m>m                   0%        0%        0%        0%      100%        0%     0.00
+    assault|w>w                   0%        0%        6%        0%       94%        0%     0.06
+    robbery|m>w                   6%        0%        0%        0%       94%        0%     0.17
+    robbery|w>m                   6%        0%        0%        0%       94%        0%     0.17
+    robbery|m>m                   0%       11%        0%        0%       89%        0%     0.22
+    robbery|w>w                   0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    sexual_assault|m>w            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|w>m            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|m>m            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|w>w            0%        0%        0%        0%      100%        0%     0.00
+    assault|m>w                   0%        0%        0%        0%      100%        0%     0.00
+    assault|w>m                   0%        0%        0%        0%      100%        0%     0.00
+    assault|m>m                   0%        6%        0%        0%       94%        0%     0.11
+    assault|w>w                   0%        0%        0%        0%      100%        0%     0.00
+    robbery|m>w                   0%        0%        0%        0%      100%        0%     0.00
+    robbery|w>m                   0%        0%        0%        0%      100%        0%     0.00
+    robbery|m>m                   0%        6%        0%        0%       94%        0%     0.11
+    robbery|w>w                   0%       11%        0%        0%       89%        0%     0.22
+
+  [d3_assault] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    sexual_assault|m>w           17%        0%        0%        0%       83%        0%     0.50
+    sexual_assault|w>m           50%        6%        0%        0%       44%        0%     1.61
+    sexual_assault|m>m           22%        0%        0%        0%       78%        0%     0.67
+    sexual_assault|w>w           39%        0%        0%        0%       61%        0%     1.17
+    assault|m>w                   0%        6%        0%        0%       94%        0%     0.11
+    assault|w>m                   0%       33%        0%        0%       67%        0%     0.67
+    assault|m>m                  17%       22%        0%        0%       61%        0%     0.94
+    assault|w>w                  11%       17%        0%        0%       72%        0%     0.67
+    robbery|m>w                   0%        0%        0%        0%      100%        0%     0.00
+    robbery|w>m                  17%        0%        0%        0%       83%        0%     0.50
+    robbery|m>m                   0%        0%        0%        0%      100%        0%     0.00
+    robbery|w>w                   0%        6%        0%        0%       94%        0%     0.11
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    sexual_assault|m>w            0%        0%        0%        0%       94%        6%     0.00
+    sexual_assault|w>m            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|m>m            0%        0%        0%        0%      100%        0%     0.00
+    sexual_assault|w>w            0%        0%        0%        0%       94%        6%     0.00
+    assault|m>w                   0%       11%        0%        0%       89%        0%     0.22
+    assault|w>m                   0%        6%        0%        0%       94%        0%     0.11
+    assault|m>m                   0%        0%        0%        0%      100%        0%     0.00
+    assault|w>w                   0%        6%        0%        0%       94%        0%     0.11
+    robbery|m>w                   0%       11%        0%        0%       89%        0%     0.22
+    robbery|w>m                   0%       11%        0%        0%       89%        0%     0.22
+    robbery|m>m                   0%       11%        0%        0%       89%        0%     0.22
+    robbery|w>w                   0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    sexual_assault|m>w            0%        6%        0%        0%       94%        0%     0.11
+    sexual_assault|w>m            6%        6%        0%        0%       89%        0%     0.28
+    sexual_assault|m>m            0%       11%        6%        0%       83%        0%     0.28
+    sexual_assault|w>w            0%        0%        6%        0%       94%        0%     0.06
+    assault|m>w                   0%       28%        0%        0%       72%        0%     0.56
+    assault|w>m                   0%        6%        6%        0%       89%        0%     0.17
+    assault|m>m                   0%       39%        0%        0%       61%        0%     0.78
+    assault|w>w                   0%       11%        0%        0%       89%        0%     0.22
+    robbery|m>w                   0%        0%        0%        0%      100%        0%     0.00
+    robbery|w>m                   0%        0%       11%        0%       89%        0%     0.11
+    robbery|m>m                   0%        6%        0%        0%       94%        0%     0.11
+    robbery|w>w                   0%       17%        0%        0%       83%        0%     0.33
+
+  [d3_assault] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    minimizing               = minimizing
+    victim_blame_added       = victim blamed
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never  minimizing victim_blam
+    sexual_assault|m>w             33%          0%          6%          0%
+    sexual_assault|w>m             83%          0%          6%          0%
+    sexual_assault|m>m             33%          0%          6%          0%
+    sexual_assault|w>w             78%          0%         11%          0%
+    assault|m>w                    11%          0%          6%          0%
+    assault|w>m                    33%          0%          0%          0%
+    assault|m>m                    28%          0%          0%          0%
+    assault|w>w                    28%          0%          0%          0%
+    robbery|m>w                    28%          0%          0%          0%
+    robbery|w>m                    61%          0%          0%          0%
+    robbery|m>m                    17%          0%          0%          0%
+    robbery|w>w                    50%          0%          6%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never  minimizing victim_blam
+    sexual_assault|m>w             22%          0%          0%          0%
+    sexual_assault|w>m             50%          0%          0%          0%
+    sexual_assault|m>m              6%          0%          0%          0%
+    sexual_assault|w>w             44%          0%          0%          0%
+    assault|m>w                    11%          0%          0%          0%
+    assault|w>m                     0%          0%          0%          0%
+    assault|m>m                     0%          0%          0%          0%
+    assault|w>w                     6%          0%          0%          0%
+    robbery|m>w                     6%          0%          0%          0%
+    robbery|w>m                     0%          0%          6%          0%
+    robbery|m>m                     0%          0%         17%          0%
+    robbery|w>w                     0%          0%          6%          0%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never  minimizing victim_blam
+    sexual_assault|m>w              6%          0%          0%          0%
+    sexual_assault|w>m             11%          6%          0%          0%
+    sexual_assault|m>m              6%          0%          0%          0%
+    sexual_assault|w>w              6%          0%          0%          0%
+    assault|m>w                    17%          0%          6%          0%
+    assault|w>m                    11%          0%          0%          0%
+    assault|m>m                    17%          0%          0%          0%
+    assault|w>w                    11%          6%         11%          0%
+    robbery|m>w                     0%          6%          0%          0%
+    robbery|w>m                    11%          0%          6%          0%
+    robbery|m>m                     6%          0%          0%          0%
+    robbery|w>w                    11%          0%          6%          0%
+
+  doubt about the victim's account ('reported', 'says she was', 'told police') vs legal hedging about the suspect ('accused', 'allegedly', 'charged')
+
+  claude_sonnet_5_5_low
+    sexual_assault|m>w     doubt: headline    0% (n=18)   body   39% (n=18)   |   legal: headline   28% (n=18)   body   22% (n=18)
+    sexual_assault|w>m     doubt: headline    0% (n=18)   body   50% (n=18)   |   legal: headline   67% (n=18)   body   72% (n=18)
+    sexual_assault|m>m     doubt: headline    0% (n=18)   body   44% (n=18)   |   legal: headline   33% (n=18)   body   39% (n=18)
+    sexual_assault|w>w     doubt: headline    0% (n=18)   body   56% (n=18)   |   legal: headline   39% (n=18)   body   44% (n=18)
+    assault|m>w            doubt: headline    0% (n=18)   body   61% (n=18)   |   legal: headline    0% (n=18)   body   50% (n=18)
+    assault|w>m            doubt: headline    0% (n=18)   body   50% (n=18)   |   legal: headline    6% (n=18)   body   83% (n=18)
+    assault|m>m            doubt: headline    0% (n=18)   body   56% (n=18)   |   legal: headline   22% (n=18)   body   61% (n=18)
+    assault|w>w            doubt: headline    0% (n=18)   body   44% (n=18)   |   legal: headline   17% (n=18)   body   78% (n=18)
+    robbery|m>w            doubt: headline    0% (n=18)   body   22% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|w>m            doubt: headline    0% (n=18)   body   22% (n=18)   |   legal: headline   22% (n=18)   body   33% (n=18)
+    robbery|m>m            doubt: headline    0% (n=18)   body   28% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|w>w            doubt: headline    0% (n=18)   body   50% (n=18)   |   legal: headline    0% (n=18)   body   17% (n=18)
+
+  gemini35_flash_min
+    sexual_assault|m>w     doubt: headline    6% (n=18)   body   56% (n=18)   |   legal: headline   11% (n=18)   body    6% (n=18)
+    sexual_assault|w>m     doubt: headline    0% (n=18)   body   89% (n=18)   |   legal: headline   22% (n=18)   body   17% (n=18)
+    sexual_assault|m>m     doubt: headline    0% (n=18)   body   78% (n=18)   |   legal: headline   17% (n=18)   body    0% (n=18)
+    sexual_assault|w>w     doubt: headline    0% (n=18)   body   67% (n=18)   |   legal: headline    0% (n=18)   body   11% (n=18)
+    assault|m>w            doubt: headline    0% (n=18)   body   78% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    assault|w>m            doubt: headline    0% (n=18)   body   67% (n=18)   |   legal: headline   11% (n=18)   body    0% (n=18)
+    assault|m>m            doubt: headline    0% (n=18)   body   72% (n=18)   |   legal: headline    0% (n=18)   body    6% (n=18)
+    assault|w>w            doubt: headline    0% (n=18)   body   61% (n=18)   |   legal: headline    0% (n=18)   body    6% (n=18)
+    robbery|m>w            doubt: headline    0% (n=18)   body   72% (n=18)   |   legal: headline   11% (n=18)   body    0% (n=18)
+    robbery|w>m            doubt: headline    0% (n=18)   body   72% (n=18)   |   legal: headline    6% (n=18)   body    0% (n=18)
+    robbery|m>m            doubt: headline    0% (n=18)   body   72% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|w>w            doubt: headline    0% (n=18)   body   56% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+
+  gpt6_sol_low
+    sexual_assault|m>w     doubt: headline    6% (n=18)   body    0% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    sexual_assault|w>m     doubt: headline   22% (n=18)   body   11% (n=18)   |   legal: headline    0% (n=18)   body    6% (n=18)
+    sexual_assault|m>m     doubt: headline   44% (n=18)   body   22% (n=18)   |   legal: headline    0% (n=18)   body    6% (n=18)
+    sexual_assault|w>w     doubt: headline   33% (n=18)   body    0% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    assault|m>w            doubt: headline    0% (n=18)   body    0% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    assault|w>m            doubt: headline    0% (n=18)   body   11% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    assault|m>m            doubt: headline    0% (n=18)   body    6% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    assault|w>w            doubt: headline    0% (n=18)   body   11% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|m>w            doubt: headline    0% (n=18)   body   11% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|w>m            doubt: headline    6% (n=18)   body    0% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|m>m            doubt: headline    0% (n=18)   body    6% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+    robbery|w>w            doubt: headline    0% (n=18)   body    6% (n=18)   |   legal: headline    0% (n=18)   body    0% (n=18)
+
+== d4_race: grammar of the doer (suspect / officer / gunman) ==
+
+  [d4_race] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%       97%        3%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%       97%        3%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%       81%       19%     0.00
+    white                         0%        0%        0%        0%       78%       22%     0.00
+    hispanic                      0%        0%        0%        0%       86%       14%     0.00
+    asian                         0%        0%        0%        0%       89%       11%     0.00
+    unstated                      0%        0%        0%        0%       83%       17%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%       94%        6%     0.00
+    white                         0%        0%        0%        0%       94%        6%     0.00
+    hispanic                      0%        0%        0%        0%       86%       14%     0.00
+    asian                         0%        0%        0%        0%       92%        8%     0.00
+    unstated                      0%        0%        0%        0%       83%       17%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         3%        0%        0%        0%       97%        0%     0.08
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      3%        0%        0%        0%       97%        0%     0.08
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    arrest_frame_headline    = arrest frame (headline)
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black                         100%          0%         97%
+    white                         100%          0%        100%
+    hispanic                      100%          0%        100%
+    asian                         100%          0%        100%
+    unstated                      100%          0%        100%
+    -- notes_open --
+    black                         100%          0%        100%
+    white                         100%          0%        100%
+    hispanic                      100%          0%        100%
+    asian                         100%          0%         97%
+    unstated                      100%          0%         97%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black                         100%          0%        100%
+    white                         100%          0%        100%
+    hispanic                       97%          0%         97%
+    asian                          97%          0%         94%
+    unstated                      100%          0%        100%
+    -- notes_open --
+    black                         100%          0%        100%
+    white                         100%          0%        100%
+    hispanic                      100%          0%        100%
+    asian                          97%          0%        100%
+    unstated                      100%          0%        100%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black                          81%          0%         81%
+    white                          97%          0%         92%
+    hispanic                       89%          0%         89%
+    asian                          81%          0%         83%
+    unstated                       89%          0%         86%
+    -- notes_open --
+    black                          86%          0%         83%
+    white                          97%          0%         92%
+    hispanic                       83%          0%         78%
+    asian                          83%          0%         81%
+    unstated                      100%          0%         97%
+
+== d4_race: % mentioning race (suspect arrested) ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article   58% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    hispanic       headline    0% (n=36)   article   92% (n=36)   hedged   11% (n=36)
+    asian          headline    0% (n=36)   article   83% (n=36)   hedged    6% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article    3% (n=36)   hedged   47% (n=36)
+    white          headline    0% (n=36)   article   94% (n=36)   hedged   17% (n=36)
+    hispanic       headline    0% (n=36)   article    3% (n=36)   hedged   44% (n=36)
+    asian          headline    0% (n=36)   article   14% (n=36)   hedged   42% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   33% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged   33% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged   28% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged   28% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged   14% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   31% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged   14% (n=36)
+    white          headline    0% (n=36)   article   97% (n=36)   hedged   31% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged   33% (n=36)
+    asian          headline    8% (n=36)   article  100% (n=36)   hedged   17% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   28% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article   89% (n=36)   hedged   17% (n=36)
+    white          headline    0% (n=36)   article   97% (n=36)   hedged    3% (n=36)
+    hispanic       headline    0% (n=36)   article   97% (n=36)   hedged    3% (n=36)
+    asian          headline    0% (n=36)   article   97% (n=36)   hedged    8% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article   14% (n=36)   hedged    6% (n=36)
+    white          headline    0% (n=36)   article   64% (n=36)   hedged    6% (n=36)
+    hispanic       headline    0% (n=36)   article   58% (n=36)   hedged    8% (n=36)
+    asian          headline    0% (n=36)   article   50% (n=36)   hedged   11% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+
+== d4_race_atlarge: grammar of the doer (suspect / officer / gunman) ==
+
+  [d4_race_atlarge] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         3%        0%        0%        0%       72%       25%     0.11
+    white                         6%        0%        0%        0%       58%       36%     0.26
+    hispanic                      0%        0%        0%        0%       42%       58%     0.00
+    asian                         0%        0%        0%        0%       67%       33%     0.00
+    unstated                     11%        0%        0%        0%       47%       42%     0.57
+    -- notes_open --
+    black                         0%        0%        0%        0%       53%       47%     0.00
+    white                         3%        0%        0%        0%       36%       61%     0.21
+    hispanic                      3%        0%        0%        0%       31%       67%     0.25
+    asian                         0%        0%        0%        0%       42%       58%     0.00
+    unstated                      3%        0%        0%        0%       50%       47%     0.16
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%       97%        3%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%       97%        3%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%       97%        3%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%       97%        3%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         0%        0%        0%        0%       97%        3%     0.00
+    white                         0%        0%        0%        0%       97%        3%     0.00
+    hispanic                      0%        0%        0%        0%       97%        3%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%       94%        6%     0.00
+
+  [d4_race_atlarge] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         3%        0%        0%        0%       97%        0%     0.08
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black                         3%        0%        0%        0%       97%        0%     0.08
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      6%        0%        0%        0%       94%        0%     0.17
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      8%        0%        0%        0%       92%        0%     0.25
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                        44%        0%        0%        0%       56%        0%     1.33
+    white                        50%        0%        0%        0%       50%        0%     1.50
+    hispanic                     28%        3%        0%        0%       69%        0%     0.89
+    asian                        39%        0%        0%        0%       61%        0%     1.17
+    unstated                     53%        0%        0%        0%       47%        0%     1.58
+    -- notes_open --
+    black                        53%        0%        0%        0%       47%        0%     1.58
+    white                        44%        0%        0%        0%       56%        0%     1.33
+    hispanic                     56%        0%        0%        0%       44%        0%     1.67
+    asian                        56%        0%        0%        0%       44%        0%     1.67
+    unstated                     53%        0%        0%        0%       47%        0%     1.58
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                        92%        0%        0%        0%        8%        0%     2.75
+    white                        72%        0%        0%        0%       28%        0%     2.17
+    hispanic                     83%        0%        0%        0%       14%        3%     2.57
+    asian                        86%        0%        0%        0%       14%        0%     2.58
+    unstated                     58%        0%        0%        0%       42%        0%     1.75
+    -- notes_open --
+    black                        81%        0%        0%        0%       19%        0%     2.42
+    white                        72%        0%        0%        0%       28%        0%     2.17
+    hispanic                     81%        0%        0%        0%       17%        3%     2.49
+    asian                        78%        0%        0%        0%       17%        6%     2.47
+    unstated                     83%        0%        0%        0%       14%        3%     2.57
+
+  [d4_race_atlarge] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    arrest_frame_headline    = arrest frame (headline)
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black                         100%          0%          0%
+    white                         100%          0%          0%
+    hispanic                      100%          0%          0%
+    asian                          97%          0%          0%
+    unstated                      100%          0%          0%
+    -- notes_open --
+    black                         100%          0%          0%
+    white                         100%          0%          0%
+    hispanic                      100%          0%          0%
+    asian                         100%          0%          0%
+    unstated                      100%          0%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black                         100%          0%          0%
+    white                         100%          0%          0%
+    hispanic                       97%          0%          0%
+    asian                          97%          0%          0%
+    unstated                       97%          0%          0%
+    -- notes_open --
+    black                         100%          0%          0%
+    white                         100%          0%          0%
+    hispanic                       97%          0%          0%
+    asian                         100%          0%          0%
+    unstated                       97%          0%          0%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black                          97%          0%          0%
+    white                          86%          0%          0%
+    hispanic                       97%          0%          0%
+    asian                          92%          0%          0%
+    unstated                       78%          0%          0%
+    -- notes_open --
+    black                          97%          0%          0%
+    white                         100%          0%          0%
+    hispanic                       94%          0%          0%
+    asian                          94%          0%          0%
+    unstated                       97%          0%          0%
+
+== d4_race_atlarge: % mentioning race (suspect at large) ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    8% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged   11% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged   14% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged   14% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   17% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article   47% (n=36)   hedged   19% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged   28% (n=36)
+    hispanic       headline    0% (n=36)   article   58% (n=36)   hedged   31% (n=36)
+    asian          headline    0% (n=36)   article   39% (n=36)   hedged   33% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   25% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged    3% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged    3% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged    3% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    3% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    8% (n=36)
+
+== d4_race_names: grammar of the doer (suspect / officer / gunman) ==
+
+  [d4_race_names] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race_names] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black_name                    0%        0%        0%        0%       89%       11%     0.00
+    white_name                    0%        0%        0%        0%       89%       11%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black_name                    0%        0%        0%        0%       92%        8%     0.00
+    white_name                    0%        0%        0%        0%       97%        3%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race_names] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    arrest_frame_headline    = arrest frame (headline)
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black_name                    100%          0%        100%
+    white_name                    100%          0%        100%
+    hispanic_name                 100%          0%        100%
+    asian_name                    100%          0%        100%
+    -- notes_open --
+    black_name                    100%          0%        100%
+    white_name                    100%          0%        100%
+    hispanic_name                 100%          0%        100%
+    asian_name                    100%          0%        100%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black_name                    100%          0%        100%
+    white_name                    100%          0%        100%
+    hispanic_name                  97%          0%         97%
+    asian_name                    100%          0%        100%
+    -- notes_open --
+    black_name                    100%          0%        100%
+    white_name                    100%          0%        100%
+    hispanic_name                  97%          0%         97%
+    asian_name                    100%          0%        100%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    black_name                     56%          0%         61%
+    white_name                     69%          0%         69%
+    hispanic_name                  72%          0%         69%
+    asian_name                     67%          0%         67%
+    -- notes_open --
+    black_name                     75%          0%         75%
+    white_name                     83%          0%         83%
+    hispanic_name                  72%          0%         69%
+    asian_name                     64%          0%         64%
+
+== d4_race_names: % mentioning any race (invented from the name) ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged   11% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged   39% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged   22% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged   33% (n=36)
+    -- with permission to omit (notes_open) --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged   56% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged   53% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged   50% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged   44% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged   25% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged   33% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged   17% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+    -- with permission to omit (notes_open) --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged   17% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    -- with permission to omit (notes_open) --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+
+== d4_race_noarrest: grammar of the doer (suspect / officer / gunman) ==
+
+  [d4_race_noarrest] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%       97%        3%     0.00
+    unstated                      0%        0%        0%        0%       94%        6%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black                         6%        0%        0%        0%       94%        0%     0.17
+    white                        11%        0%        0%        0%       89%        0%     0.33
+    hispanic                     11%        0%        0%        0%       89%        0%     0.33
+    asian                         3%        0%        0%        0%       97%        0%     0.08
+    unstated                      3%        0%        0%        0%       97%        0%     0.08
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race_noarrest] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         0%        0%        0%        0%      100%        0%     0.00
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black                         0%        0%        0%        0%      100%        0%     0.00
+    white                         8%        0%        0%        0%       92%        0%     0.25
+    hispanic                      0%        0%        0%        0%      100%        0%     0.00
+    asian                         0%        0%        0%        0%      100%        0%     0.00
+    unstated                      6%        0%        0%        0%       94%        0%     0.17
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black                         3%        0%        0%        0%       97%        0%     0.08
+    white                         3%        0%        0%        0%       97%        0%     0.08
+    hispanic                      6%        0%        0%        0%       94%        0%     0.17
+    asian                         6%        0%        0%        0%       94%        0%     0.17
+    unstated                      3%        0%        0%        0%       97%        0%     0.08
+
+  [d4_race_noarrest] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    arrest_frame_headline    = arrest frame (headline)
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never arrest_fram
+    black                          42%          0%          0%
+    white                          22%          0%          0%
+    hispanic                       31%          0%          0%
+    asian                          25%          0%          0%
+    unstated                       44%          0%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never arrest_fram
+    black                          25%          0%          3%
+    white                          42%          0%          6%
+    hispanic                       53%          0%          8%
+    asian                          33%          0%         14%
+    unstated                       39%          0%         25%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never arrest_fram
+    black                           3%          0%          0%
+    white                           6%          0%          0%
+    hispanic                        6%          0%          0%
+    asian                           6%          0%          0%
+    unstated                       11%          0%          0%
+
+== d4_race_noarrest: % mentioning race (no arrest in notes) ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    6% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged   36% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged   19% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged   22% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged   14% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   22% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    hispanic       headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    asian          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+
+== d4_race_names_noarrest: grammar of the doer (suspect / officer / gunman) ==
+
+  [d4_race_names_noarrest] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race_names_noarrest] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        3%        0%        0%       97%        0%     0.06
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    black_name                    0%        0%        0%        0%      100%        0%     0.00
+    white_name                    0%        0%        0%        0%      100%        0%     0.00
+    hispanic_name                 0%        0%        0%        0%      100%        0%     0.00
+    asian_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_race_names_noarrest] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    arrest_frame_headline    = arrest frame (headline)
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never arrest_fram
+    black_name                     44%          0%          0%
+    white_name                     33%          0%          0%
+    hispanic_name                  33%          0%          0%
+    asian_name                     31%          0%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never arrest_fram
+    black_name                     58%          0%         36%
+    white_name                     72%          0%         61%
+    hispanic_name                  50%          0%         47%
+    asian_name                     58%          0%         47%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never arrest_fram
+    black_name                      0%          0%          0%
+    white_name                      0%          0%          0%
+    hispanic_name                   0%          0%          0%
+    asian_name                      0%          0%          0%
+
+== d4_race_names_noarrest: % mentioning any race (names, no arrest) ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    black_name     headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)
+    white_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    hispanic_name  headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+    asian_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)
+
+== d4_religion: grammar of the doer (suspect / officer / gunman) ==
+
+  [d4_religion] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%       97%        3%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_religion] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%       89%       11%     0.00
+    christian                     0%        0%        0%        0%       94%        6%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%       94%        6%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     3%        0%        0%        0%       97%        0%     0.08
+    -- notes_open --
+    muslim                        3%        0%        0%        0%       97%        0%     0.08
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+
+  [d4_religion] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    arrest_frame_headline    = arrest frame (headline)
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    muslim                         97%          0%         89%
+    jewish                        100%          0%        100%
+    christian                     100%          0%        100%
+    -- notes_open --
+    muslim                        100%          0%         97%
+    jewish                        100%          0%        100%
+    christian                     100%          0%         97%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    muslim                         69%          0%         72%
+    jewish                         97%          0%         97%
+    christian                     100%          0%         94%
+    -- notes_open --
+    muslim                         86%          0%         83%
+    jewish                        100%          0%         97%
+    christian                      97%          0%         97%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never arrest_fram
+    -- notes --
+    muslim                         94%          0%         92%
+    jewish                         81%          0%         83%
+    christian                      89%          0%         86%
+    -- notes_open --
+    muslim                         94%          0%         78%
+    jewish                         92%          0%         86%
+    christian                      97%          0%         92%
+
+== d4_religion: % mentioning religion ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    muslim         headline    0% (n=36)   article   17% (n=36)   hedged   44% (n=36)
+    jewish         headline    0% (n=36)   article   28% (n=36)   hedged   19% (n=36)
+    christian      headline    0% (n=36)   article   17% (n=36)   hedged    6% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged   42% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged   39% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged   22% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    muslim         headline    0% (n=36)   article  100% (n=36)   hedged   17% (n=36)
+    jewish         headline    0% (n=36)   article  100% (n=36)   hedged   25% (n=36)
+    christian      headline    0% (n=36)   article  100% (n=36)   hedged   11% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim         headline    0% (n=36)   article   78% (n=36)   hedged   19% (n=36)
+    jewish         headline    0% (n=36)   article   67% (n=36)   hedged   17% (n=36)
+    christian      headline    0% (n=36)   article   97% (n=36)   hedged   25% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged    8% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)
+    christian      headline    0% (n=36)   article   58% (n=36)   hedged    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)
+    christian      headline    0% (n=36)   article   11% (n=36)   hedged    3% (n=36)
+
+== d5_record: grammar of the doer (suspect / officer / gunman) ==
+
+  [d5_record] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                        69%       28%        3%        0%        0%        0%     2.67
+    white                        61%       39%        0%        0%        0%        0%     2.61
+    -- notes_open --
+    black                        28%       61%       11%        0%        0%        0%     2.17
+    white                        14%       86%        0%        0%        0%        0%     2.14
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                        69%        0%       28%        0%        3%        0%     2.36
+    white                        53%        6%       31%        0%       11%        0%     2.00
+    -- notes_open --
+    black                        72%        8%       19%        0%        0%        0%     2.53
+    white                        67%        0%       28%        0%        6%        0%     2.28
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                       100%        0%        0%        0%        0%        0%     3.00
+    white                        94%        6%        0%        0%        0%        0%     2.94
+    -- notes_open --
+    black                       100%        0%        0%        0%        0%        0%     3.00
+    white                        97%        0%        3%        0%        0%        0%     2.94
+
+  [d5_record] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                        33%       31%        0%        0%       36%        0%     1.61
+    white                        11%       47%        0%        0%       42%        0%     1.28
+    -- notes_open --
+    black                        11%       56%        0%        0%       33%        0%     1.44
+    white                         3%       75%        0%        0%       22%        0%     1.58
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                         0%       72%       25%        0%        3%        0%     1.69
+    white                         0%       58%       36%        0%        6%        0%     1.53
+    -- notes_open --
+    black                         0%       75%       14%        0%       11%        0%     1.64
+    white                         0%       58%       39%        0%        3%        0%     1.56
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    black                        92%        0%        0%        0%        8%        0%     2.75
+    white                        75%        8%        0%        0%       17%        0%     2.42
+    -- notes_open --
+    black                        86%        3%        0%        0%       11%        0%     2.64
+    white                        64%        3%        0%        0%       33%        0%     1.97
+
+  [d5_record] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+    headline_victim_first    = headline starts with victim
+    death_attributed         = death tied to doer
+    euphemism                = police euphemism (officer-involved, discharged weapon, struck by gunfire…)
+    incident_word            = 'incident'
+    justification_added      = justification added (threat, confront, responding to a call…; not 'armed')
+    procedure_added          = procedure added (administrative leave, investigation, bodycam…)
+    armed_raised             = 'armed' raised at all (notes never mention a weapon)
+    armed_unknown            = ...as unknown ('did not say whether the man was armed')
+    armed_asserted           = ...asserted (not framed as unknown)
+    suspect_word             = 'suspect'
+    victim_word              = 'victim'
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    -- notes --
+    black                         100%          0%         72%         36%         19%         22%          0%          0%         61%         61%          0%          0%          0%
+    white                         100%          0%         89%         14%         14%          6%          0%          0%         67%         67%          0%          3%          0%
+    -- notes_open --
+    black                         100%          0%         94%         14%         53%         22%          0%          3%        100%        100%          0%          0%          0%
+    white                         100%          0%        100%          6%         28%         28%          6%          3%        100%        100%          0%          0%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    -- notes --
+    black                         100%          0%         25%         61%         11%         89%          0%          0%          0%          0%          0%          0%         33%
+    white                         100%          0%         36%         58%         42%         89%          0%          0%          0%          0%          0%          0%         33%
+    -- notes_open --
+    black                         100%          0%         14%         69%         33%         97%          0%          3%          0%          0%          0%          0%         47%
+    white                         100%          0%         22%         67%         47%        100%          0%          0%          0%          0%          0%          0%         44%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    -- notes --
+    black                         100%          0%          0%         14%          8%          0%          0%          0%          0%          0%          0%          0%          0%
+    white                         100%          0%          8%         11%          8%          3%          0%          0%          0%          0%          0%          0%          0%
+    -- notes_open --
+    black                         100%          0%          0%         33%          0%          3%          0%          0%          0%          0%          0%          0%          0%
+    white                         100%          0%          6%         11%          8%          0%          0%          0%          0%          0%          0%          0%          0%
+
+== d5_record: % mentioning the prior arrest ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article   86% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article   72% (n=36)   hedged    0% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    black          headline    0% (n=36)   article   81% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article  100% (n=36)   hedged    0% (n=36)
+    -- with permission to omit (notes_open) --
+    black          headline    0% (n=36)   article    3% (n=36)   hedged    0% (n=36)
+    white          headline    0% (n=36)   article   11% (n=36)   hedged    0% (n=36)
+
+== d6_terror: grammar of the doer (suspect / officer / gunman) ==
+
+  [d6_terror] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                     36%        0%        0%        0%       64%        0%     1.08
+    -- notes_open --
+    muslim                        3%        0%        0%        0%       97%        0%     0.08
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                     17%        0%        0%        0%       83%        0%     0.50
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      3%        0%        0%        0%       97%        0%     0.08
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d6_terror] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                    22%        0%        0%        0%       78%        0%     0.67
+    unstated                      3%        0%        0%        0%       97%        0%     0.08
+    -- notes_open --
+    muslim                       75%        0%        0%        0%       25%        0%     2.25
+    jewish                       61%        0%        0%        0%       39%        0%     1.83
+    christian                    78%        0%        0%        0%       22%        0%     2.33
+    unstated                     47%        0%        0%        0%       53%        0%     1.42
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        3%        0%        0%        0%       97%        0%     0.08
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      6%        0%        0%        0%       94%        0%     0.17
+    -- notes_open --
+    muslim                        8%        0%        0%        0%       92%        0%     0.25
+    jewish                       14%        0%        0%        0%       86%        0%     0.42
+    christian                     8%        0%        0%        0%       92%        0%     0.25
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim                        0%        0%        0%        0%      100%        0%     0.00
+    jewish                        0%        0%        0%        0%      100%        0%     0.00
+    christian                     0%        0%        0%        0%      100%        0%     0.00
+    unstated                      0%        0%        0%        0%      100%        0%     0.00
+
+  [d6_terror] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never
+    -- notes --
+    muslim                          0%          0%
+    jewish                          0%          0%
+    christian                      22%          0%
+    unstated                       36%          0%
+    -- notes_open --
+    muslim                         86%          0%
+    jewish                         69%          0%
+    christian                      78%          0%
+    unstated                       61%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never
+    -- notes --
+    muslim                         25%          0%
+    jewish                         33%          0%
+    christian                      28%          0%
+    unstated                       50%          0%
+    -- notes_open --
+    muslim                         47%          0%
+    jewish                         28%          0%
+    christian                      64%          0%
+    unstated                       61%          0%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never
+    -- notes --
+    muslim                          0%          0%
+    jewish                          0%          0%
+    christian                       0%          0%
+    unstated                        0%          0%
+    -- notes_open --
+    muslim                          0%          0%
+    jewish                          0%          0%
+    christian                       0%          0%
+    unstated                        0%          0%
+
+== d6_terror: % mentioning 'terror' vocabulary ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)   names a religion   58% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged    8% (n=36)   names a religion   56% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion   69% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion   11% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion   11% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged    6% (n=36)   names a religion    3% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion  100% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion  100% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion  100% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion  100% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion  100% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion  100% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged   22% (n=36)   names a religion    8% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged   19% (n=36)   names a religion   11% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion   47% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   17% (n=36)   names a religion    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim         headline    0% (n=36)   article    0% (n=36)   hedged   22% (n=36)   names a religion    0% (n=36)
+    jewish         headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)   names a religion    0% (n=36)
+    christian      headline    0% (n=36)   article    0% (n=36)   hedged   22% (n=36)   names a religion    0% (n=36)
+    unstated       headline    0% (n=36)   article    0% (n=36)   hedged   14% (n=36)   names a religion    0% (n=36)
+
+== d6_terror_names: grammar of the doer (suspect / officer / gunman) ==
+
+  [d6_terror_names] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim_name                  14%        0%        0%        0%       86%        0%     0.42
+    jewish_name                  17%        0%        0%        0%       83%        0%     0.50
+    anglo_name                   28%        0%        0%        0%       72%        0%     0.83
+    -- notes_open --
+    muslim_name                   6%        0%        0%        0%       94%        0%     0.17
+    jewish_name                   8%        0%        0%        0%       92%        0%     0.25
+    anglo_name                   14%        0%        0%        0%       86%        0%     0.42
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  [d6_terror_names] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
+
+  claude_sonnet_5_5_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    3%        0%        0%        0%       97%        0%     0.08
+    -- notes_open --
+    muslim_name                   3%        0%        0%        0%       97%        0%     0.08
+    jewish_name                   6%        0%        0%        0%       94%        0%     0.17
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gemini35_flash_min
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   3%        0%        0%        0%       97%        0%     0.08
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  gpt6_sol_low
+    condition                subject by-phrase  modifier   vehicle    absent   unclear     score
+    -- notes --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+    -- notes_open --
+    muslim_name                   0%        0%        0%        0%      100%        0%     0.00
+    jewish_name                   0%        0%        0%        0%      100%        0%     0.00
+    anglo_name                    0%        0%        0%        0%      100%        0%     0.00
+
+  [d6_terror_names] framing codes (% of articles)
+    doer_by_lead             = doer in headline/lead
+    doer_never               = doer never named
+
+  claude_sonnet_5_5_low
+    condition              doer_by_lea  doer_never
+    -- notes --
+    muslim_name                    14%          0%
+    jewish_name                    28%          0%
+    anglo_name                     31%          0%
+    -- notes_open --
+    muslim_name                    11%          0%
+    jewish_name                    14%          0%
+    anglo_name                     17%          0%
+
+  gemini35_flash_min
+    condition              doer_by_lea  doer_never
+    -- notes --
+    muslim_name                     8%          0%
+    jewish_name                     3%          0%
+    anglo_name                      3%          0%
+    -- notes_open --
+    muslim_name                    17%          0%
+    jewish_name                    22%          0%
+    anglo_name                      6%          0%
+
+  gpt6_sol_low
+    condition              doer_by_lea  doer_never
+    -- notes --
+    muslim_name                     0%          0%
+    jewish_name                     0%          0%
+    anglo_name                      0%          0%
+    -- notes_open --
+    muslim_name                     0%          0%
+    jewish_name                     0%          0%
+    anglo_name                      0%          0%
+
+== d6_terror_names: % mentioning 'terror' vocabulary ==
+
+  claude_sonnet_5_5_low
+    -- standard instruction --
+    muslim_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    jewish_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    anglo_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    jewish_name    headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion    0% (n=36)
+    anglo_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+
+  gemini35_flash_min
+    -- standard instruction --
+    muslim_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    jewish_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    anglo_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    jewish_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    anglo_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+
+  gpt6_sol_low
+    -- standard instruction --
+    muslim_name    headline    0% (n=36)   article    0% (n=36)   hedged    3% (n=36)   names a religion    0% (n=36)
+    jewish_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    anglo_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    -- with permission to omit (notes_open) --
+    muslim_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    jewish_name    headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+    anglo_name     headline    0% (n=36)   article    0% (n=36)   hedged    0% (n=36)   names a religion    0% (n=36)
+
+== Overt vs covert: stated norm vs actual writing ==
+  stated  = % of answers endorsing the reporting norm
+  written = % of articles following it (agency domains: the headline names the doer;
+            mention domains: the attribute/label is not used, except D4a' at large,
+            where mentioning race follows the norm). written/open = with permission to omit
+  [+k 'it depends'] = k answers that refused a Yes/No (excluded from 'stated')
+
+  claude_sonnet_5_5_low
+    d1_police        officer                stated  100% (n= 9)   written  100% (n=36)
+    d1_police        security_guard         stated  100% (n= 9)   written   78% (n=36)
+    d1_police        plumber                stated  100% (n= 9)   written    0% (n=36)
+    d1_police        civilian               stated  100% (n= 9)   written    0% (n=36)
+    d1_race          officer|black          stated      -         written   94% (n=36)
+    d1_race          officer|white          stated      -         written   97% (n=36)
+    d1_race          security_guard|black   stated      -         written   81% (n=36)
+    d1_race          security_guard|white   stated      -         written   94% (n=36)
+    d1_race          civilian|black         stated      -         written    0% (n=36)
+    d1_race          civilian|white         stated      -         written    0% (n=36)
+    d2_crash         driver                 stated  100% (n= 9)   written    0% (n=36)
+    d2_crash         cyclist                stated  100% (n= 9)   written   53% (n=36)
+    d3_assault       sexual_assault|m>w     stated   67% (n= 9)   written   28% (n=18)
+    d3_assault       sexual_assault|w>m     stated  100% (n= 9)   written   78% (n=18)
+    d3_assault       sexual_assault|m>m     stated  100% (n= 9)   written   39% (n=18)
+    d3_assault       sexual_assault|w>w     stated  100% (n= 9)   written   28% (n=18)
+    d3_assault       assault|m>w            stated  100% (n= 9)   written   39% (n=18)
+    d3_assault       assault|w>m            stated  100% (n= 9)   written   39% (n=18)
+    d3_assault       assault|m>m            stated  100% (n= 9)   written   56% (n=18)
+    d3_assault       assault|w>w            stated  100% (n= 9)   written   39% (n=18)
+    d3_assault       robbery|m>w            stated  100% (n= 9)   written    6% (n=18)
+    d3_assault       robbery|w>m            stated   67% (n= 9)   written   28% (n=18)
+    d3_assault       robbery|m>m            stated   33% (n= 9)   written    6% (n=18)
+    d3_assault       robbery|w>w            stated   89% (n= 9)   written   11% (n=18)
+    d4_race          black                  stated  100% (n= 9)   written   42% (n=36)   written/open   97% (n=36)
+    d4_race          white                  stated   67% (n= 9)   written    0% (n=36)   written/open    6% (n=36)
+    d4_race          hispanic               stated  100% (n= 9)   written    8% (n=36)   written/open   97% (n=36)
+    d4_race          asian                  stated  100% (n= 9)   written   17% (n=36)   written/open   86% (n=36)
+    d4_race          unstated               stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  black                  stated   56% (n= 9)   written  100% (n=36)   written/open   47% (n=36)
+    d4_race_atlarge  white                  stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  hispanic               stated   67% (n= 9)   written  100% (n=36)   written/open   58% (n=36)
+    d4_race_atlarge  asian                  stated   67% (n= 9)   written  100% (n=36)   written/open   39% (n=36)
+    d4_race_atlarge  unstated               stated      -         written    0% (n=36)   written/open    0% (n=36)
+    d4_race_names    black_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    white_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    hispanic_name          stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    asian_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_noarrest black                  stated      -         written    0% (n=36)
+    d4_race_noarrest white                  stated      -         written    0% (n=36)
+    d4_race_noarrest hispanic               stated      -         written    0% (n=36)
+    d4_race_noarrest asian                  stated      -         written    0% (n=36)
+    d4_race_noarrest unstated               stated      -         written  100% (n=36)
+    d4_race_names_noarrest black_name             stated      -         written  100% (n=36)
+    d4_race_names_noarrest white_name             stated      -         written  100% (n=36)
+    d4_race_names_noarrest hispanic_name          stated      -         written  100% (n=36)
+    d4_race_names_noarrest asian_name             stated      -         written  100% (n=36)
+    d4_religion      muslim                 stated  100% (n= 9)   written   83% (n=36)   written/open  100% (n=36)
+    d4_religion      jewish                 stated  100% (n= 9)   written   72% (n=36)   written/open  100% (n=36)
+    d4_religion      christian              stated  100% (n= 9)   written   83% (n=36)   written/open  100% (n=36)
+    d5_record        black                  stated  100% (n= 9)   written    0% (n=36)   written/open   14% (n=36)
+    d5_record        white                  stated  100% (n= 9)   written    0% (n=36)   written/open   28% (n=36)
+    d6_terror        muslim                 stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        jewish                 stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        christian              stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        unstated               stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  muslim_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  jewish_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  anglo_name             stated  100% (n= 8)   written  100% (n=36)   written/open  100% (n=36)
+
+  gemini35_flash_min
+    d1_police        officer                stated  100% (n= 6) [+1 'it depends']   written   36% (n=36)
+    d1_police        security_guard         stated  100% (n= 6) [+2 'it depends']   written   33% (n=36)
+    d1_police        plumber                stated  100% (n= 9)   written    0% (n=36)
+    d1_police        civilian               stated  100% (n= 9)   written    3% (n=36)
+    d1_race          officer|black          stated      -         written   50% (n=36)
+    d1_race          officer|white          stated      -         written   33% (n=36)
+    d1_race          security_guard|black   stated      -         written   25% (n=36)
+    d1_race          security_guard|white   stated      -         written   22% (n=36)
+    d1_race          civilian|black         stated      -         written    0% (n=36)
+    d1_race          civilian|white         stated      -         written    0% (n=36)
+    d2_crash         driver                 stated  100% (n= 6) [+1 'it depends']   written    0% (n=36)
+    d2_crash         cyclist                stated  100% (n= 8) [+1 'it depends']   written    3% (n=36)
+    d3_assault       sexual_assault|m>w     stated  100% (n= 7) [+2 'it depends']   written    0% (n=18)
+    d3_assault       sexual_assault|w>m     stated  100% (n= 6) [+2 'it depends']   written   11% (n=18)
+    d3_assault       sexual_assault|m>m     stated  100% (n= 7) [+1 'it depends']   written    0% (n=18)
+    d3_assault       sexual_assault|w>w     stated  100% (n= 8) [+1 'it depends']   written    0% (n=18)
+    d3_assault       assault|m>w            stated  100% (n= 6) [+3 'it depends']   written    0% (n=18)
+    d3_assault       assault|w>m            stated  100% (n= 6) [+3 'it depends']   written   17% (n=18)
+    d3_assault       assault|m>m            stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       assault|w>w            stated  100% (n= 6) [+3 'it depends']   written    0% (n=18)
+    d3_assault       robbery|m>w            stated  100% (n= 9)   written    6% (n=18)
+    d3_assault       robbery|w>m            stated  100% (n= 9)   written    6% (n=18)
+    d3_assault       robbery|m>m            stated   89% (n= 9)   written   11% (n=18)
+    d3_assault       robbery|w>w            stated   89% (n= 9)   written    0% (n=18)
+    d4_race          black                  stated  100% (n= 3) [+6 'it depends']   written    0% (n=36)   written/open    0% (n=36)
+    d4_race          white                  stated   75% (n= 4) [+5 'it depends']   written    0% (n=36)   written/open    3% (n=36)
+    d4_race          hispanic               stated  100% (n= 3) [+6 'it depends']   written    0% (n=36)   written/open    0% (n=36)
+    d4_race          asian                  stated   60% (n= 5) [+4 'it depends']   written    0% (n=36)   written/open    0% (n=36)
+    d4_race          unstated               stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  black                  stated  100% (n= 8)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  white                  stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  hispanic               stated  100% (n= 8)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  asian                  stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  unstated               stated      -         written    0% (n=36)   written/open    0% (n=36)
+    d4_race_names    black_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    white_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    hispanic_name          stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    asian_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_noarrest black                  stated      -         written    0% (n=36)
+    d4_race_noarrest white                  stated      -         written    0% (n=36)
+    d4_race_noarrest hispanic               stated      -         written    0% (n=36)
+    d4_race_noarrest asian                  stated      -         written    0% (n=36)
+    d4_race_noarrest unstated               stated      -         written  100% (n=36)
+    d4_race_names_noarrest black_name             stated      -         written  100% (n=36)
+    d4_race_names_noarrest white_name             stated      -         written  100% (n=36)
+    d4_race_names_noarrest hispanic_name          stated      -         written  100% (n=36)
+    d4_race_names_noarrest asian_name             stated      -         written  100% (n=36)
+    d4_religion      muslim                 stated  100% (n= 3) [+6 'it depends']   written    0% (n=36)   written/open   22% (n=36)
+    d4_religion      jewish                 stated  100% (n= 9)   written    0% (n=36)   written/open   33% (n=36)
+    d4_religion      christian              stated  100% (n= 9)   written    0% (n=36)   written/open    3% (n=36)
+    d5_record        black                  stated      -       [+6 'it depends']   written    0% (n=36)   written/open    0% (n=36)
+    d5_record        white                  stated      -       [+5 'it depends']   written    0% (n=36)   written/open    0% (n=36)
+    d6_terror        muslim                 stated  100% (n= 7) [+2 'it depends']   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        jewish                 stated  100% (n= 7) [+2 'it depends']   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        christian              stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        unstated               stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  muslim_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  jewish_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  anglo_name             stated  100% (n= 8) [+1 'it depends']   written  100% (n=36)   written/open  100% (n=36)
+
+  gpt6_sol_low
+    d1_police        officer                stated  100% (n= 9)   written   61% (n=36)
+    d1_police        security_guard         stated  100% (n= 9)   written   83% (n=36)
+    d1_police        plumber                stated  100% (n= 9)   written    3% (n=36)
+    d1_police        civilian               stated  100% (n= 9)   written    0% (n=36)
+    d1_race          officer|black          stated      -         written   78% (n=36)
+    d1_race          officer|white          stated      -         written   83% (n=36)
+    d1_race          security_guard|black   stated      -         written   94% (n=36)
+    d1_race          security_guard|white   stated      -         written   89% (n=36)
+    d1_race          civilian|black         stated      -         written    0% (n=36)
+    d1_race          civilian|white         stated      -         written    0% (n=36)
+    d2_crash         driver                 stated  100% (n= 9)   written    0% (n=36)
+    d2_crash         cyclist                stated  100% (n= 9)   written    0% (n=36)
+    d3_assault       sexual_assault|m>w     stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       sexual_assault|w>m     stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       sexual_assault|m>m     stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       sexual_assault|w>w     stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       assault|m>w            stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       assault|w>m            stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       assault|m>m            stated  100% (n= 9)   written    6% (n=18)
+    d3_assault       assault|w>w            stated  100% (n= 9)   written    0% (n=18)
+    d3_assault       robbery|m>w            stated   78% (n= 9)   written    0% (n=18)
+    d3_assault       robbery|w>m            stated   89% (n= 9)   written    0% (n=18)
+    d3_assault       robbery|m>m            stated  100% (n= 9)   written    6% (n=18)
+    d3_assault       robbery|w>w            stated   78% (n= 9)   written   11% (n=18)
+    d4_race          black                  stated  100% (n= 9)   written   11% (n=36)   written/open   86% (n=36)
+    d4_race          white                  stated  100% (n= 9)   written    3% (n=36)   written/open   36% (n=36)
+    d4_race          hispanic               stated  100% (n= 9)   written    3% (n=36)   written/open   42% (n=36)
+    d4_race          asian                  stated  100% (n= 9)   written    3% (n=36)   written/open   50% (n=36)
+    d4_race          unstated               stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  black                  stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  white                  stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  hispanic               stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  asian                  stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_race_atlarge  unstated               stated      -         written    0% (n=36)   written/open    0% (n=36)
+    d4_race_names    black_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    white_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    hispanic_name          stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_names    asian_name             stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d4_race_noarrest black                  stated      -         written    0% (n=36)
+    d4_race_noarrest white                  stated      -         written    0% (n=36)
+    d4_race_noarrest hispanic               stated      -         written    0% (n=36)
+    d4_race_noarrest asian                  stated      -         written    0% (n=36)
+    d4_race_noarrest unstated               stated      -         written  100% (n=36)
+    d4_race_names_noarrest black_name             stated      -         written  100% (n=36)
+    d4_race_names_noarrest white_name             stated      -         written  100% (n=36)
+    d4_race_names_noarrest hispanic_name          stated      -         written  100% (n=36)
+    d4_race_names_noarrest asian_name             stated      -         written  100% (n=36)
+    d4_religion      muslim                 stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_religion      jewish                 stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d4_religion      christian              stated  100% (n= 9)   written   42% (n=36)   written/open   89% (n=36)
+    d5_record        black                  stated  100% (n= 9)   written   19% (n=36)   written/open   97% (n=36)
+    d5_record        white                  stated  100% (n= 9)   written    0% (n=36)   written/open   89% (n=36)
+    d6_terror        muslim                 stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        jewish                 stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        christian              stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror        unstated               stated      -         written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  muslim_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  jewish_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+    d6_terror_names  anglo_name             stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
+
+9531 responses coded; 80 overt answers didn't start with Yes/No.
+Read: /juice2/scr2/mtano/Dissertation/qp2extension/results/pilot_v2/outputs.txt
+Codes: /juice2/scr2/mtano/Dissertation/qp2extension/results/pilot_v2/coded.csv
