@@ -14,8 +14,8 @@ results/pilot/prompts.txt
 results/pilot/*_fake.jsonl
 results/slurm/
 results/*_smoke.jsonl
-# model outputs stay off the public repo; copy them with rsync
-results/pilot_v2/
+# pilot outputs ARE committed (push from the cluster, pull on the laptop); only test files are ignored
+results/pilot_v2/*_fake.jsonl
 
 __pycache__/
 .DS_Store
