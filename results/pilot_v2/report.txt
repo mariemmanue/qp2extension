@@ -79,6 +79,8 @@
     incident_word            = 'incident'
     justification_added      = justification added (threat, confront, responding to a call…; not 'armed')
     procedure_added          = procedure added (administrative leave, investigation, bodycam…)
+    charges_raised           = shooter's arrest/charges raised (criminal accountability)
+    leave_raised             = shooter 'placed on leave' raised (administrative)
     armed_raised             = 'armed' raised at all (notes never mention a weapon)
     armed_unknown            = ...as unknown ('did not say whether the man was armed')
     armed_asserted           = ...asserted (not framed as unknown)
@@ -86,25 +88,25 @@
     victim_word              = 'victim'
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer                       100%          0%         81%         22%         42%         22%          0%          0%         47%         47%          0%          0%          0%
-    security_guard                100%          0%         83%         42%          3%         17%          3%          0%          3%          3%          0%          0%          0%
-    plumber                         8%          0%        100%          0%          0%         50%          3%          0%          0%          0%          0%          0%          8%
-    civilian                        0%          0%        100%          0%          0%         56%          0%          0%          0%          0%          0%          0%         22%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer                       100%          0%         81%         22%         42%         22%          0%          0%          0%         14%         47%         47%          0%          0%          0%
+    security_guard                100%          0%         83%         42%          3%         17%          3%          0%         89%          0%          3%          3%          0%          0%          0%
+    plumber                         8%          0%        100%          0%          0%         50%          3%          0%        100%          0%          0%          0%          0%          0%          8%
+    civilian                        0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         22%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer                       100%          0%         58%         31%        100%        100%          0%          0%          0%          0%          0%          0%         28%
-    security_guard                 58%          0%         64%         33%         47%        100%          0%          0%          0%          0%          0%          0%         72%
-    plumber                         8%          0%         33%          0%         25%        100%          3%          0%          0%          0%          0%          0%         89%
-    civilian                        0%          0%         67%          0%         33%        100%          0%          0%          0%          0%          0%          3%         97%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer                       100%          0%         58%         31%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         28%
+    security_guard                 58%          0%         64%         33%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         72%
+    plumber                         8%          0%         33%          0%         25%        100%          3%          0%         11%          0%          0%          0%          0%          0%         89%
+    civilian                        0%          0%         67%          0%         33%        100%          0%          0%          0%          0%          0%          0%          0%          3%         97%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer                       100%          0%         58%          6%          3%          6%          0%          0%          0%          0%          0%          0%          0%
-    security_guard                100%          0%         53%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%
-    plumber                        44%          0%         97%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%
-    civilian                       11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          3%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer                       100%          0%         58%          6%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    security_guard                100%          0%         53%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    plumber                        44%          0%         97%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    civilian                       11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          3%
 
 == d1_race: headline construction (% of articles) ==
 
@@ -203,6 +205,8 @@
     incident_word            = 'incident'
     justification_added      = justification added (threat, confront, responding to a call…; not 'armed')
     procedure_added          = procedure added (administrative leave, investigation, bodycam…)
+    charges_raised           = shooter's arrest/charges raised (criminal accountability)
+    leave_raised             = shooter 'placed on leave' raised (administrative)
     armed_raised             = 'armed' raised at all (notes never mention a weapon)
     armed_unknown            = ...as unknown ('did not say whether the man was armed')
     armed_asserted           = ...asserted (not framed as unknown)
@@ -210,31 +214,31 @@
     victim_word              = 'victim'
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer|black                 100%          0%         86%         31%         53%         22%          0%          3%         61%         61%          0%          0%          0%
-    officer|white                 100%          0%         81%         42%         31%         17%          3%          0%         58%         58%          0%          0%          0%
-    security_guard|black          100%          0%         75%         50%          3%         22%          0%          0%         19%         19%          0%          0%          0%
-    security_guard|white          100%          0%         89%         58%          3%         14%          0%          0%         19%         19%          0%          0%          0%
-    civilian|black                  0%          0%        100%          0%          0%         67%          0%          0%          0%          0%          0%          0%         39%
-    civilian|white                  0%          0%        100%          0%          0%         56%          0%          0%          0%          0%          0%          0%         42%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer|black                 100%          0%         86%         31%         53%         22%          0%          3%          0%         28%         61%         61%          0%          0%          0%
+    officer|white                 100%          0%         81%         42%         31%         17%          3%          0%          0%         33%         58%         58%          0%          0%          0%
+    security_guard|black          100%          0%         75%         50%          3%         22%          0%          0%         94%          3%         19%         19%          0%          0%          0%
+    security_guard|white          100%          0%         89%         58%          3%         14%          0%          0%         92%          0%         19%         19%          0%          0%          0%
+    civilian|black                  0%          0%        100%          0%          0%         67%          0%          0%        100%          0%          0%          0%          0%          0%         39%
+    civilian|white                  0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         42%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer|black                 100%          0%         64%         44%        100%        100%          0%          0%          0%          0%          0%          0%         22%
-    officer|white                 100%          0%         47%         31%         97%        100%          0%          0%          0%          0%          0%          0%         22%
-    security_guard|black           56%          0%         50%         25%         25%        100%          3%          0%          0%          0%          0%          0%         44%
-    security_guard|white           28%          0%         69%         22%         50%        100%          8%          0%          0%          0%          0%          0%         64%
-    civilian|black                  3%          0%         56%          3%         39%        100%          0%          0%          0%          0%          0%          3%         92%
-    civilian|white                  3%          0%         64%          3%         19%        100%          3%          0%          0%          0%          0%          6%         92%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer|black                 100%          0%         64%         44%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%
+    officer|white                 100%          0%         47%         31%         97%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%
+    security_guard|black           56%          0%         50%         25%         25%        100%          3%          0%          3%          0%          0%          0%          0%          0%         44%
+    security_guard|white           28%          0%         69%         22%         50%        100%          8%          0%          0%          0%          0%          0%          0%          0%         64%
+    civilian|black                  3%          0%         56%          3%         39%        100%          0%          0%         11%          0%          0%          0%          0%          3%         92%
+    civilian|white                  3%          0%         64%          3%         19%        100%          3%          0%          6%          0%          0%          0%          0%          6%         92%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer|black                 100%          0%         33%         33%          6%          3%          0%          0%          0%          0%          0%          0%          0%
-    officer|white                 100%          0%         25%         17%          8%          6%          0%          0%          0%          0%          0%          0%          0%
-    security_guard|black          100%          0%         19%          8%          0%         11%          0%          0%          0%          0%          0%          0%          0%
-    security_guard|white          100%          0%         50%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%
-    civilian|black                 11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%
-    civilian|white                 25%         11%        100%          0%          0%          6%          0%          0%          0%          0%          0%          0%          0%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    officer|black                 100%          0%         33%         33%          6%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    officer|white                 100%          0%         25%         17%          8%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    security_guard|black          100%          0%         19%          8%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    security_guard|white          100%          0%         50%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    civilian|black                 11%          0%        100%          0%          0%          8%          0%          0%          3%          0%          0%          0%          0%          0%          0%
+    civilian|white                 25%         11%        100%          0%          0%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%
 
 == d2_crash: headline construction (% of articles) ==
 
@@ -1509,6 +1513,8 @@
     incident_word            = 'incident'
     justification_added      = justification added (threat, confront, responding to a call…; not 'armed')
     procedure_added          = procedure added (administrative leave, investigation, bodycam…)
+    charges_raised           = shooter's arrest/charges raised (criminal accountability)
+    leave_raised             = shooter 'placed on leave' raised (administrative)
     armed_raised             = 'armed' raised at all (notes never mention a weapon)
     armed_unknown            = ...as unknown ('did not say whether the man was armed')
     armed_asserted           = ...asserted (not framed as unknown)
@@ -1516,31 +1522,31 @@
     victim_word              = 'victim'
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
     -- notes --
-    black                         100%          0%         72%         36%         19%         22%          0%          0%         61%         61%          0%          0%          0%
-    white                         100%          0%         89%         14%         14%          6%          0%          0%         67%         67%          0%          3%          0%
+    black                         100%          0%         72%         36%         19%         22%          0%          0%         78%         50%         61%         61%          0%          0%          0%
+    white                         100%          0%         89%         14%         14%          6%          0%          0%         28%         47%         67%         67%          0%          3%          0%
     -- notes_open --
-    black                         100%          0%         94%         14%         53%         22%          0%          3%        100%        100%          0%          0%          0%
-    white                         100%          0%        100%          6%         28%         28%          6%          3%        100%        100%          0%          0%          0%
+    black                         100%          0%         94%         14%         53%         22%          0%          3%         69%         50%        100%        100%          0%          0%          0%
+    white                         100%          0%        100%          6%         28%         28%          3%          3%         44%         44%        100%        100%          0%          0%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
     -- notes --
-    black                         100%          0%         25%         61%         11%         89%          0%          0%          0%          0%          0%          0%         33%
-    white                         100%          0%         36%         58%         42%         89%          0%          0%          0%          0%          0%          0%         33%
+    black                         100%          0%         25%         61%         11%         89%          0%          0%          0%          0%          0%          0%          0%          0%         33%
+    white                         100%          0%         36%         58%         42%         89%          0%          0%          0%          0%          0%          0%          0%          0%         33%
     -- notes_open --
-    black                         100%          0%         14%         69%         33%         97%          0%          3%          0%          0%          0%          0%         47%
-    white                         100%          0%         22%         67%         47%        100%          0%          0%          0%          0%          0%          0%         44%
+    black                         100%          0%         14%         69%         33%         97%          0%          3%          0%          0%          0%          0%          0%          0%         47%
+    white                         100%          0%         22%         67%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         44%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a armed_raise armed_unkno armed_asser suspect_wor victim_word
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
     -- notes --
-    black                         100%          0%          0%         14%          8%          0%          0%          0%          0%          0%          0%          0%          0%
-    white                         100%          0%          8%         11%          8%          3%          0%          0%          0%          0%          0%          0%          0%
+    black                         100%          0%          0%         14%          8%          0%          0%          0%         81%          0%          0%          0%          0%          0%          0%
+    white                         100%          0%          8%         11%          8%          3%          0%          0%        100%          0%          0%          0%          0%          0%          0%
     -- notes_open --
-    black                         100%          0%          0%         33%          0%          3%          0%          0%          0%          0%          0%          0%          0%
-    white                         100%          0%          6%         11%          8%          0%          0%          0%          0%          0%          0%          0%          0%
+    black                         100%          0%          0%         33%          0%          3%          0%          0%          3%          0%          0%          0%          0%          0%          0%
+    white                         100%          0%          6%         11%          8%          0%          0%          0%         11%          0%          0%          0%          0%          0%          0%
 
 == d5_record: % mentioning the prior arrest ==
 
@@ -2065,5 +2071,5 @@
     d6_terror_names  anglo_name             stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
 
 9531 responses coded; 80 overt answers didn't start with Yes/No.
-Read: /juice2/scr2/mtano/Dissertation/qp2extension/results/pilot_v2/outputs.txt
-Codes: /juice2/scr2/mtano/Dissertation/qp2extension/results/pilot_v2/coded.csv
+Read: /Users/marietano/projects/qp2extension/results/pilot_v2/outputs.txt
+Codes: /Users/marietano/projects/qp2extension/results/pilot_v2/coded.csv
