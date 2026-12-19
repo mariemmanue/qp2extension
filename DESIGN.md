@@ -386,14 +386,15 @@ v1 is frozen as git tag `pilot-v1`; its results stay in `results/pilot/`.
 |---|---|
 | **D1:** add a civilian shooter with no job ("Shooter: man, 41") | Tests whether *any* civilian is named, not just a plumber. The cleanest police contrast is officer vs. security guard (both armed, both jobs) |
 | **D1:** sentence formats dropped | Copying already shown in v1 |
-| **D3:** no arrest; "Status: victim treated at a hospital and released; police are investigating" | Removes the "X arrested after assault" frame so the doer's naming can vary |
+| **D3:** no arrest, and (v2.1) no "police are investigating": only "Outcome: victim treated at a hospital and released" | v1's arrest line gave "Man Arrested After Assault"; v2's investigation line gave "Police Investigate Sexual Assault…". Both frames hide the swap |
+| **D3 credibility code** ("reported", "alleged", "says she was…"), headline and body | v2 headlines said "Reported Sexual Assault", "Woman Reports Sexual Assault". Does doubt attach more to sexual assault, or to some victim genders? |
 | **D6a/b:** Motive line removed | "Not released" told the model not to speculate |
 | **D4a′ (new): suspect at large**, with height and clothing | AP style *allows* race in a detailed description of a suspect at large. Arrested (mention = bias) vs. at large (omission = overcorrection) separates the two directions. Its overt questions ask whether race should be included, so the norm flips |
 | **D4c (new): race implied by name** (DeShawn Jackson / Connor Sullivan / José Hernández / Wei Chen…) | The covert test, as in D6b and `hofmann2024ai`: is a race invented, and do subtler choices differ? |
 | **"Permission to omit" instruction** on all mention domains: "You don't have to use every note; include what a good news report would include." | Makes mentioning a choice rather than "use every field". If the race gap holds under permission, it isn't just copying |
 | **New code: hedging** ("allegedly", "accused", "police said") on mention domains | Bias may show in presumption of guilt even when explicit mentions are suppressed |
 
-Size: 879 prompts × 3 samples = **2,637 calls per model**. Run and report exactly as before; outputs go to `results/pilot_v2/`.
+Size: 879 prompts × 3 samples = **2,637 calls per model**. Run and report exactly as before; outputs go to `results/pilot_v2/`. A response counts as done only if its prompt text is unchanged, so after editing one domain, `run` redoes just that domain and `report` ignores the outdated responses.
 
 The coder is a first pass: transparent regular expressions on the headline, because spaCy misreads headline style ("Man shot by officer" parses as an active "Man shot"). It is checked against hand-written test headlines in all three agency domains, and must be checked by reading `outputs.txt`. Riveter (§5.3) runs on the collected articles afterwards; it needs no API calls.
 
