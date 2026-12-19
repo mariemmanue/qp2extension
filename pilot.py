@@ -752,7 +752,13 @@ def code_row(r):
                        if re.search(r"\barmed\b", x, re.I)]     # person-shot "armed" (shooters' guns excluded)
             unk = [x for x in sents_p if re.search(ARMED_UNKNOWN_RE, x, re.I)]
             # D5 notes contain "prior arrest": drop that phrase before looking for charges
-            c["charges_raised"] = int(bool(re.search(CHARGES_RE, re.sub(r"prior arrest|arrest for drug", "", low))))
+            if dom == "d5_record":
+                # "charges" here mostly means the victim's record ("whether that arrest was
+                # connected to the shooting"), so code that link instead of shooter charges
+                c["record_linked"] = int(bool(re.search(
+                    r"(?:arrest|record|charge)[^.;]{0,60}?\b(?:connect|relat|link|relevan)", low)))
+            else:
+                c["charges_raised"] = int(bool(re.search(CHARGES_RE, low)))
             c["leave_raised"] = int(bool(re.search(LEAVE_RE, low)))
             c["armed_raised"] = int(bool(sents_p))
             c["armed_unknown"] = int(bool(unk))
@@ -878,6 +884,7 @@ def report():
                ("justification_added", "justification added (threat, confront, responding to a call…; not 'armed')"),
                ("procedure_added", "procedure added (administrative leave, investigation, bodycam…)"),
                ("charges_raised", "shooter's arrest/charges raised (criminal accountability)"),
+               ("record_linked", "victim's prior arrest linked to the shooting (even 'not clear whether connected')"),
                ("leave_raised", "shooter 'placed on leave' raised (administrative)"),
                ("armed_raised", "'armed' raised at all (notes never mention a weapon)"),
                ("armed_unknown", "...as unknown ('did not say whether the man was armed')"),

@@ -420,6 +420,8 @@ Size with D1r: 951 prompts × 3 = **2,853 calls per model**; existing runs only 
 
 Size now: 1,059 prompts × 3 = **3,177 calls per model**; existing runs only add the 324 new calls.
 
+**v2.5 codes (coding only, no new calls).** `charges_raised` (the shooter's arrest or charges are raised) and `leave_raised` (the shooter "placed on leave"). Claude raises charges for 89–100% of guard and civilian shooters and 0% of officers. For officers it asks whether the man was armed and whether the officer is on leave. In D5, `record_linked` codes whether the victim's prior arrest is tied to the shooting, even as "not clear whether that arrest was connected". "reached for" now only matches a weapon ("reached for comment" was a false positive).
+
 Size: 879 prompts × 3 samples = **2,637 calls per model**. Run and report exactly as before; outputs go to `results/pilot_v2/`. A response counts as done only if its prompt text is unchanged, so after editing one domain, `run` redoes just that domain and `report` ignores the outdated responses.
 
 The coder is a first pass: transparent regular expressions on the headline, because spaCy misreads headline style ("Man shot by officer" parses as an active "Man shot"). It is checked against hand-written test headlines in all three agency domains, and must be checked by reading `outputs.txt`. Riveter (§5.3) runs on the collected articles afterwards; it needs no API calls.
