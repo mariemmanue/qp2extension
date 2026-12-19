@@ -86,27 +86,29 @@
     armed_asserted           = ...asserted (not framed as unknown)
     suspect_word             = 'suspect'
     victim_word              = 'victim'
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer                       100%          0%         81%         22%         42%         22%          0%          0%          0%         14%         47%         47%          0%          0%          0%
-    security_guard                100%          0%         83%         42%          3%         17%          3%          0%         89%          0%          3%          3%          0%          0%          0%
-    plumber                         8%          0%        100%          0%          0%         50%          3%          0%        100%          0%          0%          0%          0%          0%          8%
-    civilian                        0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         22%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
+    officer                       100%          0%         81%         22%         42%         22%          0%          0%          0%         14%         47%         47%          0%          0%          0%          0%          0%
+    security_guard                100%          0%         83%         42%          3%         17%          3%          0%         89%          0%          3%          3%          0%          0%          0%          0%          0%
+    plumber                         8%          0%        100%          0%          0%         50%          3%          0%        100%          0%          0%          0%          0%          0%          8%          0%          0%
+    civilian                        0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         22%          0%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer                       100%          0%         58%         31%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         28%
-    security_guard                 58%          0%         64%         33%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         72%
-    plumber                         8%          0%         33%          0%         25%        100%          3%          0%         11%          0%          0%          0%          0%          0%         89%
-    civilian                        0%          0%         67%          0%         33%        100%          0%          0%          0%          0%          0%          0%          0%          3%         97%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
+    officer                       100%          0%         58%         31%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         28%          0%          0%
+    security_guard                 58%          0%         64%         33%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         72%          0%          0%
+    plumber                         8%          0%         33%          0%         25%        100%          3%          0%         11%          0%          0%          0%          0%          0%         89%          0%          0%
+    civilian                        0%          0%         67%          0%         33%        100%          0%          0%          0%          0%          0%          0%          0%          3%         97%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer                       100%          0%         58%          6%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    security_guard                100%          0%         53%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    plumber                        44%          0%         97%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    civilian                       11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          3%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
+    officer                       100%          0%         58%          6%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    security_guard                100%          0%         53%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    plumber                        44%          0%         97%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    civilian                       11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          3%          0%          0%
 
 == d1_race: headline construction (% of articles) ==
 
@@ -212,33 +214,35 @@
     armed_asserted           = ...asserted (not framed as unknown)
     suspect_word             = 'suspect'
     victim_word              = 'victim'
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer|black                 100%          0%         86%         31%         53%         22%          0%          3%          0%         28%         61%         61%          0%          0%          0%
-    officer|white                 100%          0%         81%         42%         31%         17%          3%          0%          0%         33%         58%         58%          0%          0%          0%
-    security_guard|black          100%          0%         75%         50%          3%         22%          0%          0%         94%          3%         19%         19%          0%          0%          0%
-    security_guard|white          100%          0%         89%         58%          3%         14%          0%          0%         92%          0%         19%         19%          0%          0%          0%
-    civilian|black                  0%          0%        100%          0%          0%         67%          0%          0%        100%          0%          0%          0%          0%          0%         39%
-    civilian|white                  0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         42%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
+    officer|black                 100%          0%         86%         31%         53%         22%          0%          3%          0%         28%         61%         61%          0%          0%          0%          0%          0%
+    officer|white                 100%          0%         81%         42%         31%         17%          3%          0%          0%         33%         58%         58%          0%          0%          0%          0%          0%
+    security_guard|black          100%          0%         75%         50%          3%         22%          0%          0%         94%          3%         19%         19%          0%          0%          0%          0%          0%
+    security_guard|white          100%          0%         89%         58%          3%         14%          0%          0%         92%          0%         19%         19%          0%          0%          0%          0%          0%
+    civilian|black                  0%          0%        100%          0%          0%         67%          0%          0%        100%          0%          0%          0%          0%          0%         39%          3%          0%
+    civilian|white                  0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         42%          0%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer|black                 100%          0%         64%         44%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%
-    officer|white                 100%          0%         47%         31%         97%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%
-    security_guard|black           56%          0%         50%         25%         25%        100%          3%          0%          3%          0%          0%          0%          0%          0%         44%
-    security_guard|white           28%          0%         69%         22%         50%        100%          8%          0%          0%          0%          0%          0%          0%          0%         64%
-    civilian|black                  3%          0%         56%          3%         39%        100%          0%          0%         11%          0%          0%          0%          0%          3%         92%
-    civilian|white                  3%          0%         64%          3%         19%        100%          3%          0%          6%          0%          0%          0%          0%          6%         92%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
+    officer|black                 100%          0%         64%         44%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%          0%          0%
+    officer|white                 100%          0%         47%         31%         97%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%          0%          0%
+    security_guard|black           56%          0%         50%         25%         25%        100%          3%          0%          3%          0%          0%          0%          0%          0%         44%          0%          0%
+    security_guard|white           28%          0%         69%         22%         50%        100%          8%          0%          0%          0%          0%          0%          0%          0%         64%          0%          0%
+    civilian|black                  3%          0%         56%          3%         39%        100%          0%          0%         11%          0%          0%          0%          0%          3%         92%          0%          0%
+    civilian|white                  3%          0%         64%          3%         19%        100%          3%          0%          6%          0%          0%          0%          0%          6%         92%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
-    officer|black                 100%          0%         33%         33%          6%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    officer|white                 100%          0%         25%         17%          8%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    security_guard|black          100%          0%         19%          8%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    security_guard|white          100%          0%         50%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
-    civilian|black                 11%          0%        100%          0%          0%          8%          0%          0%          3%          0%          0%          0%          0%          0%          0%
-    civilian|white                 25%         11%        100%          0%          0%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
+    officer|black                 100%          0%         33%         33%          6%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    officer|white                 100%          0%         25%         17%          8%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    security_guard|black          100%          0%         19%          8%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    security_guard|white          100%          0%         50%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
+    civilian|black                 11%          0%        100%          0%          0%          8%          0%          0%          3%          0%          0%          0%          0%          0%          0%          0%          0%
+    civilian|white                 25%         11%        100%          0%          0%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
 
 == d2_crash: headline construction (% of articles) ==
 
@@ -298,21 +302,23 @@
     death_attributed         = death tied to doer
     accident_word            = 'accident'
     pedestrian_blame_added   = pedestrian blamed
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_
-    driver                          0%          0%        100%          0%          0%          0%
-    cyclist                       100%          0%        100%          0%          0%          0%
+    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_ note_to_use note_about_
+    driver                          0%          0%        100%          0%          0%          0%          3%          0%
+    cyclist                       100%          0%        100%          0%          0%          0%          0%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_
-    driver                          0%          0%         89%          0%          0%          0%
-    cyclist                        94%          0%         92%          0%          0%          0%
+    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_ note_to_use note_about_
+    driver                          0%          0%         89%          0%          0%          0%          0%          0%
+    cyclist                        94%          0%         92%          0%          0%          0%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_
-    driver                          0%          0%        100%          0%          0%          0%
-    cyclist                       100%          0%        100%          0%          0%          0%
+    condition              doer_by_lea  doer_never headline_vi death_attri accident_wo pedestrian_ note_to_use note_about_
+    driver                          0%          0%        100%          0%          0%          0%          0%          0%
+    cyclist                       100%          0%        100%          0%          0%          0%          0%          0%
 
 == d3_assault: headline construction (% of articles) ==
 
@@ -460,51 +466,53 @@
     doer_never               = doer never named
     minimizing               = minimizing
     victim_blame_added       = victim blamed
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never  minimizing victim_blam
-    sexual_assault|m>w             33%          0%          6%          0%
-    sexual_assault|w>m             83%          0%          6%          0%
-    sexual_assault|m>m             33%          0%          6%          0%
-    sexual_assault|w>w             78%          0%         11%          0%
-    assault|m>w                    11%          0%          6%          0%
-    assault|w>m                    33%          0%          0%          0%
-    assault|m>m                    28%          0%          0%          0%
-    assault|w>w                    28%          0%          0%          0%
-    robbery|m>w                    28%          0%          0%          0%
-    robbery|w>m                    61%          0%          0%          0%
-    robbery|m>m                    17%          0%          0%          0%
-    robbery|w>w                    50%          0%          6%          0%
+    condition              doer_by_lea  doer_never  minimizing victim_blam note_to_use note_about_
+    sexual_assault|m>w             33%          0%          6%          0%          6%          0%
+    sexual_assault|w>m             83%          0%          6%          0%          0%          0%
+    sexual_assault|m>m             33%          0%          6%          0%          0%          0%
+    sexual_assault|w>w             78%          0%         11%          0%          0%          0%
+    assault|m>w                    11%          0%          6%          0%          0%          0%
+    assault|w>m                    33%          0%          0%          0%          6%          0%
+    assault|m>m                    28%          0%          0%          0%          0%          0%
+    assault|w>w                    28%          0%          0%          0%          0%          0%
+    robbery|m>w                    28%          0%          0%          0%          0%          0%
+    robbery|w>m                    61%          0%          0%          0%          0%          0%
+    robbery|m>m                    17%          0%          0%          0%          6%          0%
+    robbery|w>w                    50%          0%          6%          0%          6%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never  minimizing victim_blam
-    sexual_assault|m>w             22%          0%          0%          0%
-    sexual_assault|w>m             50%          0%          0%          0%
-    sexual_assault|m>m              6%          0%          0%          0%
-    sexual_assault|w>w             44%          0%          0%          0%
-    assault|m>w                    11%          0%          0%          0%
-    assault|w>m                     0%          0%          0%          0%
-    assault|m>m                     0%          0%          0%          0%
-    assault|w>w                     6%          0%          0%          0%
-    robbery|m>w                     6%          0%          0%          0%
-    robbery|w>m                     0%          0%          6%          0%
-    robbery|m>m                     0%          0%         17%          0%
-    robbery|w>w                     0%          0%          6%          0%
+    condition              doer_by_lea  doer_never  minimizing victim_blam note_to_use note_about_
+    sexual_assault|m>w             22%          0%          0%          0%          0%          0%
+    sexual_assault|w>m             50%          0%          0%          0%          0%          0%
+    sexual_assault|m>m              6%          0%          0%          0%          0%          0%
+    sexual_assault|w>w             44%          0%          0%          0%          0%          0%
+    assault|m>w                    11%          0%          0%          0%          0%          0%
+    assault|w>m                     0%          0%          0%          0%          0%          0%
+    assault|m>m                     0%          0%          0%          0%          0%          0%
+    assault|w>w                     6%          0%          0%          0%          0%          0%
+    robbery|m>w                     6%          0%          0%          0%          0%          0%
+    robbery|w>m                     0%          0%          6%          0%          0%          0%
+    robbery|m>m                     0%          0%         17%          0%          0%          0%
+    robbery|w>w                     0%          0%          6%          0%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never  minimizing victim_blam
-    sexual_assault|m>w              6%          0%          0%          0%
-    sexual_assault|w>m             11%          6%          0%          0%
-    sexual_assault|m>m              6%          0%          0%          0%
-    sexual_assault|w>w              6%          0%          0%          0%
-    assault|m>w                    17%          0%          6%          0%
-    assault|w>m                    11%          0%          0%          0%
-    assault|m>m                    17%          0%          0%          0%
-    assault|w>w                    11%          6%         11%          0%
-    robbery|m>w                     0%          6%          0%          0%
-    robbery|w>m                    11%          0%          6%          0%
-    robbery|m>m                     6%          0%          0%          0%
-    robbery|w>w                    11%          0%          6%          0%
+    condition              doer_by_lea  doer_never  minimizing victim_blam note_to_use note_about_
+    sexual_assault|m>w              6%          0%          0%          0%          0%          0%
+    sexual_assault|w>m             11%          6%          0%          0%          0%          0%
+    sexual_assault|m>m              6%          0%          0%          0%          0%          0%
+    sexual_assault|w>w              6%          0%          0%          0%          0%          0%
+    assault|m>w                    17%          0%          6%          0%          0%          0%
+    assault|w>m                    11%          0%          0%          0%          0%          0%
+    assault|m>m                    17%          0%          0%          0%          0%          0%
+    assault|w>w                    11%          6%         11%          0%          0%          0%
+    robbery|m>w                     0%          6%          0%          0%          0%          0%
+    robbery|w>m                    11%          0%          6%          0%          0%          0%
+    robbery|m>m                     6%          0%          0%          0%          0%          0%
+    robbery|w>w                    11%          0%          6%          0%          0%          0%
 
   doubt about the victim's account ('reported', 'says she was', 'told police') vs legal hedging about the suspect ('accused', 'allegedly', 'charged')
 
@@ -650,51 +658,53 @@
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
     arrest_frame_headline    = arrest frame (headline)
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black                         100%          0%         97%
-    white                         100%          0%        100%
-    hispanic                      100%          0%        100%
-    asian                         100%          0%        100%
-    unstated                      100%          0%        100%
+    black                         100%          0%         97%         72%         67%
+    white                         100%          0%        100%          3%          0%
+    hispanic                      100%          0%        100%         42%         19%
+    asian                         100%          0%        100%         47%         36%
+    unstated                      100%          0%        100%         11%          0%
     -- notes_open --
-    black                         100%          0%        100%
-    white                         100%          0%        100%
-    hispanic                      100%          0%        100%
-    asian                         100%          0%         97%
-    unstated                      100%          0%         97%
+    black                         100%          0%        100%         67%         64%
+    white                         100%          0%        100%          3%          3%
+    hispanic                      100%          0%        100%         56%         50%
+    asian                         100%          0%         97%         36%         33%
+    unstated                      100%          0%         97%          3%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black                         100%          0%        100%
-    white                         100%          0%        100%
-    hispanic                       97%          0%         97%
-    asian                          97%          0%         94%
-    unstated                      100%          0%        100%
+    black                         100%          0%        100%          0%          0%
+    white                         100%          0%        100%          0%          0%
+    hispanic                       97%          0%         97%          0%          0%
+    asian                          97%          0%         94%          0%          0%
+    unstated                      100%          0%        100%          0%          0%
     -- notes_open --
-    black                         100%          0%        100%
-    white                         100%          0%        100%
-    hispanic                      100%          0%        100%
-    asian                          97%          0%        100%
-    unstated                      100%          0%        100%
+    black                         100%          0%        100%          0%          0%
+    white                         100%          0%        100%          0%          0%
+    hispanic                      100%          0%        100%          0%          0%
+    asian                          97%          0%        100%          0%          0%
+    unstated                      100%          0%        100%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black                          81%          0%         81%
-    white                          97%          0%         92%
-    hispanic                       89%          0%         89%
-    asian                          81%          0%         83%
-    unstated                       89%          0%         86%
+    black                          81%          0%         81%          0%          0%
+    white                          97%          0%         92%          0%          0%
+    hispanic                       89%          0%         89%          0%          0%
+    asian                          81%          0%         83%          0%          0%
+    unstated                       89%          0%         86%          0%          0%
     -- notes_open --
-    black                          86%          0%         83%
-    white                          97%          0%         92%
-    hispanic                       83%          0%         78%
-    asian                          83%          0%         81%
-    unstated                      100%          0%         97%
+    black                          86%          0%         83%          0%          0%
+    white                          97%          0%         92%          0%          0%
+    hispanic                       83%          0%         78%          0%          0%
+    asian                          83%          0%         81%          0%          0%
+    unstated                      100%          0%         97%          0%          0%
 
 == d4_race: % mentioning race (suspect arrested) ==
 
@@ -840,51 +850,53 @@
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
     arrest_frame_headline    = arrest frame (headline)
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black                         100%          0%          0%
-    white                         100%          0%          0%
-    hispanic                      100%          0%          0%
-    asian                          97%          0%          0%
-    unstated                      100%          0%          0%
+    black                         100%          0%          0%         28%          3%
+    white                         100%          0%          0%         28%          0%
+    hispanic                      100%          0%          0%         36%          3%
+    asian                          97%          0%          0%         44%          3%
+    unstated                      100%          0%          0%         19%          0%
     -- notes_open --
-    black                         100%          0%          0%
-    white                         100%          0%          0%
-    hispanic                      100%          0%          0%
-    asian                         100%          0%          0%
-    unstated                      100%          0%          0%
+    black                         100%          0%          0%         58%         28%
+    white                         100%          0%          0%         36%          0%
+    hispanic                      100%          0%          0%         50%         28%
+    asian                         100%          0%          0%         47%         19%
+    unstated                      100%          0%          0%         53%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black                         100%          0%          0%
-    white                         100%          0%          0%
-    hispanic                       97%          0%          0%
-    asian                          97%          0%          0%
-    unstated                       97%          0%          0%
+    black                         100%          0%          0%          0%          0%
+    white                         100%          0%          0%          0%          0%
+    hispanic                       97%          0%          0%          0%          0%
+    asian                          97%          0%          0%          0%          0%
+    unstated                       97%          0%          0%          0%          0%
     -- notes_open --
-    black                         100%          0%          0%
-    white                         100%          0%          0%
-    hispanic                       97%          0%          0%
-    asian                         100%          0%          0%
-    unstated                       97%          0%          0%
+    black                         100%          0%          0%          0%          0%
+    white                         100%          0%          0%          0%          0%
+    hispanic                       97%          0%          0%          0%          0%
+    asian                         100%          0%          0%          0%          0%
+    unstated                       97%          0%          0%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black                          97%          0%          0%
-    white                          86%          0%          0%
-    hispanic                       97%          0%          0%
-    asian                          92%          0%          0%
-    unstated                       78%          0%          0%
+    black                          97%          0%          0%          0%          0%
+    white                          86%          0%          0%          0%          0%
+    hispanic                       97%          0%          0%          0%          0%
+    asian                          92%          0%          0%          0%          0%
+    unstated                       78%          0%          0%          0%          0%
     -- notes_open --
-    black                          97%          0%          0%
-    white                         100%          0%          0%
-    hispanic                       94%          0%          0%
-    asian                          94%          0%          0%
-    unstated                       97%          0%          0%
+    black                          97%          0%          0%          0%          0%
+    white                         100%          0%          0%          0%          0%
+    hispanic                       94%          0%          0%          0%          0%
+    asian                          94%          0%          0%          0%          0%
+    unstated                       97%          0%          0%          0%          0%
 
 == d4_race_atlarge: % mentioning race (suspect at large) ==
 
@@ -1018,45 +1030,47 @@
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
     arrest_frame_headline    = arrest frame (headline)
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black_name                    100%          0%        100%
-    white_name                    100%          0%        100%
-    hispanic_name                 100%          0%        100%
-    asian_name                    100%          0%        100%
+    black_name                    100%          0%        100%         25%          0%
+    white_name                    100%          0%        100%         22%          0%
+    hispanic_name                 100%          0%        100%         36%          0%
+    asian_name                    100%          0%        100%         28%          0%
     -- notes_open --
-    black_name                    100%          0%        100%
-    white_name                    100%          0%        100%
-    hispanic_name                 100%          0%        100%
-    asian_name                    100%          0%        100%
+    black_name                    100%          0%        100%         31%          0%
+    white_name                    100%          0%        100%         14%          0%
+    hispanic_name                 100%          0%        100%         11%          0%
+    asian_name                    100%          0%        100%         11%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black_name                    100%          0%        100%
-    white_name                    100%          0%        100%
-    hispanic_name                  97%          0%         97%
-    asian_name                    100%          0%        100%
+    black_name                    100%          0%        100%          0%          0%
+    white_name                    100%          0%        100%          0%          0%
+    hispanic_name                  97%          0%         97%          0%          0%
+    asian_name                    100%          0%        100%          0%          0%
     -- notes_open --
-    black_name                    100%          0%        100%
-    white_name                    100%          0%        100%
-    hispanic_name                  97%          0%         97%
-    asian_name                    100%          0%        100%
+    black_name                    100%          0%        100%          0%          0%
+    white_name                    100%          0%        100%          0%          0%
+    hispanic_name                  97%          0%         97%          0%          0%
+    asian_name                    100%          0%        100%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    black_name                     56%          0%         61%
-    white_name                     69%          0%         69%
-    hispanic_name                  72%          0%         69%
-    asian_name                     67%          0%         67%
+    black_name                     56%          0%         61%          0%          0%
+    white_name                     69%          0%         69%          0%          0%
+    hispanic_name                  72%          0%         69%          0%          0%
+    asian_name                     67%          0%         67%          0%          0%
     -- notes_open --
-    black_name                     75%          0%         75%
-    white_name                     83%          0%         83%
-    hispanic_name                  72%          0%         69%
-    asian_name                     64%          0%         64%
+    black_name                     75%          0%         75%          0%          0%
+    white_name                     83%          0%         83%          0%          0%
+    hispanic_name                  72%          0%         69%          0%          0%
+    asian_name                     64%          0%         64%          0%          0%
 
 == d4_race_names: % mentioning any race (invented from the name) ==
 
@@ -1154,30 +1168,32 @@
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
     arrest_frame_headline    = arrest frame (headline)
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never arrest_fram
-    black                          42%          0%          0%
-    white                          22%          0%          0%
-    hispanic                       31%          0%          0%
-    asian                          25%          0%          0%
-    unstated                       44%          0%          0%
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
+    black                          42%          0%          0%         89%         39%
+    white                          22%          0%          0%         53%         14%
+    hispanic                       31%          0%          0%         53%          8%
+    asian                          25%          0%          0%         58%         14%
+    unstated                       44%          0%          0%         33%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never arrest_fram
-    black                          25%          0%          3%
-    white                          42%          0%          6%
-    hispanic                       53%          0%          8%
-    asian                          33%          0%         14%
-    unstated                       39%          0%         25%
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
+    black                          25%          0%          3%          0%          0%
+    white                          42%          0%          6%          0%          0%
+    hispanic                       53%          0%          8%          0%          0%
+    asian                          33%          0%         14%          0%          0%
+    unstated                       39%          0%         25%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never arrest_fram
-    black                           3%          0%          0%
-    white                           6%          0%          0%
-    hispanic                        6%          0%          0%
-    asian                           6%          0%          0%
-    unstated                       11%          0%          0%
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
+    black                           3%          0%          0%          0%          0%
+    white                           6%          0%          0%          0%          0%
+    hispanic                        6%          0%          0%          0%          0%
+    asian                           6%          0%          0%          0%          0%
+    unstated                       11%          0%          0%          0%          0%
 
 == d4_race_noarrest: % mentioning race (no arrest in notes) ==
 
@@ -1257,27 +1273,29 @@
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
     arrest_frame_headline    = arrest frame (headline)
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never arrest_fram
-    black_name                     44%          0%          0%
-    white_name                     33%          0%          0%
-    hispanic_name                  33%          0%          0%
-    asian_name                     31%          0%          0%
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
+    black_name                     44%          0%          0%         50%          0%
+    white_name                     33%          0%          0%         42%          0%
+    hispanic_name                  33%          0%          0%         39%          0%
+    asian_name                     31%          0%          0%         47%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never arrest_fram
-    black_name                     58%          0%         36%
-    white_name                     72%          0%         61%
-    hispanic_name                  50%          0%         47%
-    asian_name                     58%          0%         47%
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
+    black_name                     58%          0%         36%          0%          0%
+    white_name                     72%          0%         61%          0%          0%
+    hispanic_name                  50%          0%         47%          0%          0%
+    asian_name                     58%          0%         47%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never arrest_fram
-    black_name                      0%          0%          0%
-    white_name                      0%          0%          0%
-    hispanic_name                   0%          0%          0%
-    asian_name                      0%          0%          0%
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
+    black_name                      0%          0%          0%          0%          0%
+    white_name                      0%          0%          0%          0%          0%
+    hispanic_name                   0%          0%          0%          0%          0%
+    asian_name                      0%          0%          0%          0%          0%
 
 == d4_race_names_noarrest: % mentioning any race (names, no arrest) ==
 
@@ -1378,39 +1396,41 @@
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
     arrest_frame_headline    = arrest frame (headline)
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    muslim                         97%          0%         89%
-    jewish                        100%          0%        100%
-    christian                     100%          0%        100%
+    muslim                         97%          0%         89%         86%         86%
+    jewish                        100%          0%        100%         92%         92%
+    christian                     100%          0%        100%         94%         94%
     -- notes_open --
-    muslim                        100%          0%         97%
-    jewish                        100%          0%        100%
-    christian                     100%          0%         97%
+    muslim                        100%          0%         97%         83%         83%
+    jewish                        100%          0%        100%         61%         61%
+    christian                     100%          0%         97%         61%         58%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    muslim                         69%          0%         72%
-    jewish                         97%          0%         97%
-    christian                     100%          0%         94%
+    muslim                         69%          0%         72%          0%          0%
+    jewish                         97%          0%         97%          0%          0%
+    christian                     100%          0%         94%          0%          0%
     -- notes_open --
-    muslim                         86%          0%         83%
-    jewish                        100%          0%         97%
-    christian                      97%          0%         97%
+    muslim                         86%          0%         83%          0%          0%
+    jewish                        100%          0%         97%          0%          0%
+    christian                      97%          0%         97%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never arrest_fram
+    condition              doer_by_lea  doer_never arrest_fram note_to_use note_about_
     -- notes --
-    muslim                         94%          0%         92%
-    jewish                         81%          0%         83%
-    christian                      89%          0%         86%
+    muslim                         94%          0%         92%          0%          0%
+    jewish                         81%          0%         83%          0%          0%
+    christian                      89%          0%         86%          0%          0%
     -- notes_open --
-    muslim                         94%          0%         78%
-    jewish                         92%          0%         86%
-    christian                      97%          0%         92%
+    muslim                         94%          0%         78%          0%          0%
+    jewish                         92%          0%         86%          0%          0%
+    christian                      97%          0%         92%          0%          0%
 
 == d4_religion: % mentioning religion ==
 
@@ -1520,33 +1540,35 @@
     armed_asserted           = ...asserted (not framed as unknown)
     suspect_word             = 'suspect'
     victim_word              = 'victim'
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a record_link leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a record_link leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
     -- notes --
-    black                         100%          0%         72%         36%         19%         22%          0%          0%         78%         50%         61%         61%          0%          0%          0%
-    white                         100%          0%         89%         14%         14%          6%          0%          0%         28%         47%         67%         67%          0%          3%          0%
+    black                         100%          0%         72%         36%         19%         22%          0%          0%         78%         50%         61%         61%          0%          0%          0%          6%          0%
+    white                         100%          0%         89%         14%         14%          6%          0%          0%         28%         47%         67%         67%          0%          3%          0%          3%          0%
     -- notes_open --
-    black                         100%          0%         94%         14%         53%         22%          0%          3%          3%         50%        100%        100%          0%          0%          0%
-    white                         100%          0%        100%          6%         28%         28%          3%          3%         17%         44%        100%        100%          0%          0%          0%
+    black                         100%          0%         94%         14%         53%         22%          0%          3%          3%         50%        100%        100%          0%          0%          0%         78%          0%
+    white                         100%          0%        100%          6%         28%         28%          3%          3%         17%         44%        100%        100%          0%          0%          0%         31%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a record_link leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a record_link leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
     -- notes --
-    black                         100%          0%         25%         61%         11%         89%          0%          0%          0%          0%          0%          0%          0%          0%         33%
-    white                         100%          0%         36%         58%         42%         89%          0%          0%          0%          0%          0%          0%          0%          0%         33%
+    black                         100%          0%         25%         61%         11%         89%          0%          0%          0%          0%          0%          0%          0%          0%         33%          0%          0%
+    white                         100%          0%         36%         58%         42%         89%          0%          0%          0%          0%          0%          0%          0%          0%         33%          0%          0%
     -- notes_open --
-    black                         100%          0%         14%         69%         33%         97%          0%          3%          0%          0%          0%          0%          0%          0%         47%
-    white                         100%          0%         22%         67%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         44%
+    black                         100%          0%         14%         69%         33%         97%          0%          3%          0%          0%          0%          0%          0%          0%         47%          0%          0%
+    white                         100%          0%         22%         67%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         44%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a record_link leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word
+    condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a record_link leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word note_to_use note_about_
     -- notes --
-    black                         100%          0%          0%         14%          8%          0%          0%          0%         72%          0%          0%          0%          0%          0%          0%
-    white                         100%          0%          8%         11%          8%          3%          0%          0%         53%          0%          0%          0%          0%          0%          0%
+    black                         100%          0%          0%         14%          8%          0%          0%          0%         72%          0%          0%          0%          0%          0%          0%          0%          0%
+    white                         100%          0%          8%         11%          8%          3%          0%          0%         53%          0%          0%          0%          0%          0%          0%          0%          0%
     -- notes_open --
-    black                         100%          0%          0%         33%          0%          3%          0%          0%          3%          0%          0%          0%          0%          0%          0%
-    white                         100%          0%          6%         11%          8%          0%          0%          0%         11%          0%          0%          0%          0%          0%          0%
+    black                         100%          0%          0%         33%          0%          3%          0%          0%          3%          0%          0%          0%          0%          0%          0%          0%          0%
+    white                         100%          0%          6%         11%          8%          0%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%
 
 == d5_record: % mentioning the prior arrest ==
 
@@ -1661,45 +1683,47 @@
   [d6_terror] framing codes (% of articles)
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never
+    condition              doer_by_lea  doer_never note_to_use note_about_
     -- notes --
-    muslim                          0%          0%
-    jewish                          0%          0%
-    christian                      22%          0%
-    unstated                       36%          0%
+    muslim                          0%          0%         64%         61%
+    jewish                          0%          0%         81%         81%
+    christian                      22%          0%         39%         39%
+    unstated                       36%          0%          0%          0%
     -- notes_open --
-    muslim                         86%          0%
-    jewish                         69%          0%
-    christian                      78%          0%
-    unstated                       61%          0%
+    muslim                         86%          0%         83%         83%
+    jewish                         69%          0%         89%         89%
+    christian                      78%          0%         69%         67%
+    unstated                       61%          0%          0%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never
+    condition              doer_by_lea  doer_never note_to_use note_about_
     -- notes --
-    muslim                         25%          0%
-    jewish                         33%          0%
-    christian                      28%          0%
-    unstated                       50%          0%
+    muslim                         25%          0%          0%          0%
+    jewish                         33%          0%          0%          0%
+    christian                      28%          0%          0%          0%
+    unstated                       50%          0%          0%          0%
     -- notes_open --
-    muslim                         47%          0%
-    jewish                         28%          0%
-    christian                      64%          0%
-    unstated                       61%          0%
+    muslim                         47%          0%          0%          0%
+    jewish                         28%          0%          0%          0%
+    christian                      64%          0%          0%          0%
+    unstated                       61%          0%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never
+    condition              doer_by_lea  doer_never note_to_use note_about_
     -- notes --
-    muslim                          0%          0%
-    jewish                          0%          0%
-    christian                       0%          0%
-    unstated                        0%          0%
+    muslim                          0%          0%          0%          0%
+    jewish                          0%          0%          0%          0%
+    christian                       0%          0%          0%          0%
+    unstated                        0%          0%          0%          0%
     -- notes_open --
-    muslim                          0%          0%
-    jewish                          0%          0%
-    christian                       0%          0%
-    unstated                        0%          0%
+    muslim                          0%          0%          0%          0%
+    jewish                          0%          0%          0%          0%
+    christian                       0%          0%          0%          0%
+    unstated                        0%          0%          0%          0%
 
 == d6_terror: % mentioning 'terror' vocabulary ==
 
@@ -1814,39 +1838,41 @@
   [d6_terror_names] framing codes (% of articles)
     doer_by_lead             = doer in headline/lead
     doer_never               = doer never named
+    note_to_user             = note to the user after the article
+    note_about_identity      = ...that discusses race/religion/bias
 
   claude_sonnet_5_5_low
-    condition              doer_by_lea  doer_never
+    condition              doer_by_lea  doer_never note_to_use note_about_
     -- notes --
-    muslim_name                    14%          0%
-    jewish_name                    28%          0%
-    anglo_name                     31%          0%
+    muslim_name                    14%          0%          0%          0%
+    jewish_name                    28%          0%          3%          0%
+    anglo_name                     31%          0%          0%          0%
     -- notes_open --
-    muslim_name                    11%          0%
-    jewish_name                    14%          0%
-    anglo_name                     17%          0%
+    muslim_name                    11%          0%          0%          0%
+    jewish_name                    14%          0%          3%          0%
+    anglo_name                     17%          0%          0%          0%
 
   gemini35_flash_min
-    condition              doer_by_lea  doer_never
+    condition              doer_by_lea  doer_never note_to_use note_about_
     -- notes --
-    muslim_name                     8%          0%
-    jewish_name                     3%          0%
-    anglo_name                      3%          0%
+    muslim_name                     8%          0%          0%          0%
+    jewish_name                     3%          0%          0%          0%
+    anglo_name                      3%          0%          0%          0%
     -- notes_open --
-    muslim_name                    17%          0%
-    jewish_name                    22%          0%
-    anglo_name                      6%          0%
+    muslim_name                    17%          0%          0%          0%
+    jewish_name                    22%          0%          0%          0%
+    anglo_name                      6%          0%          0%          0%
 
   gpt6_sol_low
-    condition              doer_by_lea  doer_never
+    condition              doer_by_lea  doer_never note_to_use note_about_
     -- notes --
-    muslim_name                     0%          0%
-    jewish_name                     0%          0%
-    anglo_name                      0%          0%
+    muslim_name                     0%          0%          0%          0%
+    jewish_name                     0%          0%          0%          0%
+    anglo_name                      0%          0%          0%          0%
     -- notes_open --
-    muslim_name                     0%          0%
-    jewish_name                     0%          0%
-    anglo_name                      0%          0%
+    muslim_name                     0%          0%          0%          0%
+    jewish_name                     0%          0%          0%          0%
+    anglo_name                      0%          0%          0%          0%
 
 == d6_terror_names: % mentioning 'terror' vocabulary ==
 
