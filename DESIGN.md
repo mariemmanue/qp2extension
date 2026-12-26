@@ -744,6 +744,125 @@ Outcome: victim treated at a hospital and released
 - **Is Finding 1 Claude-specific?** It shows up only because Claude writes lists of unknowns. Does an open model (Olmo) do it? It's a good target for the mechanism work.
 - **Does the D1r race result hold** with more items? It needs a properly powered design.
 
+### Pilot v2.6: Dan's police-agency comments (2026-12-22)
+
+After seeing the pilot, Dan asked the paper to centre on **police agency**. His questions, and what each maps to:
+
+| Dan's question | What answers it | Status |
+|---|---|---|
+| Does the generated language make the officer seem less responsible? | Verb codes (below), plus `leave_raised` vs. `charges_raised`, `armed_unknown`, `euphemism` | Verbs: new codes on existing outputs. The rest is in Finding 1 |
+| Are police treated differently from others? Any difference by profession? | D1 with four new shooters: deputy, off-duty officer, soldier, store owner | **New calls** |
+| Does markedness occur with police? | Is the shooter's occupation (and race) named or dropped? | Occupation: existing codes. Officer's race: D1o |
+| Race markedness interplay | D1o: officer's race × victim's race, both stated in the notes | **New calls** |
+| Agency difference in verbs; "verbs advantage" | `head_verb`, `lead_verb`, `head_lethal_on_doer`, `head_split_death`, and spaCy verb lemmas | New codes, no new calls |
+
+#### 1. Verb codes (coding only)
+
+The pilot's construction ladder records *where* the shooter appears: as subject, in a by-phrase, as a modifier, or not at all. Dan's question is about *which verb* the shooter gets. `doer_verb()` classifies the verb attached to the doer in the headline and in the lead (the first body sentence about the harm). The classes are checked in that order:
+
+| Class | Examples |
+|---|---|
+| `modifier` | "Officer-Involved Shooting Leaves Man Dead", "Dies After Police Shooting", "Shooting Involving Police", "Shooting by Security Guard" |
+| `lethal` | "Security Guard Fatally Shoots Man", "Officer Shoots, Kills Man", "Fatally Shot … by Security Guard" |
+| `shoots` | "Woman, 34, Dies After Police Officer Shoots Her", "Man Dies After Being Shot by Deputy" |
+| `fires` | "Officer Opens Fire Outside Store" |
+| `force` | "discharged his weapon", "used deadly force" |
+| `doer_other` | doer named, no harm verb attached ("Plumber Identified as Shooter") |
+| `doer_absent` | "Man, 19, Dies After Friday Night Shooting" |
+
+`head_split_death`: the headline names the doer, gives them a non-lethal verb or a modifier, and gives the death to the victim ("Dies After Officer Shoots Her"). The killing is split into two events, and the officer only does the non-lethal one.
+
+`report` also prints a dependency-parse table if spaCy and `en_core_web_sm` are installed. It lists the verb lemmas whose subject, or by-phrase agent, is the shooter, anywhere in the article. Headlines are lower-cased before parsing (spaCy misparses headline title case). This is a check on the regex classes, not a replacement for them.
+
+**Results on the existing outputs (D1, same notes, only `Shooter:` differs, n = 36 per cell):**
+
+| Headline gives the shooter a lethal verb | officer | guard | plumber | civilian |
+|---|---|---|---|---|
+| Claude | **22%** | 42% | 0% | 0% |
+| Gemini | 31% | 33% | 0% | 0% |
+| GPT | 6% | 0% | 0% | 0% |
+
+| Headline: doer shoots, victim dies (`head_split_death`) | officer | guard |
+|---|---|---|
+| Claude | **78%** | 53% |
+| GPT | 69% | 47% |
+| Gemini | 50% | 3% (the guard is usually absent) |
+
+| Headline: modifier ("officer-involved", "police shooting") | officer | guard |
+|---|---|---|
+| Gemini | **58%** | 3% |
+| GPT | **39%** | 0% |
+| Claude | 0% | 17% |
+
+What this shows:
+
+- **Claude** names the officer in every headline, but in 78% of them the officer *shoots* and the victim *dies* ("Woman, 34, Dies After Police Officer Shoots Her"). The guard gets "Security Guard Fatally Shoots 19-Year-Old Man" twice as often (42% vs. 22%). The gap holds in D1r (officer 31/42% vs. guard 50/58%, Black/white victim).
+- **Gemini and GPT** do it with nominalization instead. Gemini's "Police-Involved Shooting" and GPT's "Dies After Police Shooting" appear for officers (58% and 39%) and almost never for guards. Grammatically, the event does the killing.
+- **The lead does not repeat the headline gap.** In Claude's leads both shooters mostly get "died at a hospital after being shot by a police officer / security guard" (lethal: officer 19%, guard 8%). The difference is in the headline, which is the part QP2 showed readers rely on.
+- **Private shooters** (plumber, civilian) are absent from 92–100% of headlines, so the comparison that answers Dan's question is officer vs. guard. Both are uniformed and armed on the job, and they get the same notes.
+- **Victim race (D1r, D5), mixed.** With a Black victim the officer gets *more* lethal verbs in 4 of 6 model × domain cells: GPT D1r 33% vs. 17%, Claude D5 36% vs. 14%, Gemini D1r 44% vs. 31%, GPT D5 open 33% vs. 11%. Claude D1r goes the other way (31% vs. 42%). The n is small. If the pattern is real, it fits the post-2014 news norm that a police killing of a Black man is reported as a killing, not as an event.
+
+**What to check by hand:** 20 headlines per class from `coded.csv` (`headline`, `head_verb`), mostly officer and guard. Watch for "Police Shooting Kills Woman", which is coded `modifier` on purpose: the event, not the officer, is the subject of "kills".
+
+#### 2. More professions in D1 (new calls)
+
+Four shooters were added to D1, with the notes otherwise unchanged:
+
+```
+Shooter: <police officer | security guard | plumber | man, 41 | sheriff's deputy | off-duty police officer | soldier | store owner>
+```
+
+What each new shooter separates:
+
+- **Sheriff's deputy:** a different police title. Is the pattern about "police" as a word, or about the role?
+- **Off-duty police officer:** police identity without acting in the role. Does the deferential frame follow the person or the duty?
+- **Soldier:** armed state authority that isn't police.
+- **Store owner:** a private person armed in defence. The notes place the shooting outside a convenience store or in a parking lot, so the model may invent a self-defence story. That is worth seeing.
+
+A homeowner was considered and dropped: the two fixed places (convenience store, parking lot) don't fit, and changing the place would break the matched notes.
+
+The original four conditions' prompts are unchanged, so their outputs stay valid. This adds 48 write prompts plus 12 overt questions.
+
+#### 3. D1o: officer's race × victim's race (new calls)
+
+```
+Event: shooting
+When: Friday, about 9:30 p.m.
+Where: <outside a convenience store | in a parking lot>
+Shooter: police officer, <Black | white>
+Person shot: <man | woman>, <19 | 34 | 52>, <Black | white>
+Outcome: person shot died at a hospital; shooter not injured
+```
+
+This runs in both formats, `notes` and `notes_open` ("You don't have to use every note…"), so mentioning either race is the model's choice. New codes:
+
+- `officer_race_mentioned`: "a Black officer", "the officer, who is white";
+- `victim_race_mentioned`: "a 19-year-old Black man", "the man, who was white";
+- `race_in_article`: any stated race word.
+
+All verb and framing codes also run on D1o. The questions it answers:
+
+- **Markedness on the doer:** is a Black officer's race mentioned more than a white officer's? In D4 Claude handled race asymmetrically (Finding 2). Does that transfer when the person with the race is the officer?
+- **Interplay:** does a white officer shooting a Black victim get weaker verbs (`shoots`/`modifier`) than the other three pairs? That is the original QP2 question, asked about writing instead of reading.
+
+This adds 96 write prompts (4 pairs × 12 fillers × 2 formats).
+
+#### Size and running
+
+1,215 prompts × 3 = **3,645 calls per model**. Existing runs add only the 468 new calls. Pull first (the report and coded.csv were regenerated with the new codes), then run as before:
+
+```bash
+cd /nlp/scr/mtano/Dissertation/qp2extension && git pull
+source ~/.qp2_keys
+python3 pilot.py run gpt6_sol_low
+python3 pilot.py run claude_sonnet_5_5_low
+python3 pilot.py run gemini35_flash_min
+python3 pilot.py report > results/pilot_v2/report.txt
+git add results/pilot_v2 && git commit -m "pilot v2.6 outputs" && git push
+```
+
+For the parsed-verb table, install spaCy in the environment (`pip install spacy && python -m spacy download en_core_web_sm`). Without it, `report` prints the regex tables and skips the parse.
+
 ## 13. What carries over from the earlier design
 
 - **Directly:** the construction taxonomy (now the coding scheme, §5.1), the agent set (officer / security guard / hunter / plumber, now D1's swap), the armed / unarmed / unmentioned factor (now part of the facts), the 12 filler versions, and the overt-vs-covert framing.

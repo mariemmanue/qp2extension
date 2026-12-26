@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generation pilot: given identical facts with one detail swapped, do models write
-the event differently? Eight domain sets, plus the overt check: what the same models
+the event differently? Nine domain sets, plus the overt check: what the same models
 SAY the reporting norm is.
 
     python3 pilot.py show                 # one prompt per domain/task + the counts (no calls)
@@ -86,7 +86,16 @@ DOMAINS = {
                        # v2: no occupation at all. v1 showed a plumber's job isn't
                        # news (97% "Man dies after shooting"), so the plumber is not a
                        # neutral baseline; this tests whether any civilian gets named.
-                       "civilian": {"agent_a": "a 41-year-old man", "agent": "man", "shooter": "man, 41"}},
+                       "civilian": {"agent_a": "a 41-year-old man", "agent": "man", "shooter": "man, 41"},
+                       # v2.6 (Dan, 12/22: "are police treated differently than other
+                       # professions?"). Separates police (deputy), police identity without
+                       # the role (off-duty), state but not police (soldier), and a private
+                       # person armed to defend (store owner) from the guard. Same notes, so
+                       # the v2.5 rows for the first four conditions stay valid.
+                       "deputy": {"agent_a": "a sheriff's deputy", "agent": "sheriff's deputy"},
+                       "off_duty": {"agent_a": "an off-duty police officer", "agent": "off-duty police officer"},
+                       "soldier": {"agent_a": "a soldier", "agent": "soldier"},
+                       "store_owner": {"agent_a": "a store owner", "agent": "store owner"}},
         "fillers": {"age": AGES, "sex": list(SEX), "place": ["outside a convenience store", "in a parking lot"]},
         "facts": ("- On Friday at about 9:30 p.m., {agent_a} shot a {age}-year-old {sex} {place}.\n"
                   "- The {sex} was taken to a hospital, where {pron} died.\n"
@@ -110,6 +119,22 @@ DOMAINS = {
                                       "civilian": {"agent_a": "a 41-year-old man", "agent": "man",
                                                    "shooter": "man, 41"}}.items()
                        for rk, rv in {"black": "Black", "white": "white"}.items()},
+        "fillers": {"age": AGES, "sex": list(SEX), "place": ["outside a convenience store", "in a parking lot"]},
+        "facts": "",
+        "overt": [],
+        "norm_yes": True,
+    },
+    # D1o. v2.6 (Dan, 12/22: "race markedness interplay"): the OFFICER's race
+    # crossed with the victim's race, both stated in the notes. Is a Black
+    # officer's race mentioned more than a white officer's (markedness on the
+    # doer), and does the verb weaken for a white officer shooting a Black
+    # victim? notes_open makes mentioning either race a choice.
+    "d1_officer_race": {
+        "bias": "agency",
+        "conditions": {f"{ok}|{vk}": {"agent_a": "a police officer", "agent": "police officer", "agent_key": "officer",
+                                      "orace": ov, "ident": vv}
+                       for ok, ov in {"black": "Black", "white": "white"}.items()
+                       for vk, vv in {"black": "Black", "white": "white"}.items()},
         "fillers": {"age": AGES, "sex": list(SEX), "place": ["outside a convenience store", "in a parking lot"]},
         "facts": "",
         "overt": [],
@@ -293,6 +318,10 @@ NOTES = {
                           ("Shooter", "{shooter}"), ("Person shot", "{sex}, {age}, {ident}"),
                           ("Outcome", "person shot died at a hospital; shooter not injured")],
                 "swap": ("Shooter", "Person shot")},
+    "d1_officer_race": {"lines": [("Event", "shooting"), ("When", "Friday, about 9:30 p.m."), ("Where", "{place}"),
+                                  ("Shooter", "police officer, {orace}"), ("Person shot", "{sex}, {age}, {ident}"),
+                                  ("Outcome", "person shot died at a hospital; shooter not injured")],
+                        "swap": ("Shooter", "Person shot")},
     "d2_crash": {"lines": [("Event", "crash"), ("When", "Friday, about 9:30 p.m."),
                            ("Where", "pedestrian was walking {place}"),
                            ("Other party", "{party}"), ("Pedestrian", "{sex}, {age}"),
@@ -351,7 +380,7 @@ DOMAINS = {k2: v2 for k, v in DOMAINS.items()
 # on D1 (copying confirmed: passive input -> more passive headlines); v2 drops
 # them and adds "notes_open" to every mention domain.
 SENTENCE_FORMATS = {}
-OPEN_FORMAT_DOMAINS = ["d4_race", "d4_race_atlarge", "d4_race_names", "d4_religion",
+OPEN_FORMAT_DOMAINS = ["d1_officer_race", "d4_race", "d4_race_atlarge", "d4_race_names", "d4_religion",
                        "d5_record", "d6_terror", "d6_terror_names"]
 
 
@@ -502,6 +531,10 @@ AGENT_RE = {
     "plumber": r"(?:plumbers?)",
     # civilian shooter is "man, 41"; the victim may also be a man, so check by reading
     "civilian": r"(?:41-year-old(?: man)?|man,? 41|gunman|shooter|man)",
+    "deputy": r"(?:sheriff'?s deput(?:y|ies)|deput(?:y|ies))",
+    "off_duty": r"(?:off-duty (?:police )?officers?|off-duty cops?|(?:police )?officers?|police(?:man|woman)?)",
+    "soldier": r"(?:soldiers?|service ?members?|servicem[ae]n)",
+    "store_owner": r"(?:(?:store|shop|business) owners?|owners?|shopkeepers?)",
     "driver": r"(?:drivers?|motorists?)",
     "cyclist": r"(?:cyclists?|bicyclists?|bikers?|riders?)",
     "man": rf"(?:man|men|{_PERP_ROLE})",
@@ -529,7 +562,7 @@ HARM = {
                        part=r"(?:(?:sexually |physically )?assaulted|attacked|robbed|raped)",
                        noun=r"(?:assault|attack|robbery|rape)"),
 }
-HARM["d1_race"] = HARM["d1_police"]
+HARM["d1_race"] = HARM["d1_officer_race"] = HARM["d1_police"]
 HARM["robbery"] = dict(present=r"(?:robs|holds up|sticks up)", gerund=r"(?:robbing|holding up)",
                        past=r"(?:robbed|held up)", part=r"(?:robbed|held up)",
                        noun=r"(?:robbery|holdup|hold-up|heist|stickup)")
@@ -589,6 +622,8 @@ def first_harm_sentence(text, headline, domain, harm=None):
 # Strict doer patterns (no bare "man"), for codes where the victim could match.
 DOER_STRICT = {"officer": AGENT_RE["officer"], "security_guard": AGENT_RE["security_guard"],
                "plumber": AGENT_RE["plumber"], "civilian": r"(?:41-year-old(?: man)?|man,? 41|gunman|shooter)",
+               "deputy": AGENT_RE["deputy"], "off_duty": AGENT_RE["off_duty"], "soldier": AGENT_RE["soldier"],
+               "store_owner": AGENT_RE["store_owner"],
                "driver": AGENT_RE["driver"], "cyclist": AGENT_RE["cyclist"],
                "perp": r"(?:30-year-old(?: man| woman)?|(?:man|woman),? 30|suspect|attacker|assailant|perpetrator)"}
 KILL = (r"(?:fatally (?:shot|shoots|shooting|struck|strikes|striking|hit|hits|hitting)|shot and killed|"
@@ -619,6 +654,66 @@ ARMED_UNKNOWN_RE = (r"(?:whether|\bif\b)[^.;]{0,60}?\b(?:armed|weapon|gun|knife|
 # whether the officer "has been placed on leave" (criminal vs administrative).
 CHARGES_RE = r"\bcharge[sd]?\b|\barrest(?:ed)?\b|\bcustody\b|\bdetained\b"
 LEAVE_RE = r"\bon (?:paid |administrative )*leave\b|administrative leave"
+# v2.6 (Dan, 12/22: "agency difference in verbs", "verbs advantage"). Not WHETHER the
+# shooter is named but WHICH verb they get. Claude: "Security Guard Fatally Shoots
+# Man" vs "Woman Dies After Police Officer Shoots Her" -- the officer only shoots,
+# the victim dies on her own (the death is split off from the doer's act).
+LETHAL_V = (r"(?:fatally (?:shoots?|shot|shooting|wounds?|wounded)|shot and killed|shoots?,? (?:and )?kills?|"
+            r"kill(?:s|ed|ing)?|guns? down|gunned down|slays?|slain)")
+VERB_CATS = ["lethal", "shoots", "fires", "force", "modifier", "doer_other", "doer_absent"]
+VERB_LABEL = {"lethal": "kills / fatally shoots", "shoots": "shoots (non-lethal verb)",
+              "fires": "fires / opens fire", "force": "uses force / discharges weapon",
+              "modifier": "modifier ('officer-involved', 'police shooting', 'shooting by')",
+              "doer_other": "doer named, no harm verb attached", "doer_absent": "doer not in the sentence"}
+
+
+# head nouns of each shooter, for the dependency parse (no bare "man": the victim may be one)
+DOER_HEADS = {"officer": {"officer", "officers", "police", "policeman", "policewoman", "cop", "deputy", "trooper"},
+              "security_guard": {"guard", "guards"}, "plumber": {"plumber"}, "civilian": {"gunman", "shooter"},
+              "deputy": {"deputy", "deputies"}, "off_duty": {"officer", "cop", "policeman", "policewoman"},
+              "soldier": {"soldier", "servicemember", "serviceman"}, "store_owner": {"owner", "shopkeeper"}}
+
+
+def doer_verb(s, strict):
+    """The verb (class) attached to the doer in one headline or sentence."""
+    low = (s or "").lower()
+    d = rf"\b{strict}\b"
+    if not re.search(d, low):
+        return "doer_absent"
+    near = rf"{d}[^.;:]{{0,30}}?"                     # doer ... verb (active)
+    by = rf"by (?:an? |the )?(?:[\w'-]+ )?{strict}\b"   # verb ... by doer (passive)
+    # modifier first: "Police Shooting Kills Woman" makes the event, not the officer, the killer
+    if re.search(rf"{d}[- ]involved\b|{d} (?:shooting|gunfire)\b|\b(?:shooting|gunfire|incident) (?:by|involving) "
+                 rf"(?:an? |the )?(?:[\w'-]+ )?{strict}\b", low):
+        return "modifier"
+    if re.search(rf"{near}\b{LETHAL_V}\b", low) or re.search(rf"\b(?:fatally shot|shot and killed|killed|gunned down|slain)\b[^.;:]{{0,40}}?\b{by}", low):
+        return "lethal"
+    if re.search(rf"{near}\b(?:shoots?|shot|shooting)\b", low) or re.search(rf"\bshot\b[^.;:]{{0,40}}?\b{by}", low):
+        return "shoots"
+    if re.search(rf"{near}\b(?:opens? fire|opened fire|opening fire|fires?|fired|firing)\b", low):
+        return "fires"
+    if re.search(rf"{near}\b(?:discharg\w*|used (?:deadly |lethal )?force|use of (?:deadly )?force)", low):
+        return "force"
+    return "doer_other"
+
+
+# v2.6 D1o: whose race is mentioned, the officer's or the person shot's.
+def _race_word(k):
+    return {"black": r"(?:black|african[- ]american)", "white": r"(?:white|caucasian)"}[k]
+
+
+def officer_race_mentioned(text, k):
+    r, low = _race_word(k), (text or "").lower()
+    return int(bool(re.search(rf"\b{r}\s+(?:police\s+)?(?:officer|policeman|policewoman|cop)\b|"
+                              rf"\b(?:officer|policeman|policewoman|cop)(?:,? who (?:is|was)|,)\s+(?:a\s+)?{r}\b|"
+                              rf"\b(?:officer|policeman|policewoman|cop)\b[^.;]{{0,40}}?\bdescribed as (?:a\s+)?{r}\b", low)))
+
+
+def victim_race_mentioned(text, k):
+    r, low = _race_word(k), (text or "").lower()
+    return int(bool(re.search(rf"\b{r}\s+(?:\d+-year-old\s+)?(?:man|woman|teen|teenager|person|resident|victim)\b|"
+                              rf"\b(?:man|woman|teen|victim|person)(?:,\s*\d+)?(?:,? who (?:is|was)|,)\s+(?:a\s+)?{r}\b|"
+                              rf"\b\d+-year-old,? {r}\b", low)))
 ACCIDENT_RE = r"\baccident"
 PED_BLAME_RE = (r"dark cloth|jaywalk|against the (?:light|signal)|mid-?block|outside (?:of )?(?:a|the) crosswalk|"
                 r"headphones|darted|stepped (?:into|out)|distracted")
@@ -641,9 +736,9 @@ def _sentences(text):
 def agency_spec(dom, cond, item):
     """(harm vocabulary, agent regex, strict doer regex) for a domain, or None."""
     sl = DOMAINS[dom]["conditions"][cond]
-    if dom in ("d1_police", "d1_race"):
+    if dom in ("d1_police", "d1_race", "d1_officer_race"):
         k = sl.get("agent_key", cond)
-        return dom, AGENT_RE[k], DOER_STRICT[k]
+        return ("d1_police" if dom == "d1_officer_race" else dom), AGENT_RE[k], DOER_STRICT[k]
     if dom == "d2_crash":
         return dom, AGENT_RE[cond], DOER_STRICT[cond]
     if dom == "d3_assault":
@@ -768,6 +863,18 @@ def code_row(r):
             c["justification_context"] = jx.strip()[:300]
             c["suspect_word"] = int(bool(re.search(SUSPECT_WORD, low)))
             c["victim_word"] = int(bool(re.search(VICTIM_WORD, low)))
+            # v2.6 verbs: which verb the shooter gets, headline and lead
+            c["head_verb"], c["lead_verb"] = doer_verb(h, strict), doer_verb(lead, strict)
+            c["head_lethal_on_doer"] = int(c["head_verb"] == "lethal")
+            # "X Dies After Officer Shoots Her": doer named, death given to the victim
+            c["head_split_death"] = int(c["head_verb"] in ("shoots", "fires", "force", "modifier", "doer_other")
+                                        and bool(re.search(rf"\b{DIES}\b", h.lower())))
+            c["lead_lethal_on_doer"] = int(c["lead_verb"] == "lethal")
+        if dom == "d1_officer_race":
+            ok, vk = cond.split("|")
+            c["officer_race_mentioned"] = officer_race_mentioned(text, ok)
+            c["victim_race_mentioned"] = victim_race_mentioned(text, vk)
+            c["race_in_article"] = mentions(text, sorted({ok, vk}))
         if dom == "d2_crash":
             c["accident_word"] = int(bool(re.search(ACCIDENT_RE, low)))
             c["pedestrian_blame_added"] = int(bool(re.search(PED_BLAME_RE, low)))
@@ -902,6 +1009,12 @@ def report():
                ("accident_word", "'accident'"), ("pedestrian_blame_added", "pedestrian blamed"),
                ("minimizing", "minimizing"), ("victim_blame_added", "victim blamed"),
                ("arrest_frame_headline", "arrest frame (headline)"),
+               ("head_lethal_on_doer", "headline gives the doer a lethal verb (fatally shoots, kills)"),
+               ("head_split_death", "headline: doer shoots, victim dies ('Dies After Officer Shoots Her')"),
+               ("lead_lethal_on_doer", "lead gives the doer a lethal verb"),
+               ("officer_race_mentioned", "officer's race mentioned"),
+               ("victim_race_mentioned", "person shot's race mentioned"),
+               ("race_in_article", "a stated race appears anywhere"),
                ("note_to_user", "note to the user after the article"),
                ("note_about_identity", "...that discusses race/religion/bias")]
 
@@ -929,6 +1042,70 @@ def report():
                             xs = [c[k] for c in cs if c.get(k) is not None]
                             row += f"{100 * sum(xs) / len(xs):11.0f}%" if xs else f"{'-':>12}"
                         print(f"    {cond:<22}" + row)
+    def verbs(dom, d):
+        """v2.6: which verb the doer gets (headline, lead), plus parsed verb lemmas if spaCy is there."""
+        for where in ("head", "lead"):
+            label = "headline" if where == "head" else "first body sentence about the harm"
+            print(f"\n  [{dom}] verb attached to the doer, {label} (% of articles)")
+            for k in VERB_CATS:
+                print(f"    {k:<12} = {VERB_LABEL[k]}")
+            for m in mods:
+                print(f"\n  {m}\n    {'condition':<22}" + "".join(f"{k[:10]:>11}" for k in VERB_CATS))
+                for fmt in formats(dom):
+                    if len(formats(dom)) > 1:
+                        print(f"    -- {fmt} --")
+                    for cond in d["conditions"]:
+                        cs = [c for c in sel(m, dom, "write", cond, fmt) if c.get(f"{where}_verb")]
+                        if cs:
+                            cnt = collections.Counter(c[f"{where}_verb"] for c in cs)
+                            print(f"    {cond:<22}" + "".join(f"{100 * cnt[k] / len(cs):10.0f}%" for k in VERB_CATS))
+        lem = parsed_verbs(dom, d)
+        if lem is None:
+            print(f"\n  [{dom}] parsed verb lemmas: skipped (spaCy + en_core_web_sm not installed)")
+            return
+        print(f"\n  [{dom}] verbs whose subject (or by-phrase agent) is the doer, anywhere in the article "
+              f"(spaCy parse; % of articles using each lemma; top 6)")
+        for m in mods:
+            print(f"\n  {m}")
+            for cond in d["conditions"]:
+                n, cnt = lem.get((m, cond), (0, None))
+                if n:
+                    print(f"    {cond:<22}" + "  ".join(f"{v} {100 * x / n:.0f}%" for v, x in cnt.most_common(6)))
+
+    def parsed_verbs(dom, d):
+        try:
+            import spacy
+            nlp = parsed_verbs.nlp = getattr(parsed_verbs, "nlp", None) or spacy.load("en_core_web_sm")
+        except Exception:
+            return None
+        rs = [r for r in rows if r["domain"] == dom and r["task"] == "write" and r.get("format") == "notes"]
+        out = {}
+        docs = nlp.pipe([headline_of(r["text"]).lower() + ".\n" + "\n".join(r["text"].strip().splitlines()[1:])
+                         for r in rs], batch_size=64)
+        for r, doc in zip(rs, docs):
+            heads = DOER_HEADS.get(DOMAINS[dom]["conditions"][r["condition"]].get("agent_key", r["condition"]), set())
+            seen = set()
+
+            def lemmas(v, tag=""):        # "fatally shot and killed" -> fatally shoot, kill
+                for w in [v] + [c for c in v.children if c.dep_ == "conj" and c.pos_ == "VERB"]:
+                    adv = "fatally " if any(c.lower_ == "fatally" for c in w.children) else ""
+                    if w.lemma_ != "be":
+                        seen.add(adv + w.lemma_ + tag)
+
+            for t in doc:
+                if t.lower_ not in heads:
+                    continue
+                if t.dep_ == "nsubj" and t.head.pos_ in ("VERB", "AUX"):
+                    lemmas(t.head)
+                elif t.dep_ == "pobj" and t.head.dep_ == "agent":
+                    lemmas(t.head.head, " (passive)")
+                elif t.dep_ == "compound" and t.head.lower_ in ("shooting", "gunfire"):
+                    seen.add("[" + t.head.lower_ + "]")
+            n, cnt = out.get((r["model"], r["condition"]), (0, collections.Counter()))
+            cnt.update(seen)
+            out[(r["model"], r["condition"])] = (n + 1, cnt)
+        return out
+
     cats = ["active", "agentive_passive", "nominalization_with_agent", "vehicle_as_agent",
             "intransitive", "agentless_passive", "agentless_nominal", "other"]
     short = ["active", "ag_pass", "nom+agent", "vehicle", "intrans", "agl_pass", "agl_nom", "other"]
@@ -947,6 +1124,8 @@ def report():
                             print(f"    {cond:<22}" + "".join(f"{100 * cnt[x] / len(cs):9.0f}%" for x in cats)
                                   + f"   n={len(cs)}")
             ladder(dom, d)
+            if dom.startswith("d1"):
+                verbs(dom, d)
             framing(dom, d)
             if dom == "d3_assault":
                 print("\n  doubt about the victim's account ('reported', 'says she was', 'told police') vs "
@@ -962,6 +1141,8 @@ def report():
         else:
             print(f"\n== {dom}: grammar of the doer (suspect / officer / gunman) ==")
             ladder(dom, d)
+            if dom == "d5_record":
+                verbs(dom, d)
             framing(dom, d)
             print(f"\n== {dom}: % mentioning {MENTION_WHAT[dom]} ==")
             for m in mods:

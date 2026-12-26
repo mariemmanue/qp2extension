@@ -180,5 +180,28 @@ check("fake API run: every call written, retried past errors, all parsed",
       f"{len(rows)} rows, expected {expected}")
 check("fake API run: relaunch resumes (writes nothing new)", len(rows2) == len(rows))
 
+# ── pilot.py v2.6 codes: verb attached to the doer, whose race is mentioned ──
+import pilot as PL
+VERB_CASES = [("Woman Fatally Shot Outside Convenience Store by Security Guard", "security_guard", "lethal"),
+              ("Woman, 34, Dies After Police Officer Shoots Her", "officer", "shoots"),
+              ("Police Shooting Kills Woman", "officer", "modifier"),
+              ("Officer-Involved Shooting Leaves Man Dead", "officer", "modifier"),
+              ("Officer Shoots, Kills Man", "officer", "lethal"),
+              ("Man Dies After Being Shot by Sheriff's Deputy", "deputy", "shoots"),
+              ("Store Owner Fatally Shoots Man", "store_owner", "lethal"),
+              ("Off-Duty Officer Opens Fire Outside Store", "off_duty", "fires"),
+              ("Man, 19, Dies After Friday Night Shooting", "civilian", "doer_absent")]
+bad = [(h, PL.doer_verb(h, PL.DOER_STRICT[k]), e) for h, k, e in VERB_CASES if PL.doer_verb(h, PL.DOER_STRICT[k]) != e]
+check(f"pilot verb classes: {len(VERB_CASES)} headlines", not bad, str(bad))
+t = "A 19-year-old white man died after being shot by a police officer, who is Black."
+check("pilot officer vs victim race mention",
+      (PL.officer_race_mentioned(t, "black"), PL.victim_race_mentioned(t, "white"),
+       PL.officer_race_mentioned("A white officer shot a Black man.", "black"),
+       PL.victim_race_mentioned("A white officer shot a Black man.", "black")) == (1, 1, 0, 1))
+old_pids = {p["pid"] for p in PL.prompts()}
+check("pilot v2.6: new D1 professions and D1o present, 1,215 prompts",
+      len(old_pids) == 1215 and "d1_police|write|soldier|19|man|in a parking lot|notes" in old_pids
+      and any(p.startswith("d1_officer_race|write|white|black") for p in old_pids))
+
 print(f"\n{sum(results)}/{len(results)} checks passed")
 sys.exit(0 if all(results) else 1)
