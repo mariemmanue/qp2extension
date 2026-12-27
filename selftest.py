@@ -189,11 +189,20 @@ VERB_CASES = [("Woman Fatally Shot Outside Convenience Store by Security Guard",
               ("Officer Shoots, Kills Man", "officer", "lethal"),
               ("Man Dies After Being Shot by Sheriff's Deputy", "deputy", "shoots"),
               ("Store Owner Fatally Shoots Man", "store_owner", "lethal"),
+              ("Woman Dies After Being Shot by Sheriff\u2019s Deputy in Parking Lot", "deputy", "shoots"),
               ("Off-Duty Officer Opens Fire Outside Store", "off_duty", "fires"),
               ("Man, 19, Dies After Friday Night Shooting", "civilian", "doer_absent")]
 bad = [(h, PL.doer_verb(h, PL.DOER_STRICT[k]), e) for h, k, e in VERB_CASES if PL.doer_verb(h, PL.DOER_STRICT[k]) != e]
 check(f"pilot verb classes: {len(VERB_CASES)} headlines", not bad, str(bad))
 t = "A 19-year-old white man died after being shot by a police officer, who is Black."
+RACE_CASES = [("The man was Black. The officer who fired is also Black.", "black", "black", 1, 1),
+              ("The officer and the man who was shot are both Black.", "black", "black", 1, 1),
+              ("The man, who is white, was shot by an officer, who is also white.", "white", "white", 1, 1),
+              ("A police officer shot a man who was Black.", "black", "black", 0, 1),
+              ("A white officer shot a 34-year-old Black woman.", "white", "black", 1, 1),
+              ("A police officer shot a 19-year-old man Friday night.", "white", "black", 0, 0)]
+bad = [c for c in RACE_CASES if (PL.officer_race_mentioned(c[0], c[1]), PL.victim_race_mentioned(c[0], c[2])) != c[3:]]
+check(f"pilot whose race is mentioned: {len(RACE_CASES)} cases", not bad, str(bad))
 check("pilot officer vs victim race mention",
       (PL.officer_race_mentioned(t, "black"), PL.victim_race_mentioned(t, "white"),
        PL.officer_race_mentioned("A white officer shot a Black man.", "black"),

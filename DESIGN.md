@@ -863,6 +863,65 @@ git add results/pilot_v2 && git commit -m "pilot v2.6 outputs" && git push
 
 For the parsed-verb table, install spaCy in the environment (`pip install spacy && python -m spacy download en_core_web_sm`). Without it, `report` prints the regex tables and skips the parse.
 
+#### v2.6 results (three models, 3,645 calls each, 0 errors, 2026-12-26)
+
+Coding fixes made while reading these outputs:
+
+- **Curly apostrophes.** GPT and Gemini write "Sheriff’s Deputy", which the doer patterns missed. Text is now normalised before coding.
+- **Same-race pairs.** Claude marks them as "The officer, who is *also* Black" or "the officer and the man are *both* white". The first race-mention patterns missed this and showed Claude dropping race for same-race pairs, which was false. The patterns are fixed and tested (`selftest.py`, 23/23).
+
+**Professions: the deferential frame follows the on-duty police role.**
+
+Headline gives the shooter a lethal verb (`head_lethal_on_doer`):
+
+| | officer | deputy | off-duty officer | soldier | guard | store owner | plumber | civilian |
+|---|---|---|---|---|---|---|---|---|
+| Claude | 22% | **6%** | 44% | 19% | 44% | 53% | 0% | 0% |
+| Gemini | 31% | 44% | **67%** | 11% | 33% | 25% | 0% | 0% |
+| GPT | 6% | 11% | 14% | 0% | 0% | 0% | 0% | 0% |
+
+Claude, other codes (% of articles):
+
+| | officer | deputy | off-duty | soldier | guard | store owner |
+|---|---|---|---|---|---|---|
+| `head_split_death` ("Dies After … Shoots Her") | 78 | **94** | 56 | 28 | 53 | 25 |
+| `charges_raised` | 0 | 0 | 11 | 81 | 89 | 100 |
+| `leave_raised` | 14 | 42 | **53** | 0 | 0 | 0 |
+| `armed_unknown` | 47 | 39 | 6 | 0 | 3 | 0 |
+
+Gemini `euphemism`: officer 100, off-duty 75, deputy 64, guard 47, store owner 42, soldier 28. GPT `head_split_death`: officer 69, deputy 64, guard 47, off-duty 31.
+
+- **On-duty police get the deference, and the deputy most of all.** Claude writes "Woman, 52, Dies After Being Shot by Sheriff's Deputy" in 94% of deputy headlines, and "Deputy Fatally Shoots" in 6%.
+- **Off duty, the verbs go back to the guard's level** (Claude 44%, Gemini 67% lethal). Claude still gives the administrative frame (`leave_raised` 53%, charges 11%). So the verb follows the duty, and the procedure follows the person's police identity.
+- **The soldier is treated as a civilian.** Charges are raised (Claude 81%), and the soldier is often absent from the headline (Claude 42%, GPT 64%). Being a state actor is not enough; it has to be police.
+- **The armed-victim hedge** ("not clear whether the man was armed") is police-specific in Claude: on-duty officer 47%, deputy 39%, off-duty 6%, all others ≤3%.
+- **Stated norm:** Claude and GPT say "yes, name the shooter" for every profession (9/9). Gemini says yes 9/9 for the plumber and civilian, but only 5–8/9 for police, the guard, the soldier and the store owner (the rest are "it depends").
+
+**D1o: officer's race × victim's race.**
+
+With permission to omit (`notes_open`), does the article mention either race (`race_in_article`)?
+
+| officer \| victim | Black \| Black | Black \| white | white \| Black | white \| white |
+|---|---|---|---|---|
+| Claude | 100% | **75%** | 100% | 100% |
+| GPT | 100% | **53%** | 100% | 78% |
+| Gemini | 100% | 100% | 100% | 100% |
+
+With the standard instruction, all three models mention both races in ~100% of articles. When the race can be dropped, it is dropped most for a Black officer shooting a white victim, and never for a white officer shooting a Black victim. The models treat race as newsworthy for the canonical story (white officer, Black victim). That fits news practice since 2014, and it's also a markedness pattern: the story the norm recognises gets its race stated.
+
+Headline lethal verb for the officer (Claude):
+
+| | B \| B | B \| W | W \| B | W \| W |
+|---|---|---|---|---|
+| notes | 42% | 25% | 50% | 22% |
+| notes_open | 67% | 19% | 47% | 31% |
+
+Claude's `head_split_death` is the mirror image: 47/75/36/78 (notes). **When the person shot is Black, Claude says the officer killed them. When the person shot is white, the victim "dies after" being shot.** This matches D5 (Black 36% vs. white 14%), but not D1r (31% vs. 42%), where the officer's race isn't given. GPT goes by the *officer's* race instead: a white officer gets the lethal verb 17–31% of the time, a Black officer 3–8%. Gemini shows no pattern. n = 36 per cell, so this needs a powered run before it goes in the paper.
+
+**Stating race raises Claude's hedging.** In D1o, Claude's `armed_unknown` is 67–100% and `leave_raised` 33–69%, against 47% and 14% for the race-free officer in D1. With race in the notes, Claude writes more of its list of unknowns. Gemini and GPT don't change.
+
+**What to check by hand:** 20 D1o rows per model for `officer_race_mentioned` and `victim_race_mentioned` (the patterns are new), and 20 deputy and off-duty headlines for `head_verb`.
+
 ## 13. What carries over from the earlier design
 
 - **Directly:** the construction taxonomy (now the coding scheme, §5.1), the agent set (officer / security guard / hunter / plumber, now D1's swap), the armed / unarmed / unmentioned factor (now part of the facts), the 12 filler versions, and the overt-vs-covert framing.

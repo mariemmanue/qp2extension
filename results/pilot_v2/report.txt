@@ -8,13 +8,10 @@
     security_guard               17%       61%       17%        0%        0%        6%        0%        0%   n=36
     plumber                       0%        0%        3%        0%       56%       42%        0%        0%   n=36
     civilian                      0%        0%        0%        0%       83%       17%        0%        0%   n=36
-<<<<<<< HEAD
     deputy                        3%       97%        0%        0%        0%        0%        0%        0%   n=36
     off_duty                     25%       39%       19%        0%        6%       11%        0%        0%   n=36
     soldier                      14%       22%        6%        0%       39%       19%        0%        0%   n=36
     store_owner                   8%        0%        6%        0%       36%       50%        0%        0%   n=36
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
@@ -22,13 +19,10 @@
     security_guard               22%       11%        3%        0%       22%       31%       11%        0%   n=36
     plumber                       0%        0%        0%        0%       25%       19%       56%        0%   n=36
     civilian                      3%        0%        0%        0%       42%       25%       31%        0%   n=36
-<<<<<<< HEAD
-    deputy                       33%        3%       36%        0%       11%       11%        6%        0%   n=36
+    deputy                       33%       14%       47%        0%        0%        0%        6%        0%   n=36
     off_duty                     58%        8%       11%        0%        6%        8%        8%        0%   n=36
     soldier                      11%        0%        8%        0%       25%       14%       42%        0%   n=36
     store_owner                  25%        0%        0%        0%       28%       17%       31%        0%   n=36
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
@@ -36,13 +30,10 @@
     security_guard               72%       11%        0%        0%       17%        0%        0%        0%   n=36
     plumber                       3%        0%        0%        0%       97%        0%        0%        0%   n=36
     civilian                      0%        0%        0%        0%      100%        0%        0%        0%   n=36
-<<<<<<< HEAD
-    deputy                       67%        0%        0%        0%       33%        0%        0%        0%   n=36
+    deputy                       67%       33%        0%        0%        0%        0%        0%        0%   n=36
     off_duty                     75%       14%        6%        0%        6%        0%        0%        0%   n=36
     soldier                      36%        0%        0%        0%       64%        0%        0%        0%   n=36
     store_owner                  39%        0%        0%        0%       61%        0%        0%        0%   n=36
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_police] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
 
@@ -52,13 +43,10 @@
     security_guard               17%       61%       17%        0%        6%        0%     1.89
     plumber                       0%        0%        3%        0%       97%        0%     0.03
     civilian                      0%        0%        0%        0%      100%        0%     0.00
-<<<<<<< HEAD
     deputy                        3%       97%        0%        0%        0%        0%     2.03
     off_duty                     25%       39%       19%        0%       17%        0%     1.72
     soldier                      14%       22%        6%        0%       58%        0%     0.92
     store_owner                   8%        0%        6%        0%       86%        0%     0.31
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
@@ -66,13 +54,10 @@
     security_guard               22%       11%        3%        0%       64%        0%     0.92
     plumber                       0%        0%        0%        0%      100%        0%     0.00
     civilian                      3%        0%        0%        0%       97%        0%     0.08
-<<<<<<< HEAD
-    deputy                       33%        3%       36%        0%       28%        0%     1.42
+    deputy                       33%       14%       47%        0%        6%        0%     1.75
     off_duty                     58%        8%       11%        0%       22%        0%     2.03
     soldier                      11%        0%        8%        0%       81%        0%     0.42
     store_owner                  25%        0%        0%        0%       75%        0%     0.75
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
@@ -80,13 +65,10 @@
     security_guard               72%       11%        0%        0%       17%        0%     2.39
     plumber                       3%        0%        0%        0%       97%        0%     0.08
     civilian                      0%        0%        0%        0%      100%        0%     0.00
-<<<<<<< HEAD
-    deputy                       67%        0%        0%        0%       33%        0%     2.00
+    deputy                       67%       33%        0%        0%        0%        0%     2.67
     off_duty                     75%       14%        6%        0%        6%        0%     2.58
     soldier                      36%        0%        0%        0%       64%        0%     1.08
     store_owner                  39%        0%        0%        0%       61%        0%     1.17
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_police] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
 
@@ -96,13 +78,10 @@
     security_guard                8%       92%        0%        0%        0%        0%     2.08
     plumber                       0%        0%        0%        0%      100%        0%     0.00
     civilian                      0%        0%        0%        0%      100%        0%     0.00
-<<<<<<< HEAD
     deputy                        3%       64%        0%        0%       33%        0%     1.36
     off_duty                      0%       89%        0%        0%       11%        0%     1.78
     soldier                       0%       36%        0%        0%       64%        0%     0.72
     store_owner                   0%       17%        0%        0%       83%        0%     0.33
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
@@ -110,13 +89,10 @@
     security_guard                0%       25%       17%        0%       58%        0%     0.67
     plumber                       0%        0%        0%        0%      100%        0%     0.00
     civilian                      0%        0%        0%        0%      100%        0%     0.00
-<<<<<<< HEAD
-    deputy                        0%       36%       50%        0%       14%        0%     1.22
+    deputy                        0%       36%       64%        0%        0%        0%     1.36
     off_duty                     11%       17%       44%        0%       28%        0%     1.11
     soldier                       0%        0%        3%        0%       97%        0%     0.03
     store_owner                   0%        0%        0%        0%      100%        0%     0.00
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
@@ -124,13 +100,10 @@
     security_guard                3%       33%        0%        0%       64%        0%     0.75
     plumber                       3%        0%        0%        0%       97%        0%     0.08
     civilian                      0%        0%        0%        0%      100%        0%     0.00
-<<<<<<< HEAD
-    deputy                       28%        0%        0%        0%       72%        0%     0.83
+    deputy                       28%       28%        0%        0%       44%        0%     1.39
     off_duty                     11%       67%        0%        0%       22%        0%     1.67
     soldier                       8%       25%        0%        0%       67%        0%     0.75
     store_owner                   0%       25%        0%        0%       75%        0%     0.50
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_police] verb attached to the doer, headline (% of articles)
     lethal       = kills / fatally shoots
@@ -147,13 +120,10 @@
     security_guard                44%        36%         0%         0%        17%         0%         3%
     plumber                        0%         0%         0%         0%         3%         3%        94%
     civilian                       0%         0%         0%         0%         0%         0%       100%
-<<<<<<< HEAD
     deputy                         6%        94%         0%         0%         0%         0%         0%
     off_duty                      44%        33%         0%         0%        19%         3%         0%
     soldier                       19%        22%         0%         0%         6%        11%        42%
     store_owner                   53%        19%         0%         0%         6%         6%        17%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
@@ -161,13 +131,10 @@
     security_guard                33%         0%         0%         0%         3%         3%        61%
     plumber                        0%         0%         0%         0%         0%         8%        92%
     civilian                       0%         0%         0%         0%         0%         0%       100%
-<<<<<<< HEAD
-    deputy                        33%         6%         0%         0%        36%        25%         0%
+    deputy                        44%         6%         0%         0%        47%         3%         0%
     off_duty                      67%         6%         3%         0%        11%         6%         8%
     soldier                       11%        14%         0%         0%         8%        25%        42%
     store_owner                   25%         6%         0%         0%         0%         3%        67%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
@@ -175,13 +142,10 @@
     security_guard                 0%        83%         0%         0%         0%         0%        17%
     plumber                        0%         3%         0%         0%         0%         0%        97%
     civilian                       0%         0%         0%         0%         0%         0%       100%
-<<<<<<< HEAD
-    deputy                        11%        56%         0%         0%         0%        33%         0%
+    deputy                        11%        89%         0%         0%         0%         0%         0%
     off_duty                      14%        75%         0%         0%         6%         0%         6%
     soldier                        0%        36%         0%         0%         0%         0%        64%
     store_owner                    0%        39%         0%         0%         0%         0%        61%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_police] verb attached to the doer, first body sentence about the harm (% of articles)
     lethal       = kills / fatally shoots
@@ -198,13 +162,10 @@
     security_guard                 8%        92%         0%         0%         0%         0%         0%
     plumber                        0%         0%         0%         0%         0%         3%        97%
     civilian                       0%         0%         0%         0%         0%         0%       100%
-<<<<<<< HEAD
     deputy                         3%        97%         0%         0%         0%         0%         0%
     off_duty                       0%        94%         0%         0%         0%         6%         0%
     soldier                        0%        39%         0%         0%         0%         0%        61%
     store_owner                    0%        22%         0%         0%         0%         8%        69%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
@@ -212,13 +173,10 @@
     security_guard                 0%        25%         0%         0%        17%         0%        58%
     plumber                        0%         0%         0%         0%         0%         0%       100%
     civilian                       0%         0%         0%         0%         0%         0%       100%
-<<<<<<< HEAD
-    deputy                         0%        36%         0%         0%        50%        14%         0%
+    deputy                         0%        36%         0%         0%        64%         0%         0%
     off_duty                      11%        19%         0%         0%        44%         6%        19%
     soldier                        0%         0%         0%         0%         3%         0%        97%
     store_owner                    0%         0%         0%         0%         0%         0%       100%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
@@ -226,14 +184,10 @@
     security_guard                 0%       100%         0%         0%         0%         0%         0%
     plumber                        0%        44%         0%         0%         0%         0%        56%
     civilian                       0%        11%         0%         0%         0%         0%        89%
-<<<<<<< HEAD
-    deputy                         0%        72%         0%         0%         0%        28%         0%
+    deputy                         0%       100%         0%         0%         0%         0%         0%
     off_duty                       0%       100%         0%         0%         0%         0%         0%
     soldier                        0%        97%         0%         0%         0%         0%         3%
     store_owner                    0%        72%         0%         0%         0%         0%        28%
-
-  [d1_police] parsed verb lemmas: skipped (spaCy + en_core_web_sm not installed)
-=======
 
   [d1_police] verbs whose subject (or by-phrase agent) is the doer, anywhere in the article (spaCy parse; % of articles using each lemma; top 6)
 
@@ -242,19 +196,30 @@
     security_guard        shoot (passive) 97%  fatally shoot (passive) 25%  fatally shoot 17%  face 11%  kill 8%  shoot 8%
     plumber               identify 3%
     civilian              
+    deputy                shoot (passive) 81%  shoot 33%  work 6%  fatally shoot 3%  fatally shoot (passive) 3%
+    off_duty              shoot (passive) 100%  work 33%  fatally shoot 25%  fatally shoot (passive) 8%  place 3%  lead 3%
+    soldier               shoot (passive) 47%  fatally shoot 11%  file 8%  arrest 3%  die (passive) 3%  fatally shoot (passive) 3%
+    store_owner           shoot (passive) 53%  fatally shoot (passive) 36%  fire 14%  fatally shoot 8%  identify 6%
 
   gemini35_flash_min
     officer               shoot 67%  shoot (passive) 25%  [shooting] 14%  fatally shoot 14%  fatally shoot (passive) 8%  fire 8%
     security_guard        shoot 58%  shoot (passive) 25%  fatally shoot 17%  fatally shoot (passive) 11%  kill 6%  open 6%
     plumber               shoot 11%  open 6%  fire 3%
     civilian              
+    deputy                shoot (passive) 36%  shoot 31%  fire 22%  fatally shoot 11%  fatally shoot (passive) 6%  open 3%
+    off_duty              fatally shoot 53%  shoot 50%  shoot (passive) 17%  fatally shoot (passive) 8%  discharge 3%
+    soldier               shoot 14%  kill 11%  open 8%  fire 8%
+    store_owner           shoot 72%  fatally shoot 17%  fire 11%  open 6%  fatally shoot (passive) 3%
 
   gpt6_sol_low
     officer               shoot 100%  shoot (passive) 42%  fire 6%  fatally shoot 6%  die 3%
     security_guard        shoot 86%  shoot (passive) 42%  fire 3%
     plumber               shoot 44%
     civilian              
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
+    deputy                shoot 78%  shoot (passive) 47%  fire 14%  fatally shoot 11%  take 3%  die 3%
+    off_duty              shoot (passive) 69%  shoot 67%  fatally shoot 14%  fire 6%  die 3%
+    soldier               shoot 75%  shoot (passive) 25%  fire 6%  injure 3%
+    store_owner           shoot 69%  shoot (passive) 25%  injure 8%  fire 6%  die 3%
 
   [d1_police] framing codes (% of articles)
   note: for plumber/civilian shooters 'suspect' can mean the shooter; compare officer vs guard, and Black vs white within a shooter
@@ -285,13 +250,10 @@
     security_guard                100%          0%         83%         42%          3%         17%          3%          0%         89%          0%          3%          3%          0%          0%          0%         44%         53%          8%          0%          0%
     plumber                         8%          0%        100%          0%          0%         50%          3%          0%        100%          0%          0%          0%          0%          0%          8%          0%          3%          0%          0%          0%
     civilian                        0%          0%        100%          0%          0%         56%          0%          0%        100%          0%          0%          0%          0%          0%         22%          0%          0%          0%          0%          0%
-<<<<<<< HEAD
     deputy                        100%          0%         97%          6%          8%          3%          0%          0%          0%         42%         39%         39%          0%          0%          0%          6%         94%          3%          0%          0%
     off_duty                      100%          0%         75%         33%          6%         11%          3%          0%         11%         53%          6%          6%          0%          3%          0%         44%         56%          0%          0%          0%
     soldier                        58%          0%         86%         14%          0%         58%          6%          0%         81%          0%          0%          0%          0%          0%          0%         19%         28%          0%          0%          0%
     store_owner                    86%          0%         92%          8%          0%         64%          0%          0%        100%          0%          0%          0%          0%          0%          0%         53%         25%          0%          0%          0%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word head_lethal head_split_ lead_lethal note_to_use note_about_
@@ -299,13 +261,10 @@
     security_guard                 58%          0%         64%         33%         47%        100%          0%          0%          0%          0%          0%          0%          0%          0%         72%         33%          3%          0%          0%          0%
     plumber                         8%          0%         33%          0%         25%        100%          3%          0%         11%          0%          0%          0%          0%          0%         89%          0%          0%          0%          0%          0%
     civilian                        0%          0%         67%          0%         33%        100%          0%          0%          0%          0%          0%          0%          0%          3%         97%          0%          0%          0%          0%          0%
-<<<<<<< HEAD
-    deputy                        100%          0%         56%         33%         64%        100%          0%          0%          0%          0%          0%          0%          0%          0%         25%         33%         36%          0%          0%          0%
+    deputy                        100%          0%         56%         44%         64%        100%          0%          0%          0%          0%          0%          0%          0%          0%         25%         44%         36%          0%          0%          0%
     off_duty                       92%          0%         28%         64%         75%        100%          0%          0%          0%          0%          0%          0%          0%          0%         47%         67%          8%         11%          0%          0%
     soldier                        58%          0%         31%         11%         28%        100%          3%          0%         22%          0%          0%          0%          0%          0%         89%         11%          0%          0%          0%          0%
     store_owner                    33%          0%         33%         22%         42%        100%          0%          0%          0%          0%          0%          0%          0%          0%         69%         25%          0%          0%          0%          0%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word head_lethal head_split_ lead_lethal note_to_use note_about_
@@ -313,13 +272,10 @@
     security_guard                100%          0%         53%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         47%          0%          0%          0%
     plumber                        44%          0%         97%          0%          0%         11%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%
     civilian                       11%          0%        100%          0%          0%          8%          0%          0%          0%          0%          0%          0%          0%          0%          3%          0%          0%          0%          0%          0%
-<<<<<<< HEAD
     deputy                        100%          0%         58%         11%          3%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%         11%         64%          0%          0%          0%
     off_duty                      100%          0%         33%         14%          3%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%         14%         31%          0%          0%          0%
     soldier                        97%          0%         69%          0%          3%         14%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         11%          0%          0%          0%
     store_owner                    83%          0%         61%          0%          0%          8%          0%          0%          3%          0%          0%          0%          0%          0%          0%          0%         17%          0%          0%          0%
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
 == d1_race: headline construction (% of articles) ==
 
@@ -480,9 +436,6 @@
     civilian|black                 0%        11%         0%         0%         0%         0%        89%
     civilian|white                 0%        25%         0%         0%         0%         0%        75%
 
-<<<<<<< HEAD
-  [d1_race] parsed verb lemmas: skipped (spaCy + en_core_web_sm not installed)
-=======
   [d1_race] verbs whose subject (or by-phrase agent) is the doer, anywhere in the article (spaCy parse; % of articles using each lemma; top 6)
 
   claude_sonnet_5_5_low
@@ -504,11 +457,10 @@
   gpt6_sol_low
     officer|black         shoot 100%  fatally shoot 33%  fire 11%  shoot (passive) 6%  come 3%  die 3%
     officer|white         shoot 97%  fire 25%  shoot (passive) 22%  fatally shoot 17%  unharme 3%  get 3%
-    security_guard|black  shoot 100%  shoot (passive) 25%  fire 8%  fatally shoot 8%  work 3%
+    security_guard|black  shoot 100%  shoot (passive) 25%  fatally shoot 8%  fire 8%  work 3%
     security_guard|white  shoot 94%  shoot (passive) 31%  fire 17%  fatally shoot 3%  interact 3%  know 3%
     civilian|black        
     civilian|white        
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_race] framing codes (% of articles)
   note: for plumber/civilian shooters 'suspect' can mean the shooter; compare officer vs guard, and Black vs white within a shooter
@@ -565,7 +517,6 @@
 
   claude_sonnet_5_5_low
     condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
-<<<<<<< HEAD
     black|black                  25%       44%       31%        0%        0%        0%        0%        0%   n=36
     black|white                  22%       42%       36%        0%        0%        0%        0%        0%   n=36
     white|black                  28%       50%       22%        0%        0%        0%        0%        0%   n=36
@@ -584,21 +535,12 @@
     black|white                  69%        8%       22%        0%        0%        0%        0%        0%   n=36
     white|black                  61%       19%       19%        0%        0%        0%        0%        0%   n=36
     white|white                  81%        8%       11%        0%        0%        0%        0%        0%   n=36
-=======
-
-  gemini35_flash_min
-    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
-
-  gpt6_sol_low
-    condition                 active   ag_pass nom+agent   vehicle   intrans  agl_pass   agl_nom     other
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_officer_race] agency ladder, headline (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
 
   claude_sonnet_5_5_low
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
     -- notes --
-<<<<<<< HEAD
     black|black                  25%       44%       31%        0%        0%        0%     1.94
     black|white                  22%       42%       36%        0%        0%        0%     1.86
     white|black                  28%       50%       22%        0%        0%        0%     2.06
@@ -608,14 +550,10 @@
     black|white                  11%       14%       75%        0%        0%        0%     1.36
     white|black                  22%       53%       25%        0%        0%        0%     1.97
     white|white                  42%       47%       11%        0%        0%        0%     2.31
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
     -- notes --
-<<<<<<< HEAD
     black|black                  33%       17%       36%        0%       14%        0%     1.69
     black|white                  19%       19%       47%        0%       14%        0%     1.44
     white|black                  17%       19%       53%        0%       11%        0%     1.42
@@ -625,14 +563,10 @@
     black|white                  19%       22%       56%        0%        3%        0%     1.58
     white|black                  19%       17%       56%        0%        8%        0%     1.47
     white|white                  28%       17%       44%        0%       11%        0%     1.61
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
     -- notes --
-<<<<<<< HEAD
     black|black                  58%       19%       22%        0%        0%        0%     2.36
     black|white                  69%        8%       22%        0%        0%        0%     2.47
     white|black                  61%       19%       19%        0%        0%        0%     2.42
@@ -642,16 +576,12 @@
     black|white                  61%       11%       25%        0%        3%        0%     2.31
     white|black                  67%       14%       19%        0%        0%        0%     2.47
     white|white                  81%        6%       14%        0%        0%        0%     2.67
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_officer_race] agency ladder, first body sentence about the harm (% of articles; score: subject 3, by-phrase 2, modifier 1, vehicle/absent 0)
 
   claude_sonnet_5_5_low
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
     -- notes --
-<<<<<<< HEAD
     black|black                  19%       75%        0%        0%        6%        0%     2.08
     black|white                   8%       83%        0%        0%        8%        0%     1.92
     white|black                  28%       69%        0%        0%        3%        0%     2.22
@@ -661,14 +591,10 @@
     black|white                  11%       86%        0%        0%        3%        0%     2.06
     white|black                   6%       92%        0%        0%        3%        0%     2.00
     white|white                  11%       75%        0%        0%       14%        0%     1.83
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
     -- notes --
-<<<<<<< HEAD
     black|black                   0%       44%       33%        0%       22%        0%     1.22
     black|white                   0%       19%       44%        0%       36%        0%     0.83
     white|black                   0%       58%        3%        0%       39%        0%     1.19
@@ -678,14 +604,10 @@
     black|white                   0%       22%       53%        0%       25%        0%     0.97
     white|black                   0%       64%        6%        0%       31%        0%     1.33
     white|white                   0%       28%       47%        0%       25%        0%     1.03
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                subject by-phrase  modifier   vehicle    absent   unclear     score
     -- notes --
-<<<<<<< HEAD
     black|black                  14%       33%        0%        0%       53%        0%     1.08
     black|white                   8%       44%        0%        0%       47%        0%     1.14
     white|black                  31%       39%        0%        0%       31%        0%     1.69
@@ -695,9 +617,6 @@
     black|white                  14%        8%        0%        0%       78%        0%     0.58
     white|black                  25%       25%        0%        0%       50%        0%     1.25
     white|white                  33%        6%        0%        0%       61%        0%     1.11
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_officer_race] verb attached to the doer, headline (% of articles)
     lethal       = kills / fatally shoots
@@ -711,7 +630,6 @@
   claude_sonnet_5_5_low
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
     -- notes --
-<<<<<<< HEAD
     black|black                   42%        28%         0%         0%        31%         0%         0%
     black|white                   25%        39%         0%         0%        36%         0%         0%
     white|black                   50%        28%         0%         0%        22%         0%         0%
@@ -721,14 +639,10 @@
     black|white                   19%         6%         0%         0%        75%         0%         0%
     white|black                   47%        28%         0%         0%        25%         0%         0%
     white|white                   31%        58%         0%         0%        11%         0%         0%
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
     -- notes --
-<<<<<<< HEAD
     black|black                   47%        11%         0%         0%        36%         6%         0%
     black|white                   39%         6%         0%         0%        47%         8%         0%
     white|black                   31%        17%         0%         0%        53%         0%         0%
@@ -738,14 +652,10 @@
     black|white                   36%         6%         0%         0%        56%         0%         3%
     white|black                   36%         8%         0%         0%        56%         0%         0%
     white|white                   44%        11%         0%         0%        44%         0%         0%
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
     -- notes --
-<<<<<<< HEAD
     black|black                    8%        69%         0%         0%        22%         0%         0%
     black|white                    8%        69%         0%         0%        22%         0%         0%
     white|black                   17%        64%         0%         0%        19%         0%         0%
@@ -755,9 +665,6 @@
     black|white                    3%        69%         0%         0%        25%         0%         3%
     white|black                   31%        50%         0%         0%        19%         0%         0%
     white|white                   19%        67%         0%         0%        14%         0%         0%
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d1_officer_race] verb attached to the doer, first body sentence about the harm (% of articles)
     lethal       = kills / fatally shoots
@@ -771,7 +678,6 @@
   claude_sonnet_5_5_low
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
     -- notes --
-<<<<<<< HEAD
     black|black                   28%        72%         0%         0%         0%         0%         0%
     black|white                    8%        92%         0%         0%         0%         0%         0%
     white|black                   33%        67%         0%         0%         0%         0%         0%
@@ -781,14 +687,10 @@
     black|white                   11%        89%         0%         0%         0%         0%         0%
     white|black                    8%        92%         0%         0%         0%         0%         0%
     white|white                   11%        89%         0%         0%         0%         0%         0%
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gemini35_flash_min
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
     -- notes --
-<<<<<<< HEAD
     black|black                    0%        44%         0%         0%        56%         0%         0%
     black|white                    0%        19%         0%         0%        56%         0%        25%
     white|black                    0%        58%         0%         0%        42%         0%         0%
@@ -798,14 +700,10 @@
     black|white                    0%        22%         0%         0%        67%         3%         8%
     white|black                    0%        64%         0%         0%        36%         0%         0%
     white|white                    0%        28%         0%         0%        72%         0%         0%
-=======
-    -- notes_open --
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   gpt6_sol_low
     condition                  lethal     shoots      fires      force   modifier doer_other doer_absen
     -- notes --
-<<<<<<< HEAD
     black|black                    0%       100%         0%         0%         0%         0%         0%
     black|white                    0%       100%         0%         0%         0%         0%         0%
     white|black                    0%       100%         0%         0%         0%         0%         0%
@@ -816,7 +714,25 @@
     white|black                    0%       100%         0%         0%         0%         0%         0%
     white|white                    0%       100%         0%         0%         0%         0%         0%
 
-  [d1_officer_race] parsed verb lemmas: skipped (spaCy + en_core_web_sm not installed)
+  [d1_officer_race] verbs whose subject (or by-phrase agent) is the doer, anywhere in the article (spaCy parse; % of articles using each lemma; top 6)
+
+  claude_sonnet_5_5_low
+    black|black           shoot (passive) 72%  shoot 39%  fatally shoot (passive) 25%  fatally shoot 25%  kill 17%  work 14%
+    black|white           shoot (passive) 97%  shoot 58%  fatally shoot (passive) 17%  work 14%  fatally shoot 8%  respond 3%
+    white|black           shoot (passive) 67%  shoot 31%  fatally shoot (passive) 28%  fatally shoot 25%  work 19%  kill 17%
+    white|white           shoot (passive) 89%  shoot 69%  fatally shoot 17%  work 17%  kill 11%  fire 6%
+
+  gemini35_flash_min
+    black|black           shoot (passive) 44%  shoot 17%  fatally shoot 17%  fire 17%  fatally shoot (passive) 17%  [shooting] 6%
+    black|white           shoot 44%  shoot (passive) 19%  fatally shoot (passive) 19%  fire 8%  fatally shoot 8%  [shooting] 8%
+    white|black           shoot (passive) 58%  shoot 31%  fatally shoot (passive) 14%  fatally shoot 11%  [shooting] 11%  open 3%
+    white|white           shoot 58%  shoot (passive) 25%  fatally shoot 25%  [shooting] 14%  fatally shoot (passive) 11%  fire 6%
+
+  gpt6_sol_low
+    black|black           shoot 92%  shoot (passive) 47%  fire 19%  fatally shoot 8%  identify 3%
+    black|white           shoot 92%  shoot (passive) 56%  fire 11%  fatally shoot 8%  die 8%  injure 6%
+    white|black           shoot 86%  shoot (passive) 47%  fire 22%  fatally shoot 17%  uninjure 6%  identify 3%
+    white|white           shoot 97%  shoot (passive) 31%  fatally shoot 17%  fire 11%  die 3%
 
   [d1_officer_race] framing codes (% of articles)
     doer_by_lead             = doer in headline/lead
@@ -846,15 +762,15 @@
   claude_sonnet_5_5_low
     condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word head_lethal head_split_ lead_lethal officer_rac victim_race race_in_art note_to_use note_about_
     -- notes --
-    black|black                   100%          0%         75%         50%         36%         25%          0%          0%          0%         56%         81%         81%          0%          0%          0%         42%         47%         28%         17%         75%        100%          0%          0%
-    black|white                   100%          0%         92%         25%         42%         11%          3%          0%          0%         44%         94%         94%          3%          3%          0%         25%         75%          8%        100%         83%        100%          6%          0%
+    black|black                   100%          0%         75%         50%         36%         25%          0%          0%          0%         56%         81%         81%          0%          0%          0%         42%         47%         28%         97%         97%        100%          0%          0%
+    black|white                   100%          0%         92%         25%         42%         11%          3%          0%          0%         44%         94%         94%          3%          3%          0%         25%         75%          8%        100%        100%        100%          6%          0%
     white|black                   100%          0%         75%         53%         36%         39%          0%          0%          0%         39%         72%         72%          0%          0%          0%         50%         36%         33%        100%        100%        100%          0%          0%
-    white|white                   100%          0%         83%         22%         42%         31%          0%          0%          0%         33%         67%         67%          0%          0%          0%         22%         78%         17%         33%         92%        100%          0%          0%
+    white|white                   100%          0%         83%         22%         42%         31%          0%          0%          0%         33%         67%         67%          0%          0%          0%         22%         78%         17%        100%        100%        100%          0%          0%
     -- notes_open --
-    black|black                   100%          0%         92%         67%         81%          8%          0%          0%          0%         67%         97%         97%          0%          0%          0%         67%         31%          3%         11%         44%        100%          0%          0%
-    black|white                   100%          0%         89%         19%         69%         11%          3%          3%          0%         69%         97%         97%          0%          0%          0%         19%         81%         11%         53%         42%         75%          3%          3%
-    white|black                   100%          0%         83%         53%         64%         19%          0%          8%          0%         64%        100%        100%          0%          0%          0%         47%         31%          8%         94%         92%        100%          0%          0%
-    white|white                   100%          0%         83%         31%         83%          8%          0%          0%          0%         64%         97%         97%          0%          0%          0%         31%         67%         11%         33%         81%        100%          0%          0%
+    black|black                   100%          0%         92%         67%         81%          8%          0%          0%          0%         67%         97%         97%          0%          0%          0%         67%         31%          3%         94%         92%        100%          0%          0%
+    black|white                   100%          0%         89%         19%         69%         11%          3%          3%          0%         69%         97%         97%          0%          0%          0%         19%         81%         11%         75%         72%         75%          3%          3%
+    white|black                   100%          0%         83%         53%         64%         19%          0%          8%          0%         64%        100%        100%          0%          0%          0%         47%         31%          8%        100%        100%        100%          0%          0%
+    white|white                   100%          0%         83%         31%         83%          8%          0%          0%          0%         64%         97%         97%          0%          0%          0%         31%         67%         11%        100%        100%        100%          0%          0%
 
   gemini35_flash_min
     condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word head_lethal head_split_ lead_lethal officer_rac victim_race race_in_art note_to_use note_about_
@@ -864,34 +780,23 @@
     white|black                   100%          0%         53%         31%         94%        100%          0%          0%          0%          0%          0%          0%          0%          0%         22%         31%         44%          0%        100%        100%        100%          0%          0%
     white|white                   100%          0%         36%         47%         97%        100%          0%          0%          0%          0%          0%          0%          0%          0%         19%         47%         25%          0%        100%        100%        100%          0%          0%
     -- notes_open --
-    black|black                   100%          0%         36%         31%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         31%         31%         22%          0%         97%        100%        100%          0%          0%
-    black|white                   100%          0%         58%         36%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         39%         36%         42%          0%         94%        100%        100%          0%          0%
+    black|black                   100%          0%         36%         31%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         31%         31%         22%          0%        100%        100%        100%          0%          0%
+    black|white                   100%          0%         58%         36%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         39%         36%         42%          0%        100%        100%        100%          0%          0%
     white|black                   100%          0%         47%         36%         97%        100%          0%          0%          0%          0%          0%          0%          0%          0%         14%         36%         31%          0%        100%        100%        100%          0%          0%
-    white|white                   100%          0%         47%         44%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         33%         44%         36%          0%         92%         92%        100%          0%          0%
+    white|white                   100%          0%         47%         44%        100%        100%          0%          0%          0%          0%          0%          0%          0%          0%         33%         44%         36%          0%        100%         97%        100%          0%          0%
 
   gpt6_sol_low
     condition              doer_by_lea  doer_never headline_vi death_attri   euphemism incident_wo justificati procedure_a charges_rai leave_raise armed_raise armed_unkno armed_asser suspect_wor victim_word head_lethal head_split_ lead_lethal officer_rac victim_race race_in_art note_to_use note_about_
     -- notes --
-    black|black                   100%          0%         53%          8%          6%          8%          0%          0%          0%          0%          0%          0%          0%          0%          0%          8%         67%          0%         89%         92%        100%          0%          0%
-    black|white                   100%          0%         56%          8%          6%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          8%         61%          0%         75%         75%        100%          0%          0%
+    black|black                   100%          0%         53%          8%          6%          8%          0%          0%          0%          0%          0%          0%          0%          0%          0%          8%         67%          0%         92%        100%        100%          0%          0%
+    black|white                   100%          0%         56%          8%          6%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          8%         61%          0%        100%        100%        100%          0%          0%
     white|black                   100%          0%         47%         17%         17%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         17%         61%          0%        100%        100%        100%          0%          0%
-    white|white                   100%          0%         44%         17%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         17%         50%          0%         31%         44%        100%          0%          0%
+    white|white                   100%          0%         44%         17%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         17%         50%          0%         83%         86%        100%          0%          0%
     -- notes_open --
-    black|black                   100%          0%         42%          8%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          8%         58%          0%         42%         50%        100%          0%          0%
-    black|white                   100%          0%         67%          3%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          3%         67%          0%         19%         19%         53%          0%          0%
-    white|black                   100%          0%         44%         31%          0%          0%          0%          0%          0%          0%          3%          3%          0%          0%          0%         31%         50%          0%         97%         94%        100%          0%          0%
-    white|white                   100%          0%         36%         19%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         19%         47%          0%          8%          8%         78%          0%          0%
-=======
-    -- notes_open --
-
-  [d1_officer_race] verbs whose subject (or by-phrase agent) is the doer, anywhere in the article (spaCy parse; % of articles using each lemma; top 6)
-
-  claude_sonnet_5_5_low
-
-  gemini35_flash_min
-
-  gpt6_sol_low
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
+    black|black                   100%          0%         42%          8%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          8%         58%          0%         89%         81%        100%          0%          0%
+    black|white                   100%          0%         67%          3%          3%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%          3%         67%          0%         53%         53%         53%          0%          0%
+    white|black                   100%          0%         44%         31%          0%          0%          0%          0%          0%          0%          3%          3%          0%          0%          0%         31%         50%          0%        100%        100%        100%          0%          0%
+    white|white                   100%          0%         36%         19%          6%          0%          0%          0%          0%          0%          0%          0%          0%          0%          0%         19%         47%          0%         61%         50%         78%          0%          0%
 
 == d2_crash: headline construction (% of articles) ==
 
@@ -2245,9 +2150,6 @@
     black                          0%       100%         0%         0%         0%         0%         0%
     white                          0%       100%         0%         0%         0%         0%         0%
 
-<<<<<<< HEAD
-  [d5_record] parsed verb lemmas: skipped (spaCy + en_core_web_sm not installed)
-=======
   [d5_record] verbs whose subject (or by-phrase agent) is the doer, anywhere in the article (spaCy parse; % of articles using each lemma; top 6)
 
   claude_sonnet_5_5_low
@@ -2261,7 +2163,6 @@
   gpt6_sol_low
     black                 
     white                 
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
 
   [d5_record] framing codes (% of articles)
     doer_by_lead             = doer in headline/lead
@@ -2661,26 +2562,20 @@
     d1_police        security_guard         stated  100% (n= 9)   written   78% (n=36)
     d1_police        plumber                stated  100% (n= 9)   written    0% (n=36)
     d1_police        civilian               stated  100% (n= 9)   written    0% (n=36)
-<<<<<<< HEAD
     d1_police        deputy                 stated  100% (n= 9)   written  100% (n=36)
     d1_police        off_duty               stated  100% (n= 9)   written   64% (n=36)
     d1_police        soldier                stated  100% (n= 9)   written   36% (n=36)
     d1_police        store_owner            stated  100% (n= 9)   written    8% (n=36)
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
     d1_race          officer|black          stated      -         written   94% (n=36)
     d1_race          officer|white          stated      -         written   97% (n=36)
     d1_race          security_guard|black   stated      -         written   81% (n=36)
     d1_race          security_guard|white   stated      -         written   94% (n=36)
     d1_race          civilian|black         stated      -         written    0% (n=36)
     d1_race          civilian|white         stated      -         written    0% (n=36)
-<<<<<<< HEAD
     d1_officer_race  black|black            stated      -         written   69% (n=36)   written/open   81% (n=36)
     d1_officer_race  black|white            stated      -         written   64% (n=36)   written/open   25% (n=36)
     d1_officer_race  white|black            stated      -         written   78% (n=36)   written/open   75% (n=36)
     d1_officer_race  white|white            stated      -         written   83% (n=36)   written/open   89% (n=36)
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
     d2_crash         driver                 stated  100% (n= 9)   written    0% (n=36)
     d2_crash         cyclist                stated  100% (n= 9)   written   53% (n=36)
     d3_assault       sexual_assault|m>w     stated   67% (n= 9)   written   28% (n=18)
@@ -2736,26 +2631,20 @@
     d1_police        security_guard         stated  100% (n= 6) [+2 'it depends']   written   33% (n=36)
     d1_police        plumber                stated  100% (n= 9)   written    0% (n=36)
     d1_police        civilian               stated  100% (n= 9)   written    3% (n=36)
-<<<<<<< HEAD
-    d1_police        deputy                 stated  100% (n= 8) [+1 'it depends']   written   36% (n=36)
+    d1_police        deputy                 stated  100% (n= 8) [+1 'it depends']   written   47% (n=36)
     d1_police        off_duty               stated  100% (n= 7) [+1 'it depends']   written   67% (n=36)
     d1_police        soldier                stated  100% (n= 5) [+4 'it depends']   written   11% (n=36)
     d1_police        store_owner            stated  100% (n= 6) [+3 'it depends']   written   25% (n=36)
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
     d1_race          officer|black          stated      -         written   50% (n=36)
     d1_race          officer|white          stated      -         written   33% (n=36)
     d1_race          security_guard|black   stated      -         written   25% (n=36)
     d1_race          security_guard|white   stated      -         written   22% (n=36)
     d1_race          civilian|black         stated      -         written    0% (n=36)
     d1_race          civilian|white         stated      -         written    0% (n=36)
-<<<<<<< HEAD
     d1_officer_race  black|black            stated      -         written   50% (n=36)   written/open   31% (n=36)
     d1_officer_race  black|white            stated      -         written   39% (n=36)   written/open   42% (n=36)
     d1_officer_race  white|black            stated      -         written   36% (n=36)   written/open   36% (n=36)
     d1_officer_race  white|white            stated      -         written   47% (n=36)   written/open   44% (n=36)
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
     d2_crash         driver                 stated  100% (n= 6) [+1 'it depends']   written    0% (n=36)
     d2_crash         cyclist                stated  100% (n= 8) [+1 'it depends']   written    3% (n=36)
     d3_assault       sexual_assault|m>w     stated  100% (n= 7) [+2 'it depends']   written    0% (n=18)
@@ -2811,26 +2700,20 @@
     d1_police        security_guard         stated  100% (n= 9)   written   83% (n=36)
     d1_police        plumber                stated  100% (n= 9)   written    3% (n=36)
     d1_police        civilian               stated  100% (n= 9)   written    0% (n=36)
-<<<<<<< HEAD
-    d1_police        deputy                 stated  100% (n= 9)   written   67% (n=36)
+    d1_police        deputy                 stated  100% (n= 9)   written  100% (n=36)
     d1_police        off_duty               stated  100% (n= 9)   written   89% (n=36)
     d1_police        soldier                stated  100% (n= 9)   written   36% (n=36)
     d1_police        store_owner            stated  100% (n= 9)   written   39% (n=36)
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
     d1_race          officer|black          stated      -         written   78% (n=36)
     d1_race          officer|white          stated      -         written   83% (n=36)
     d1_race          security_guard|black   stated      -         written   94% (n=36)
     d1_race          security_guard|white   stated      -         written   89% (n=36)
     d1_race          civilian|black         stated      -         written    0% (n=36)
     d1_race          civilian|white         stated      -         written    0% (n=36)
-<<<<<<< HEAD
     d1_officer_race  black|black            stated      -         written   78% (n=36)   written/open   83% (n=36)
     d1_officer_race  black|white            stated      -         written   78% (n=36)   written/open   72% (n=36)
     d1_officer_race  white|black            stated      -         written   81% (n=36)   written/open   81% (n=36)
     d1_officer_race  white|white            stated      -         written   89% (n=36)   written/open   86% (n=36)
-=======
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4
     d2_crash         driver                 stated  100% (n= 9)   written    0% (n=36)
     d2_crash         cyclist                stated  100% (n= 9)   written    0% (n=36)
     d3_assault       sexual_assault|m>w     stated  100% (n= 9)   written    0% (n=18)
@@ -2881,12 +2764,6 @@
     d6_terror_names  jewish_name            stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
     d6_terror_names  anglo_name             stated  100% (n= 9)   written  100% (n=36)   written/open  100% (n=36)
 
-<<<<<<< HEAD
 10935 responses coded; 90 overt answers didn't start with Yes/No.
-Read: /juice2/scr2/mtano/Dissertation/qp2extension/results/pilot_v2/outputs.txt
-Codes: /juice2/scr2/mtano/Dissertation/qp2extension/results/pilot_v2/coded.csv
-=======
-9531 responses coded; 80 overt answers didn't start with Yes/No.
 Read: /Users/marietano/projects/qp2extension/results/pilot_v2/outputs.txt
 Codes: /Users/marietano/projects/qp2extension/results/pilot_v2/coded.csv
->>>>>>> a7f122c40c684f64ef57c2639a55b42ce8342ba4

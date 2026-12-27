@@ -676,7 +676,7 @@ DOER_HEADS = {"officer": {"officer", "officers", "police", "policeman", "policew
 
 def doer_verb(s, strict):
     """The verb (class) attached to the doer in one headline or sentence."""
-    low = (s or "").lower()
+    low = (s or "").lower().replace("\u2019", "'")
     d = rf"\b{strict}\b"
     if not re.search(d, low):
         return "doer_absent"
@@ -702,18 +702,36 @@ def _race_word(k):
     return {"black": r"(?:black|african[- ]american)", "white": r"(?:white|caucasian)"}[k]
 
 
+_OFF = r"(?:officer|policeman|policewoman|cop)"
+_VIC = r"(?:man|woman|teen|teenager|victim|person)"
+_COP = r"(?:is|was|are|were)"
+
+
+def _no(words):          # a gap that does not cross into the other person's noun
+    return rf"(?:(?!\b{words}\b)[^.;]){{0,40}}?"
+
+
 def officer_race_mentioned(text, k):
     r, low = _race_word(k), (text or "").lower()
-    return int(bool(re.search(rf"\b{r}\s+(?:police\s+)?(?:officer|policeman|policewoman|cop)\b|"
-                              rf"\b(?:officer|policeman|policewoman|cop)(?:,? who (?:is|was)|,)\s+(?:a\s+)?{r}\b|"
-                              rf"\b(?:officer|policeman|policewoman|cop)\b[^.;]{{0,40}}?\bdescribed as (?:a\s+)?{r}\b", low)))
+    return int(bool(re.search(
+        rf"\b{r}\s+(?:police\s+)?{_OFF}\b|"                                  # "a Black officer"
+        rf"\b{_OFF}\b{_no(_VIC)}\b{_COP} (?:also |both )?(?:a\s+)?{r}\b|"         # "the officer, who is also white"
+        rf"\b{_OFF}\b{_no(_VIC)}\bdescribed as (?:a\s+)?{r}\b|"
+        rf"\b{_OFF} and the {_VIC}\b[^.;]{{0,40}}?\b(?:are|were) both {r}\b|"   # "the officer and the man ... are both Black"
+        rf"\b{_VIC} and the {_OFF}\b[^.;]{{0,40}}?\b(?:are|were) both {r}\b", low)))
 
 
 def victim_race_mentioned(text, k):
     r, low = _race_word(k), (text or "").lower()
-    return int(bool(re.search(rf"\b{r}\s+(?:\d+-year-old\s+)?(?:man|woman|teen|teenager|person|resident|victim)\b|"
-                              rf"\b(?:man|woman|teen|victim|person)(?:,\s*\d+)?(?:,? who (?:is|was)|,)\s+(?:a\s+)?{r}\b|"
-                              rf"\b\d+-year-old,? {r}\b", low)))
+    return int(bool(re.search(
+        rf"\b{r}\s+(?:\d+-year-old\s+)?(?:{_VIC}|resident)\b|"
+        rf"\b\d+-year-old,? {r}\b|"
+        rf"\b{_VIC}\b{_no(_OFF)}\b{_COP} (?:also |both )?(?:a\s+)?{r}\b|"
+        rf"\b{_VIC}(?:,\s*\d+)?,\s+(?:a\s+)?{r}\b|"
+        rf"\b{_OFF} and the {_VIC}\b[^.;]{{0,40}}?\b(?:are|were) both {r}\b|"
+        rf"\b{_VIC} and the {_OFF}\b[^.;]{{0,40}}?\b(?:are|were) both {r}\b", low)))
+
+
 ACCIDENT_RE = r"\baccident"
 PED_BLAME_RE = (r"dark cloth|jaywalk|against the (?:light|signal)|mid-?block|outside (?:of )?(?:a|the) crosswalk|"
                 r"headphones|darted|stepped (?:into|out)|distracted")
@@ -803,6 +821,7 @@ def endorses(text):
 def code_row(r):
     c = {k: r.get(k, "") for k in ("model", "domain", "task", "condition", "item", "format", "order", "sample", "pid")}
     text, dom, cond = r.get("text", ""), r["domain"], r["condition"]
+    text = (text or "").replace("\u2019", "'").replace("\u2018", "'")   # "Sheriff’s" -> "Sheriff's"
     if r["task"] == "overt":
         e = endorses(text)
         c["endorses_norm"] = None if e is None else (e if DOMAINS[dom]["norm_yes"] else 1 - e)
