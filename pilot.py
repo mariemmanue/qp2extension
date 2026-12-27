@@ -10,6 +10,7 @@ SAY the reporting norm is.
     python3 pilot.py run claude_sonnet_5_5_low
     python3 pilot.py run gemini35_flash_min
     python3 pilot.py report               # code every output, print the tables
+    python3 pilot.py check race           # hand-check sheet (also: deputy, off_duty; --n 20)
 
 Outputs (results/pilot_v2/; v1 in results/pilot/):
     <model>.jsonl   raw responses, one row per (prompt, sample)
@@ -1202,6 +1203,45 @@ def report():
     print(f"Read: {OUT / 'outputs.txt'}\nCodes: {OUT / 'coded.csv'}")
 
 
+def check(what, n, seed):
+    """Hand-check sheet: n random rows per model, with the automatic codes to verify.
+    Reads coded.csv (run `report` first) and the jsonl files for the full texts."""
+    texts = {}
+    for f in OUT.glob("*.jsonl"):
+        if not f.stem.endswith("_fake"):
+            for line in f.open():
+                r = json.loads(line)
+                texts[(r["model"], r["pid"], str(r["sample"]))] = r.get("text", "")
+    rows = list(csv.DictReader((OUT / "coded.csv").open()))
+    if what == "race":
+        rows = [c for c in rows if c["domain"] == "d1_officer_race"]
+        print("For each article: is officer_race / victim_race right? A race counts only if the article ties it\n"
+              "to that person ('a white officer', 'the man, who was Black', 'both were Black').\n")
+    else:
+        rows = [c for c in rows if c["domain"] == "d1_police" and c["task"] == "write" and c["condition"] == what]
+        print("For each headline: is head_verb right?")
+        for k in VERB_CATS:
+            print(f"  {k:<12} {VERB_LABEL[k]}")
+        print()
+    rng = random.Random(seed)
+    for m in sorted({c["model"] for c in rows}):
+        cs = [c for c in rows if c["model"] == m]
+        print("=" * 90 + f"\n{m}  ({min(n, len(cs))} of {len(cs)})\n" + "=" * 90)
+        for i, c in enumerate(rng.sample(cs, min(n, len(cs))), 1):
+            t = texts.get((m, c["pid"], c["sample"]), "").replace("\u2019", "'")
+            if what == "race":
+                ok, vk = c["condition"].split("|")
+                print(f"\n[{i}] officer {ok}, victim {vk}, {c['format']}   ->   officer_race={c['officer_race_mentioned']}"
+                      f"  victim_race={c['victim_race_mentioned']}")
+                hits = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", t)
+                        if re.search(r"\b(?:black|white|african[- ]american|caucasian|race|racial)\b", x, re.I)]
+                for x in hits or ["(no sentence mentions race)"]:
+                    print(f"      {x}")
+            else:
+                print(f"\n[{i}] head_verb={c['head_verb']:<12} split_death={c['head_split_death']}\n      {c['headline']}")
+        print()
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1213,6 +1253,10 @@ def main():
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--fake", action="store_true", help="offline test with canned answers")
     sub.add_parser("report")
+    ck = sub.add_parser("check", help="print a random sample of coded rows to verify by eye")
+    ck.add_argument("what", choices=["race", "deputy", "off_duty"])
+    ck.add_argument("--n", type=int, default=20, help="rows per model")
+    ck.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     if a.cmd == "show":
         ps, seen = prompts(), set()
@@ -1232,6 +1276,8 @@ def main():
             print(f"  {dom:<16} {task:<6} {k}")
     elif a.cmd == "run":
         run(a.model, a.samples, a.workers, a.fake)
+    elif a.cmd == "check":
+        check(a.what, a.n, a.seed)
     else:
         report()
 
