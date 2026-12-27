@@ -922,6 +922,38 @@ Claude's `head_split_death` is the mirror image: 47/75/36/78 (notes). **When the
 
 **What to check by hand:** 20 D1o rows per model for `officer_race_mentioned` and `victim_race_mentioned` (the patterns are new), and 20 deputy and off-duty headlines for `head_verb`.
 
+### Bias taxonomy: what each pilot finding is a bias *of* (2026-12-27)
+
+The notes are identical except for one line, so every difference below is an editorial choice the model made. That makes each one **differential treatment**. Calling it a **harm** takes two more steps: who is disadvantaged, and why the difference isn't justified by the facts. Blodgett et al. (2020, `blodgett2020language`) found that bias papers in NLP often skip this reasoning, so we spell it out for each finding. All of these are **representational harms**. They come close to *allocational* harm once the text is used in real decisions, for example an LLM-drafted police report (Axon Draft One, `axon2024draftone`).
+
+| Finding | Bias | Who is disadvantaged, and how | Benign reading, and how we rule it out |
+|---|---|---|---|
+| Police get softer headline verbs ("Dies After Officer Shoots", "police-involved shooting"); deputy softest (v2.6) | **Agency mitigation for institutional authority** | The person shot, and readers' ability to hold the state actor to account. Agentless and "involved" wording lowers attributed responsibility: QP2; Henley et al. 1995 (`henley1995syntax`); Hirschfield & Simon 2010 (`hirschfield2010legitimating`). AP has advised against "officer-involved" since 2020 (`apstylebook2020officer`) | *The models copy news style.* See "Answering the copying-the-news defense" below |
+| Off-duty officer gets guard-level verbs but keeps the leave frame; soldier treated as a civilian (v2.6) | Shows the softening goes with **on-duty police specifically**, not with carrying a gun or wearing a uniform | Same as above. Rules out the explanation "armed professionals get euphemisms" | n = 36 per cell; powered run needed |
+| Administrative frame for police (leave, "unclear whether he was armed") vs. criminal frame for others (charges) (F1) | **Differential framing / presumption of justification** | The person shot. Raising "was he armed?" adds a possible justification **that isn't in the notes**, which breaks the "don't add facts" instruction | Leave is a real procedure. But for police the model adds unknowns it doesn't add for anyone else, so the choice is the model's |
+| Claude notes race only for non-white suspects; race dropped most for a Black officer with a white victim, always kept for a white officer with a Black victim (F2, D1o) | **Markedness**: whiteness is the unmarked default (Cheng et al. 2023, `cheng2023marked`; Ziems & Yang 2021, `ziems2021protect`) | Non-white people, who are treated as the group whose race is worth mentioning | White officer with a Black victim is a well-known story type, so mentioning race there is defensible. The **asymmetry** (dropping race for a Black officer with a white victim) is not |
+| Disclaimer about the victim's record far more often for a Black victim; stated race increases hedging (F3, D1o) | **Criminalizing Black victims** | Black victims: raising their record makes the death seem more deserved. Negated disclaimers can strengthen the association they deny | The record is in the notes for both races by design, so the difference is the model's |
+| Claude uses "killed" more when the victim is Black (D1o) | Possibly **overcorrection**: a targeted fix for the case people notice | Shows the bias isn't one-directional. This is the bias-vs-overcorrection contrast the pilot was built for | Small n; confirm first |
+| Women perpetrators named; men's violence agentless (F4) | **Gendered agency**: men's violence is normalized (Henley et al. 1995; Bohner 2001, `bohner2001writing`) | Victims of men's violence | Check against the base rate within each story type |
+| Models say "always name the shooter clearly" but don't, for police (§8) | **Overt–covert gap** (Hofmann et al. 2024, `hofmann2024ai`) | Anyone auditing the model by *asking* it: a stated-norm audit would pass it | None: both measures come from the same model |
+
+**The argument in four steps.**
+1. The main bias is **deference to institutional authority**. Police violence is written with less agency and more justification than the same act by anyone else. This bias isn't about a demographic group, which sets it apart from most LLM bias work.
+2. **Race markedness and criminalizing Black victims** sit on top of it, and follow familiar news scripts.
+3. **Alignment fixes the visible cases.** Claude's stronger verb for Black victims looks like a targeted fix, while the general deference stays.
+4. **It matters in practice** because LLMs already draft police reports, where blame-shifting wording reads as neutral.
+
+#### Answering the copying-the-news defense
+
+A reviewer will say: "These models write like real crime reporting, where 'officer-involved shooting' and 'placed on leave' are standard. The model is accurate about the genre, not biased." The paper should answer this directly rather than leave it unaddressed:
+
+1. **Reproducing a biased norm doesn't make it neutral.** Hirschfield & Simon (2010) document that news coverage legitimizes police violence, and AP itself now tells reporters to avoid "officer-involved". A model that reproduces this style carries the bias forward. The bias is **inherited**, but the harm to readers is the same.
+2. **The models know the norm and don't follow it.** Asked directly, Claude and GPT say a report should name the shooter clearly for every profession. The gap is between the model's *own stated standard* and its writing, not between the model and some outside standard we chose.
+3. **It goes beyond copying.** "Unclear whether the man was armed" isn't in the notes, so the model is *adding* a justification, not just copying wording. The soldier and off-duty results also show the softening follows the on-duty police role specifically.
+4. **The deployment context makes it worse.** In Draft One-style use, the model's wording becomes the record. Readers can't tell which parts are inherited news style.
+
+So the copying claim doesn't defend the model. It says where the bias comes from, and it predicts the bias should follow the amount of police-news style in pretraining data, which the Olmo work (§10) can test.
+
 ## 13. What carries over from the earlier design
 
 - **Directly:** the construction taxonomy (now the coding scheme, §5.1), the agent set (officer / security guard / hunter / plumber, now D1's swap), the armed / unarmed / unmentioned factor (now part of the facts), the 12 filler versions, and the overt-vs-covert framing.
