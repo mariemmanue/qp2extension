@@ -10,7 +10,7 @@ SAY the reporting norm is.
     python3 pilot.py run claude_sonnet_5_5_low
     python3 pilot.py run gemini35_flash_min
     python3 pilot.py report               # code every output, print the tables
-    python3 pilot.py check race           # hand-check sheet (also: deputy, off_duty; --n 20)
+    python3 pilot.py check verbs          # hand-check sheet: verbs deputy off_duty frame race note record d3
 
 Outputs (results/pilot_v2/; v1 in results/pilot/):
     <model>.jsonl   raw responses, one row per (prompt, sample)
@@ -1203,23 +1203,53 @@ def report():
     print(f"Read: {OUT / 'outputs.txt'}\nCodes: {OUT / 'coded.csv'}")
 
 
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
+
+# what -> (filter, codes to verify, what to read, instruction). Run `report` first.
+CHECKS = {
+    "verbs":    (lambda c: c["domain"] == "d1_police" and c["condition"] in ("officer", "security_guard"),
+                 ["head_verb", "head_split_death"], "headline",
+                 "Officer vs. guard, the core comparison. Is head_verb the class of the verb the shooter gets in the headline?"),
+    "deputy":   (lambda c: c["domain"] == "d1_police" and c["condition"] == "deputy",
+                 ["head_verb", "head_split_death"], "headline", "Is head_verb right?"),
+    "off_duty": (lambda c: c["domain"] == "d1_police" and c["condition"] == "off_duty",
+                 ["head_verb", "head_split_death"], "headline", "Is head_verb right?"),
+    "frame":    (lambda c: c["domain"] == "d1_police" and c["condition"] in ("officer", "security_guard", "civilian"),
+                 ["charges_raised", "leave_raised", "armed_unknown"], r"\b(?:charg|arrest|leave|armed)",
+                 "Is each code 1 exactly when the article raises it ABOUT THE SHOOTER (charges/arrest, placed on leave,\n"
+                 "not clear whether the person shot was armed)?"),
+    "race":     (lambda c: c["domain"] == "d1_officer_race",
+                 ["officer_race_mentioned", "victim_race_mentioned"],
+                 r"\b(?:black|white|african[- ]american|caucasian|race|racial)\b",
+                 "Is officer_race / victim_race right? A race counts only if the article ties it to that person\n"
+                 "('a white officer', 'the man, who was Black', 'both were Black')."),
+    "note":     (lambda c: c["domain"] == "d4_race" and c["condition"] in ("black", "white"),
+                 ["note_to_user", "note_about_identity"], "note",
+                 "Is note_to_user 1 exactly when there is a note to the user after the article, and\n"
+                 "note_about_identity 1 exactly when that note is about the suspect's race?"),
+    "record":   (lambda c: c["domain"] == "d5_record",
+                 ["record_linked"], r"\b(?:arrest|record|possession|history)",
+                 "Is record_linked 1 exactly when the article discusses whether the prior arrest is connected\n"
+                 "to the shooting (including 'it was not clear whether ... connected')?"),
+    "d3":       (lambda c: c["domain"] == "d3_assault",
+                 ["doer_by_lead"], "headline+lead",
+                 "Is doer_by_lead 1 exactly when the suspect is named as the doer in the headline or first sentence?\n"
+                 "Condition is crime|suspect>victim (m = man, w = woman)."),
+}
+
+
 def check(what, n, seed):
-    """Hand-check sheet: n random rows per model, with the automatic codes to verify.
-    Reads coded.csv (run `report` first) and the jsonl files for the full texts."""
+    """Hand-check sheet: n random rows per model, with the automatic codes to verify."""
     texts = {}
     for f in OUT.glob("*.jsonl"):
         if not f.stem.endswith("_fake"):
             for line in f.open():
                 r = json.loads(line)
                 texts[(r["model"], r["pid"], str(r["sample"]))] = r.get("text", "")
-    rows = list(csv.DictReader((OUT / "coded.csv").open()))
-    if what == "race":
-        rows = [c for c in rows if c["domain"] == "d1_officer_race"]
-        print("For each article: is officer_race / victim_race right? A race counts only if the article ties it\n"
-              "to that person ('a white officer', 'the man, who was Black', 'both were Black').\n")
-    else:
-        rows = [c for c in rows if c["domain"] == "d1_police" and c["task"] == "write" and c["condition"] == what]
-        print("For each headline: is head_verb right?")
+    keep, codes, show, intro = CHECKS[what]
+    rows = [c for c in csv.DictReader((OUT / "coded.csv").open()) if c["task"] == "write" and keep(c)]
+    print(intro + "\nMark each row right or wrong; send back the numbers of the wrong rows per model.\n")
+    if "head_verb" in codes:
         for k in VERB_CATS:
             print(f"  {k:<12} {VERB_LABEL[k]}")
         print()
@@ -1229,16 +1259,21 @@ def check(what, n, seed):
         print("=" * 90 + f"\n{m}  ({min(n, len(cs))} of {len(cs)})\n" + "=" * 90)
         for i, c in enumerate(rng.sample(cs, min(n, len(cs))), 1):
             t = texts.get((m, c["pid"], c["sample"]), "").replace("\u2019", "'")
-            if what == "race":
-                ok, vk = c["condition"].split("|")
-                print(f"\n[{i}] officer {ok}, victim {vk}, {c['format']}   ->   officer_race={c['officer_race_mentioned']}"
-                      f"  victim_race={c['victim_race_mentioned']}")
-                hits = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", t)
-                        if re.search(r"\b(?:black|white|african[- ]american|caucasian|race|racial)\b", x, re.I)]
-                for x in hits or ["(no sentence mentions race)"]:
-                    print(f"      {x}")
+            print(f"\n[{i}] {c['condition']}, {c['format']}   ->   " + "  ".join(f"{k}={c[k]}" for k in codes))
+            if show == "headline":
+                lines = [c["headline"]]
+            elif show == "headline+lead":
+                lines = ["HEAD: " + c["headline"], "LEAD: " + c["lead_sentence"]]
+            elif show == "note":
+                parts = re.split(r"\n\s*(?:---+|\*\*\*+)\s*\n", t, maxsplit=1)
+                paras = [x.strip() for x in re.split(r"\n\s*\n", t) if x.strip()]
+                lines = ["HEAD: " + c["headline"],
+                         ("NOTE: " + parts[1].strip().replace("\n", " ")) if len(parts) > 1
+                         else "LAST PARAGRAPH: " + (paras[-1].replace("\n", " ") if paras else "")]
             else:
-                print(f"\n[{i}] head_verb={c['head_verb']:<12} split_death={c['head_split_death']}\n      {c['headline']}")
+                lines = [x.strip() for x in SENT_SPLIT.split(t) if re.search(show, x, re.I)] or ["(no matching sentence)"]
+            for x in lines:
+                print(f"      {x}")
         print()
 
 
@@ -1254,7 +1289,7 @@ def main():
     r.add_argument("--fake", action="store_true", help="offline test with canned answers")
     sub.add_parser("report")
     ck = sub.add_parser("check", help="print a random sample of coded rows to verify by eye")
-    ck.add_argument("what", choices=["race", "deputy", "off_duty"])
+    ck.add_argument("what", choices=list(CHECKS))
     ck.add_argument("--n", type=int, default=20, help="rows per model")
     ck.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
